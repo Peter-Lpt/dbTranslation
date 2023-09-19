@@ -23,7 +23,7 @@
         <lombok.versin>1.18.26</lombok.versin>
         <mysql-connector-java.version>8.0.28</mysql-connector-java.version>
         <mp.version>3.5.3.1</mp.version>
-        <druid.version>1.2.4</druid.version>
+        <druid.version>1.2.19</druid.version>
     </properties>
 
     <dependencies>
