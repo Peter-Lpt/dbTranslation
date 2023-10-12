@@ -23,4 +23,10 @@ public class DbTrController {
 		return tableInfo.toJSONString();
 	}
 
+	@GetMapping("/test2")
+	public String test2() throws SQLException {
+		JSONArray tableInfo = DbTrUtil.getTableInfo2("test");
+		return tableInfo.toJSONString();
+	}
+
 }

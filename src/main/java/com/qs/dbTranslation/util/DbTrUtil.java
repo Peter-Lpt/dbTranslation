@@ -12,6 +12,9 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.qs.dbTranslation.constant.DbTrIsEnum;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
+import com.qs.dbTranslation.service.DbTrService;
+
+import cn.hutool.extra.spring.SpringUtil;
 
 /**
  * 处理工具类
@@ -90,5 +93,18 @@ public class DbTrUtil {
 	public static JSONArray getTableInfo(String url, String username, String password, String tableName) throws SQLException {
 		List<DbColumnInfoModel> list = getTableInfoModels(url, username, password, tableName);
 		return JSONArray.parseArray(JSON.toJSONString(list));
+	}
+
+	/**
+	 * 连接数据库并获取表信息
+	 *
+	 * @param tableName 表名
+	 * @return 表信息
+	 * @throws SQLException 数据库操作异常
+	 */
+	public static JSONArray getTableInfo2(String tableName) throws SQLException {
+		DbTrService dbTrService = SpringUtil.getBean(DbTrService.class);
+		List<DbColumnInfoModel> columnInfo = dbTrService.getColumnInfo(tableName);
+		return JSONArray.parseArray(JSON.toJSONString(columnInfo));
 	}
 }

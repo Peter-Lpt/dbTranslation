@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qs.dbTranslation.mapper.DbTrMapper">
+
+    <sql id="columnInfo">
+        COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_COMMENT, ORDINAL_POSITION
+    </sql>
+
+    <select id="getColumnInfo" parameterType="String" resultType="com.qs.dbTranslation.model.DbColumnInfoModel">
+	    SELECT
+	    <include refid="columnInfo"/>
+	    FROM information_schema.columns
+	    WHERE TABLE_NAME = #{tableName}
+	    ORDER BY ORDINAL_POSITION
+    </select>
+
+</mapper>

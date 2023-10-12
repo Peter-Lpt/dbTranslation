@@ -1,0 +1,30 @@
+package com.qs.dbTranslation.model.config;
+
+import java.util.Map;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+/**
+ * Db 配置model，用于各种实现的配置
+ *
+ * @author qs
+ */
+@Data
+@EqualsAndHashCode
+public class DbConfigModel {
+
+	/**
+	 * 类型映射
+	 */
+	private Map<String, String> typeMapper;
+
+	/**
+	 * 类型数值映射 存储固定值 或判断相同，获取判断是否需要存在
+	 * > 0 存在固定值
+	 * = 0 与配置相同
+	 * < 0 不需要配置
+	 */
+	private Map<String, Integer> typeValMapper;
+
+}
