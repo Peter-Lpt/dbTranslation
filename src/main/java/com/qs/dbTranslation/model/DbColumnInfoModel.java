@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode
-public class DbInfoModel {
+public class DbColumnInfoModel {
 
 	/**
 	 * 列名
@@ -18,9 +18,19 @@ public class DbInfoModel {
 	private String columnName;
 
 	/**
+	 * 是否为主键
+	 */
+	private Boolean isPrimaryKey;
+
+	/**
 	 * 是否为空
 	 */
 	private Boolean isNullable;
+
+	/**
+	 * 默认值
+	 */
+	private Boolean defaultValue;
 
 	/**
 	 * 数据类型
@@ -36,5 +46,10 @@ public class DbInfoModel {
 	 * 列描述
 	 */
 	private String columnComment;
+
+	/**
+	 * 位置 （start：1）
+	 */
+	private Integer ordinalPosition;
 
 }
