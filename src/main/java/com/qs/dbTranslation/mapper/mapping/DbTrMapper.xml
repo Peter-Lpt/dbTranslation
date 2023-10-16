@@ -10,7 +10,10 @@
 	    SELECT
 	    <include refid="columnInfo"/>
 	    FROM information_schema.columns
-	    WHERE TABLE_NAME = #{tableName}
+        WHERE
+        <if test="tableName != null and tableName != '' ">
+            TABLE_NAME = #{tableName}
+        </if>
 	    ORDER BY ORDINAL_POSITION
     </select>
 
