@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.sql.DataSource;
 
-//@Configuration
+@Configuration
 public class DruidConfig {
 
     @Value("${spring.datasource.url}")
@@ -44,7 +44,7 @@ public class DruidConfig {
         dataSource.setTestOnReturn(false);
         dataSource.setPoolPreparedStatements(true);
         dataSource.setMaxPoolPreparedStatementPerConnectionSize(20);
-        dataSource.setFilters("stat,wall,log4j");
+//        dataSource.setFilters("stat,wall,log4j");
         dataSource.setConnectionProperties("druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000");
 
         return dataSource;
