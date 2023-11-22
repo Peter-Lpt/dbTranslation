@@ -7,6 +7,8 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;
 
 import com.qs.dbTranslation.model.DbColumnInfoModel;
+import com.qs.dbTranslation.model.DbForeignKeyModel;
+import com.qs.dbTranslation.model.DbIndexModel;
 
 /**
  * DB mapper映射
@@ -24,5 +26,22 @@ public interface DbTrMapper {
 	 * @return 列信息 DbColumnInfoModel
 	 */
 	List<DbColumnInfoModel> getColumnInfo(@Param("tableName") String tableName);
+
+	/**
+	 * 获取外键信息
+	 *
+	 * @param tableName 表名
+	 * @return 列信息 DbForeignKeyModel
+	 */
+	List<DbForeignKeyModel> getForeignerInfo(@Param("tableName") String tableName);
+
+	/**
+	 * 获取外键信息
+	 *
+	 * @param dbName    db名
+	 * @param tableName 表名
+	 * @return 列信息 DbForeignKeyModel
+	 */
+	List<DbIndexModel> getIndexInfo(@Param("dbName") String dbName, @Param("tableName") String tableName);
 
 }

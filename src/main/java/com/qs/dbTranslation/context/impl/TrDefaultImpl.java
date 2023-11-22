@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 
+import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.context.DbTrStrategyApi;
 import com.qs.dbTranslation.exception.DtException;
 
@@ -33,7 +34,8 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	}
 
 	@Override
-	public String exportStr() {
+	public String exportStr(JSONObject tableInfo) {
+
 		return null;
 	}
 

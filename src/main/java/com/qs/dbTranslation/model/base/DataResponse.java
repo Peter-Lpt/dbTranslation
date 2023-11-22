@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * 数据响应类
+ *
+ * @author qs
  */
 @Data
 @AllArgsConstructor

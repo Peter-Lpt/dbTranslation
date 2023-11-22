@@ -5,7 +5,11 @@
     <sql id="columnInfo">
         COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_COMMENT, ORDINAL_POSITION
     </sql>
+    <sql id="foreignerInfo">
+        TABLE_NAME, COLUMN_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+    </sql>
 
+    <!-- 获取列表信息 -->
     <select id="getColumnInfo" parameterType="String" resultType="com.qs.dbTranslation.model.DbColumnInfoModel">
 	    SELECT
 	    <include refid="columnInfo"/>
@@ -15,6 +19,23 @@
             TABLE_NAME = #{tableName}
         </if>
 	    ORDER BY ORDINAL_POSITION
+    </select>
+
+    <!-- 获取外键信息 -->
+    <select id="getForeignerInfo" resultType="com.qs.dbTranslation.model.DbForeignKeyModel">
+        SELECT
+        <include refid="foreignerInfo"/>
+        FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+        WHERE
+        <if test="tableName != null and tableName != '' ">
+            TABLE_NAME = #{tableName}
+        </if>
+    </select>
+
+    <!-- 获取索引信息 -->
+    <select id="getIndexInfo" resultType="com.qs.dbTranslation.model.DbIndexModel">
+        SHOW INDEX
+        FROM #{dbName}.#{tableName}
     </select>
 
 </mapper>

@@ -25,7 +25,7 @@ public class DbTrContext {
 	/**
 	 * 获取策略
 	 */
-	public DbTrStrategyApi dbTrStrategy(String dbType) {
+	public static DbTrStrategyApi dbTrStrategy(String dbType) {
 		return map.get(dbType);
 	}
 }

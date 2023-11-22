@@ -5,6 +5,11 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+/**
+ * 错误响应类
+ *
+ * @author qs
+ */
 @Data
 @EqualsAndHashCode
 @AllArgsConstructor

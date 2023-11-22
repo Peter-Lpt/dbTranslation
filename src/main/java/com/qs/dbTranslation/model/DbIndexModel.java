@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
  * <pre>
  * 获取MySQL数据库中表的索引信息，可以使用以下SQL查询语句：
  * sql
- * 		SHOW INDEX FROM table_name;
+ * 		SHOW INDEX FROM dbName.tableName;
  * 将上述语句中的 table_name 替换为你要查询索引信息的具体表名即可。执行该SQL语句后，将返回包含以下列的结果集：
  *
  * 		Table: 表名

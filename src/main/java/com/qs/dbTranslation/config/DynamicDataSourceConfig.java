@@ -16,7 +16,7 @@ import org.springframework.transaction.PlatformTransactionManager;
  *
  * @author qs
  */
-@Configuration
+// @Configuration
 public class DynamicDataSourceConfig {
 
 	/**

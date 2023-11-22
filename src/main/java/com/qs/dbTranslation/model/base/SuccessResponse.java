@@ -3,6 +3,11 @@ package com.qs.dbTranslation.model.base;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+/**
+ * 成功响应类
+ *
+ * @author qs
+ */
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class SuccessResponse extends DataResponse {

@@ -18,4 +18,13 @@ public interface DbTrService {
 	 * @return 列信息 DbColumnInfoModel
 	 */
 	List<DbColumnInfoModel> getColumnInfo(String tableName);
+
+	/**
+	 * 生成sql
+	 *
+	 * @param tableName 表名
+	 * @param dbType    数据库类型
+	 * @return sql 字符串
+	 */
+	String generateSql(String tableName, String dbType);
 }
