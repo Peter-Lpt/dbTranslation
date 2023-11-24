@@ -27,4 +27,13 @@ public class DbConfigModel {
 	 */
 	private Map<String, Integer> typeValMapper;
 
+	/**
+	 * 索引是否亲职
+	 */
+	private boolean isPrimaryIndexFront = false;
+
+	/**
+	 * 是否显示default null
+	 */
+	private boolean isShowNull = false;
 }

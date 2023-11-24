@@ -34,9 +34,9 @@ public class DbTrController {
 	/**
 	 * 生成sql
 	 */
-	@GetMapping("/bdTr/generateSql")
-	public DataResponse generateSql(String dbName, String tableName, String dbType) throws SQLException {
-		String generateSql = dbTrService.generateSql(dbName, tableName, dbType);
+	@GetMapping("/bdTr/getCreateSql")
+	public DataResponse getCreateSql(String dbName, String tableName, String dbType) throws SQLException {
+		String generateSql = dbTrService.getCreateSql(dbName, tableName, dbType);
 		return new SuccessResponse(generateSql);
 	}
 

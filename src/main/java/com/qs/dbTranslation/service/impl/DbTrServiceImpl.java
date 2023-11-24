@@ -27,7 +27,7 @@ public class DbTrServiceImpl implements DbTrService {
 	private DbTrMapper dbTrMapper;
 
 	@Override
-	public String generateSql(String dbName, String tableName, String dbType) {
+	public String getCreateSql(String dbName, String tableName, String dbType) {
 		// 获取列表信息
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
 		// 获取表索引
@@ -39,6 +39,6 @@ public class DbTrServiceImpl implements DbTrService {
 		DbTableInfo dbTableInfo = new DbTableInfo();
 		dbTableInfo.setColumnInfo(columnInfo);
 		dbTableInfo.setIndexModels(indexModels);
-		return dbTrStrategyApi.exportStr(dbTableInfo);
+		return dbTrStrategyApi.getCreateSql(tableName, dbTableInfo);
 	}
 }

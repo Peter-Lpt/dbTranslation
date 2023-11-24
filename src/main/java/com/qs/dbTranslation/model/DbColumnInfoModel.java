@@ -20,14 +20,9 @@ public class DbColumnInfoModel {
 	private String columnName;
 
 	/**
-	 * 是否为主键
+	 * 是否为空 YES/NO
 	 */
-	private Boolean isPrimaryKey;
-
-	/**
-	 * 是否为空
-	 */
-	private Boolean isNullable;
+	private String isNullable;
 
 	/**
 	 * 默认值

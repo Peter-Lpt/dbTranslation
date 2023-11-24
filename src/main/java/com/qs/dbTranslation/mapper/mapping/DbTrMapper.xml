@@ -4,7 +4,7 @@
 
     <!-- 获取列表信息 -->
     <select id="getColumnInfo" resultType="com.qs.dbTranslation.model.DbColumnInfoModel">
-        SELECT COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_COMMENT, ORDINAL_POSITION
+        SELECT COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH as dataLength, COLUMN_COMMENT, ORDINAL_POSITION
         FROM information_schema.columns
         WHERE 1 = 1
         <if test="dbName != null and dbName != '' ">

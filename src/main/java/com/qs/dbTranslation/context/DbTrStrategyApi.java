@@ -17,11 +17,12 @@ public interface DbTrStrategyApi {
 	void export(String path);
 
 	/**
-	 * 导出str
+	 * 生成创建sql
 	 *
+	 * @param tableName 表名称
 	 * @param dbTableInfo 表数据
 	 * @return 需要输出的字符串
 	 */
-	String exportStr(DbTableInfo dbTableInfo);
+	String getCreateSql(String tableName, DbTableInfo dbTableInfo);
 
 }

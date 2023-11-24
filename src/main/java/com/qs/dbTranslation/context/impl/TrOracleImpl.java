@@ -3,6 +3,8 @@ package com.qs.dbTranslation.context.impl;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.qs.dbTranslation.model.config.DbConfigModel;
+
 /**
  * oracle 实现
  *
@@ -36,5 +38,13 @@ public class TrOracleImpl extends TrDefaultImpl {
 	@Override
 	public Map<String, String> initGetMap() {
 		return MAP;
+	}
+
+	@Override
+	public DbConfigModel dbConfig() {
+		DbConfigModel configModel = new DbConfigModel();
+		configModel.setPrimaryIndexFront(false);
+		configModel.setShowNull(false);
+		return configModel;
 	}
 }

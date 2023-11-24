@@ -68,7 +68,7 @@ public class DbTrUtil {
 			dbColumnInfoModel.setColumnName(columnName);
 			dbColumnInfoModel.setDataType(dataType);
 			dbColumnInfoModel.setDataLength(dataLength);
-			dbColumnInfoModel.setIsNullable(DbTrIsEnum.trFlag(isNullable));
+			dbColumnInfoModel.setIsNullable(isNullable);
 			dbColumnInfoModel.setOrdinalPosition(ordinalPosition);
 			list.add(dbColumnInfoModel);
 		}

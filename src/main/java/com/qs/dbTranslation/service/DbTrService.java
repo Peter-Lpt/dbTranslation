@@ -8,12 +8,12 @@ package com.qs.dbTranslation.service;
 public interface DbTrService {
 
 	/**
-	 * 生成sql
+	 * 生成创建sql
 	 *
 	 * @param dbName    数据库名
 	 * @param tableName 表名
 	 * @param dbType    数据库类型
 	 * @return sql 字符串
 	 */
-	String generateSql(String dbName, String tableName, String dbType);
+	String getCreateSql(String dbName, String tableName, String dbType);
 }
