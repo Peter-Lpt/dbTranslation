@@ -2,6 +2,7 @@ package com.qs.dbTranslation.model;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * 数据信息model
@@ -9,6 +10,7 @@ import lombok.EqualsAndHashCode;
  * @author qs
  */
 @Data
+@ToString
 @EqualsAndHashCode
 public class DbColumnInfoModel {
 

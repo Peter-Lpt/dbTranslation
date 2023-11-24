@@ -1,0 +1,29 @@
+package com.qs.dbTranslation.model;
+
+import java.util.List;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+/**
+ * 表信息model
+ *
+ * @author qs
+ */
+@Data
+@ToString
+@EqualsAndHashCode
+public class DbTableInfo {
+
+	/**
+	 * 列信息
+	 */
+	private List<DbColumnInfoModel> columnInfo;
+
+	/**
+	 * 索引信息
+	 */
+	private List<DbIndexModel> indexModels;
+
+}

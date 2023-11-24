@@ -22,23 +22,25 @@ public interface DbTrMapper {
 	/**
 	 * 获取表列信息集合
 	 *
+	 * @param dbName    数据库名
 	 * @param tableName 表名
 	 * @return 列信息 DbColumnInfoModel
 	 */
-	List<DbColumnInfoModel> getColumnInfo(@Param("tableName") String tableName);
+	List<DbColumnInfoModel> getColumnInfo(@Param("dbName") String dbName, @Param("tableName") String tableName);
 
 	/**
 	 * 获取外键信息
 	 *
+	 * @param dbName    数据库名
 	 * @param tableName 表名
 	 * @return 列信息 DbForeignKeyModel
 	 */
-	List<DbForeignKeyModel> getForeignerInfo(@Param("tableName") String tableName);
+	List<DbForeignKeyModel> getForeignerInfo(@Param("dbName") String dbName, @Param("tableName") String tableName);
 
 	/**
 	 * 获取外键信息
 	 *
-	 * @param dbName    db名
+	 * @param dbName    数据库名
 	 * @param tableName 表名
 	 * @return 列信息 DbForeignKeyModel
 	 */

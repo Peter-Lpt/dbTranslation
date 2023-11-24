@@ -1,6 +1,6 @@
 package com.qs.dbTranslation.context;
 
-import com.alibaba.fastjson.JSONObject;
+import com.qs.dbTranslation.model.DbTableInfo;
 
 /**
  * 数据转换api类
@@ -19,8 +19,9 @@ public interface DbTrStrategyApi {
 	/**
 	 * 导出str
 	 *
+	 * @param dbTableInfo 表数据
 	 * @return 需要输出的字符串
 	 */
-	String exportStr(JSONObject tableInfo);
+	String exportStr(DbTableInfo dbTableInfo);
 
 }
