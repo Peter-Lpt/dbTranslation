@@ -110,7 +110,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	}
 
 	/**
-	 * 处理字段pk索引名称
+	 * 处理字段pk索引名称 限制PK长度处理
 	 */
 	private String handleTableNamePk(String tableNamePk) {
 		if (tableNamePk == null) {
@@ -126,12 +126,12 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 				String str = split[i];
 				if (!"PK".equalsIgnoreCase(str) && length > DbTrConstant.LIMIT_PK) {
 					int strLen = str.length();
-					int sLen = strLen >= 3 ? 2 : strLen - 1;
+					int sLen = Math.min(strLen, 3);
 					str = str.substring(0, sLen);
 					int cLen = strLen - str.length();
 					length -= cLen;
 				}
-				resultList.add(i, str);
+				resultList.add(0, str);
 			}
 			return String.join("_", resultList);
 		}

@@ -36,4 +36,9 @@ public class DbConfigModel {
 	 * 是否显示default null
 	 */
 	private boolean isShowNull = false;
+
+	/**
+	 * 表名长度是否存在限制
+	 */
+	private boolean isTableLengthLimit = false;
 }

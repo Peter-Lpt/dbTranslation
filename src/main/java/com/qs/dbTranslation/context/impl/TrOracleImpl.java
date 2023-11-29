@@ -45,6 +45,7 @@ public class TrOracleImpl extends TrDefaultImpl {
 		DbConfigModel configModel = new DbConfigModel();
 		configModel.setPrimaryIndexFront(false);
 		configModel.setShowNull(false);
+		configModel.setTableLengthLimit(true);
 		return configModel;
 	}
 }
