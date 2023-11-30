@@ -5,6 +5,8 @@ import java.util.Map;
 
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
+import static com.qs.dbTranslation.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
+
 /**
  * oracle 实现
  *
@@ -12,37 +14,42 @@ import com.qs.dbTranslation.model.config.DbConfigModel;
  */
 public class TrOracleImpl extends TrDefaultImpl {
 
-	/**
-	 * 映射map mysql与oracle类型映射
-	 */
-	private static final Map<String, String> MAP = new HashMap<>();
-
-	static {
-		MAP.put("INT", "number");
-		MAP.put("varchar", "varchar2");
-		MAP.put("datetime", "date");
-		MAP.put("float", "number(10, 2)");
-		MAP.put("double", "number(18, 2)");
-		MAP.put("decimal", "number(19, 2)");
-		MAP.put("text", "clob");
-		MAP.put("date", "date");
-		MAP.put("time", "time");
-		MAP.put("timestamp", "timestamp");
-		MAP.put("boolean", "number(1)");
-		MAP.put("blob", "blob");
-		MAP.put("longblob", "blob");
-		MAP.put("tinyblob", "blob");
-		MAP.put("mediumblob", "blob");
+	@Override
+	public Map<String, String> getTypeMapper() {
+		Map<String, String> typeMapper = new HashMap<>();
+		typeMapper.put("int", "number");
+		typeMapper.put("smallint", "number");
+		typeMapper.put("varchar", "nvarchar2");
+		typeMapper.put("datetime", "date");
+		typeMapper.put("float", "number");
+		typeMapper.put("double", "number");
+		typeMapper.put("decimal", "number");
+		typeMapper.put("text", "nvarchar2");
+		typeMapper.put("date", "date");
+		typeMapper.put("time", "time");
+		typeMapper.put("timestamp", "timestamp");
+		typeMapper.put("boolean", "number");
+		typeMapper.put("blob", "blob");
+		typeMapper.put("longblob", "blob");
+		typeMapper.put("tinyblob", "blob");
+		typeMapper.put("mediumblob", "blob");
+		return typeMapper;
 	}
 
 	@Override
-	public Map<String, String> initGetMap() {
-		return MAP;
+	public Map<String, Integer> getTypeValMapper() {
+		Map<String, Integer> typeValMapper = new HashMap<>();
+		typeValMapper.put("text", COLUMN_VAL_NO_HAVE);
+		typeValMapper.put("date", COLUMN_VAL_NO_HAVE);
+		typeValMapper.put("time", COLUMN_VAL_NO_HAVE);
+		typeValMapper.put("timestamp", COLUMN_VAL_NO_HAVE);
+		return typeValMapper;
 	}
 
 	@Override
 	public DbConfigModel dbConfig() {
 		DbConfigModel configModel = new DbConfigModel();
+		configModel.setTypeMapper(getTypeMapper());
 		configModel.setPrimaryIndexFront(false);
 		configModel.setShowNull(false);
 		configModel.setTableLengthLimit(true);

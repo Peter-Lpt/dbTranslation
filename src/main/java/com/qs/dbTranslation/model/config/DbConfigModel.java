@@ -21,9 +21,10 @@ public class DbConfigModel {
 
 	/**
 	 * 类型数值映射 存储固定值 或判断相同，获取判断是否需要存在
-	 * > 0 存在固定值
-	 * = 0 与配置相同
-	 * < 0 不需要配置
+	 * <pre>
+	 *     = 0 与配置相同 COLUMN_VAL_NOTHING
+	 *     = 1 不需要配置 COLUMN_VAL_NO_HAVE
+	 * </pre>
 	 */
 	private Map<String, Integer> typeValMapper;
 

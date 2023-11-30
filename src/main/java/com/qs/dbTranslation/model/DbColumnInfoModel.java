@@ -49,4 +49,9 @@ public class DbColumnInfoModel {
 	 */
 	private Integer ordinalPosition;
 
+	/**
+	 * 字段类型 包含长度
+	 */
+	private String columnType;
+
 }

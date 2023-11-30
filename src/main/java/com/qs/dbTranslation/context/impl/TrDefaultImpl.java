@@ -8,6 +8,7 @@ import javax.annotation.PostConstruct;
 
 import com.qs.dbTranslation.constant.DbTrConstant;
 import com.qs.dbTranslation.constant.DbTrIsEnum;
+import com.qs.dbTranslation.constant.DbTrTypeConstant;
 import com.qs.dbTranslation.context.DbTrStrategyApi;
 import com.qs.dbTranslation.exception.DtException;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
@@ -23,15 +24,24 @@ import com.qs.dbTranslation.model.config.DbConfigModel;
 public abstract class TrDefaultImpl implements DbTrStrategyApi {
 
 	/**
-	 * 映射map
+	 * 获取类型映射map
 	 */
-	private Map<String, String> map = new HashMap<>();
+	private Map<String, String> typeMap = new HashMap<>();
 
-	@PostConstruct
-	private void setMap() throws DtException {
-		map = initGetMap();
-		if (map.isEmpty()) {
-			throw new DtException("需要配置映射关系");
+	/**
+	 * 获取类型值映射map
+	 */
+	private Map<String, Integer> typeValMap = new HashMap<>();
+
+	public void setTypeMap(Map<String, String> typeMap) {
+		for (Map.Entry<String, String> entry : typeMap.entrySet()) {
+			this.typeMap.put(entry.getKey().toUpperCase(), entry.getValue().toUpperCase());
+		}
+	}
+
+	public void setTypeValMap(Map<String, Integer> typeValMap) {
+		for (Map.Entry<String, Integer> entry : typeValMap.entrySet()) {
+			this.typeValMap.put(entry.getKey().toUpperCase(), entry.getValue());
 		}
 	}
 
@@ -42,7 +52,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 
 	@Override
 	public String getCreateSql(String tableName, DbTableInfo dbTableInfo) {
-		StringBuffer sql = new StringBuffer();
+		StringBuilder sql = new StringBuilder();
 		sql.append("CREATE TABLE ").append(tableName).append("(");
 
 		DbConfigModel dbConfigModel = dbConfig();
@@ -55,20 +65,27 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 		return sql.toString();
 	}
 
+	/**
+	 * 组装字段sql
+	 */
 	private String wrapperColumnSql(String tableName, DbTableInfo dbTableInfo, boolean primaryIndexFront) {
+		// map 赋值
+		setTypeMap(getTypeMapper());
+		setTypeValMap(getTypeValMapper());
 		// sql
 		StringBuilder columnSql = new StringBuilder();
 
 		// 获取信息
 		List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
 		List<DbIndexModel> indexModels = dbTableInfo.getIndexModels();
-		// 过滤获取主键信息
+		// 获取主键信息
 		DbIndexModel primIndexModel = indexModels.stream().filter(item -> DbTrConstant.PRIMARY.equals(item.getIndexName())).findFirst().orElse(null);
 		if (primIndexModel == null) {
 			throw new DtException("获取主键[失败]");
 		}
 		String primColumnName = primIndexModel.getColumnName();
 		String tableNamePk = tableName + "_PK";
+		// pk索引名称的缩略处理
 		tableNamePk = handleTableNamePk(tableNamePk);
 		String primColumnSql = ",CONSTRAINT " + tableNamePk + " PRIMARY KEY (" + primColumnName + ")";
 
@@ -80,6 +97,14 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			Integer dataLength = model.getDataLength();
 			Boolean defaultValue = model.getDefaultValue();
 			String isNullable = model.getIsNullable();
+			String columnType = model.getColumnType();
+
+			// 数据类型处理
+			dataType = this.handleDataType(dataType);
+
+			// 数据长度映射处理
+			dataLength = this.handleDataLength(dataType, dataLength, columnType);
+
 			columnSql.append(columnName).append(" ").append(dataType);
 			if (dataLength != null && dataLength != 0) {
 				columnSql.append("(").append(dataLength).append(")");
@@ -107,6 +132,27 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			columnSql.append(primColumnSql);
 		}
 		return columnSql.toString();
+	}
+
+	/**
+	 * 处理字段数据
+	 */
+	private Integer handleDataLength(String dataType, Integer dataLength, String columnType) {
+		String upperCaseColumnType = columnType.toUpperCase();
+		if (typeValMap.containsKey(dataType)) {
+			if (typeValMap.get(dataType).equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
+				return null;
+			}
+		}
+		// 需要处理
+		return dataLength;
+	}
+
+	/**
+	 * 处理数据类型
+	 */
+	private String handleDataType(String dataType) {
+		return typeMap.getOrDefault(dataType.toUpperCase(), dataType.toUpperCase());
 	}
 
 	/**
@@ -138,11 +184,18 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	}
 
 	/**
-	 * 设置map
+	 * 获取类型映射map
 	 *
-	 * @return 配置map
+	 * @return 类型映射map
 	 */
-	public abstract Map<String, String> initGetMap();
+	public abstract Map<String, String> getTypeMapper();
+
+	/**
+	 * 获取类型与长度值映射map
+	 *
+	 * @return 类型与长度值映射map
+	 */
+	public abstract Map<String, Integer> getTypeValMapper();
 
 	/**
 	 * 配置对应数据库的映射的配置。
