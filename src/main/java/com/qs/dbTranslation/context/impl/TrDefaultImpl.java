@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.PostConstruct;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.qs.dbTranslation.constant.DbTrConstant;
 import com.qs.dbTranslation.constant.DbTrIsEnum;
@@ -103,11 +104,11 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			dataType = this.handleDataType(dataType);
 
 			// 数据长度映射处理
-			dataLength = this.handleDataLength(dataType, dataLength, columnType);
+			String dataLengthStr = this.handleDataLength(dataType, dataLength, columnType);
 
 			columnSql.append(columnName).append(" ").append(dataType);
-			if (dataLength != null && dataLength != 0) {
-				columnSql.append("(").append(dataLength).append(")");
+			if (dataLengthStr != null && !"".equals(dataLengthStr)) {
+				columnSql.append("(").append(dataLengthStr).append(")");
 			}
 			if (columnName.equals(primColumnName)) {
 				columnSql.append(" NOT NULL");
@@ -135,17 +136,33 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	}
 
 	/**
-	 * 处理字段数据
+	 * 处理字段长度数据
 	 */
-	private Integer handleDataLength(String dataType, Integer dataLength, String columnType) {
+	private String handleDataLength(String dataType, Integer dataLength, String columnType) {
 		String upperCaseColumnType = columnType.toUpperCase();
-		if (typeValMap.containsKey(dataType)) {
-			if (typeValMap.get(dataType).equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
+		if (typeValMap.containsKey(dataType.toUpperCase())) {
+			if (typeValMap.get(dataType.toUpperCase()).equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
 				return null;
 			}
 		}
+		if (dataLength == null) {
+			// 获取columnType括号中的数据。
+			String regex = "\\((.*?)\\)";
+			// 编译正则表达式
+			Pattern pattern = Pattern.compile(regex);
+			// 创建匹配器
+			Matcher matcher = pattern.matcher(upperCaseColumnType);
+			// 使用非贪婪匹配
+			if (matcher.find()) {
+				String val = matcher.group(1);
+				if (val.contains(",")) {
+					val = val.split(",")[0];
+				}
+				return val;
+			}
+		}
 		// 需要处理
-		return dataLength;
+		return dataLength + "";
 	}
 
 	/**
