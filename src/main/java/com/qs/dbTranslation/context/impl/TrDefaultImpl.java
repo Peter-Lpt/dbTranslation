@@ -15,6 +15,7 @@ import com.qs.dbTranslation.exception.DtException;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
 import com.qs.dbTranslation.model.DbTableInfo;
+import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
 /**
@@ -206,6 +207,13 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 * @return 类型映射map
 	 */
 	public abstract Map<String, String> getTypeMapper();
+
+	/**
+	 * 获取类型映射map
+	 *
+	 * @return 类型映射map
+	 */
+	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
 
 	/**
 	 * 获取类型与长度值映射map
