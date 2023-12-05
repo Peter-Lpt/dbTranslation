@@ -28,12 +28,17 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	/**
 	 * 获取类型映射map
 	 */
-	private Map<String, String> typeMap = new HashMap<>();
+	private final Map<String, String> typeMap = new HashMap<>();
 
 	/**
 	 * 获取类型值映射map
 	 */
-	private Map<String, Integer> typeValMap = new HashMap<>();
+	private final Map<String, Integer> typeValMap = new HashMap<>();
+
+	/**
+	 * 类型配置映射map
+	 */
+	private final Map<String, IFiledConfigModel> typeConfigMap = new HashMap<>();
 
 	public void setTypeMap(Map<String, String> typeMap) {
 		for (Map.Entry<String, String> entry : typeMap.entrySet()) {
@@ -44,6 +49,12 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	public void setTypeValMap(Map<String, Integer> typeValMap) {
 		for (Map.Entry<String, Integer> entry : typeValMap.entrySet()) {
 			this.typeValMap.put(entry.getKey().toUpperCase(), entry.getValue());
+		}
+	}
+
+	public void setTypeConfigMap(Map<String, IFiledConfigModel> typeConfigMap) {
+		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
+			this.typeConfigMap.put(entry.getKey().toUpperCase(), entry.getValue());
 		}
 	}
 
@@ -72,8 +83,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 */
 	private String wrapperColumnSql(String tableName, DbTableInfo dbTableInfo, boolean primaryIndexFront) {
 		// map 赋值
-		setTypeMap(getTypeMapper());
-		setTypeValMap(getTypeValMapper());
+		setTypeConfigMap(getTypeConfigMap());
 		// sql
 		StringBuilder columnSql = new StringBuilder();
 
@@ -101,13 +111,16 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			String isNullable = model.getIsNullable();
 			String columnType = model.getColumnType();
 
-			// 数据类型处理
-			dataType = this.handleDataType(dataType);
+			// 大写 dataType
+			dataType = dataType.toUpperCase();
 
+			// 数据类型处理
+			String iDataType = this.handleDataType(dataType);
 			// 数据长度映射处理
 			String dataLengthStr = this.handleDataLength(dataType, dataLength, columnType);
 
-			columnSql.append(columnName).append(" ").append(dataType);
+			// 组装sql
+			columnSql.append(columnName).append(" ").append(iDataType);
 			if (dataLengthStr != null && !"".equals(dataLengthStr)) {
 				columnSql.append("(").append(dataLengthStr).append(")");
 			}
@@ -141,8 +154,12 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 */
 	private String handleDataLength(String dataType, Integer dataLength, String columnType) {
 		String upperCaseColumnType = columnType.toUpperCase();
-		if (typeValMap.containsKey(dataType.toUpperCase())) {
-			if (typeValMap.get(dataType.toUpperCase()).equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
+		if (typeConfigMap.containsKey(dataType)) {
+			IFiledConfigModel configModel = typeConfigMap.get(dataType);
+			if (configModel.getTypeVal() != null) {
+				if (configModel.getTypeVal().equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
+					return null;
+				}
 				return null;
 			}
 		}
@@ -170,7 +187,15 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 * 处理数据类型
 	 */
 	private String handleDataType(String dataType) {
-		return typeMap.getOrDefault(dataType.toUpperCase(), dataType.toUpperCase());
+		if (typeConfigMap.containsKey(dataType)) {
+			IFiledConfigModel configModel = typeConfigMap.get(dataType);
+			String type = configModel.getType();
+			if (type == null || "".equals(type)) {
+				return dataType;
+			}
+			return type.toUpperCase();
+		}
+		return dataType;
 	}
 
 	/**
@@ -206,21 +231,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 *
 	 * @return 类型映射map
 	 */
-	public abstract Map<String, String> getTypeMapper();
-
-	/**
-	 * 获取类型映射map
-	 *
-	 * @return 类型映射map
-	 */
 	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
-
-	/**
-	 * 获取类型与长度值映射map
-	 *
-	 * @return 类型与长度值映射map
-	 */
-	public abstract Map<String, Integer> getTypeValMapper();
 
 	/**
 	 * 配置对应数据库的映射的配置。
