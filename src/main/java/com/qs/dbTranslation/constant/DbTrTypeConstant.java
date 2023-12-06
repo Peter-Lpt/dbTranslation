@@ -11,6 +11,22 @@ public interface DbTrTypeConstant {
 
 	String DB2 = "db2";
 
+	String DM = "dm";
+
+	String GBASE = "gbase";
+
+	String HIGHGO = "highgo";
+
+	String KINGBASE = "kingbase";
+
+	String OSCAR = "oscar";
+
+	String POSTGRESQL = "postgresql";
+
+	String SQLSERVER = "sqlserver";
+
+	String SYBASE = "sybase";
+
 	/**
 	 * 字段长度无需处理
 	 */

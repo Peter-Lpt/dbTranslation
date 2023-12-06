@@ -23,35 +23,27 @@ import com.qs.dbTranslation.service.DbTrService;
 @Service
 public class DbTrServiceImpl implements DbTrService {
 
-	@Resource private DbTrMapper dbTrMapper;
+	@Resource
+	private DbTrMapper dbTrMapper;
 
 	@Override
 	public String getCreateSql(String dbName, String tableName, String dbType) {
-		// 获取列表信息
-		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
-		// 获取表索引
-		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfo(dbName, tableName);
-		// [暂时不做外键的处理]
+		// 获取db表信息
+		DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
+
 		// 获取对应实现类
 		DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
 
-		DbTableInfo dbTableInfo = new DbTableInfo();
-		dbTableInfo.setColumnInfo(columnInfo);
-		dbTableInfo.setIndexModels(indexModels);
 		return dbTrStrategyApi.getCreateSql(tableName, dbTableInfo);
 	}
 
 	@Override
 	public Map<String, String> getAllCreateSql(String dbName, String tableName) {
-		// 获取列表信息
-		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
-		// 获取表索引
-		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfo(dbName, tableName);
-		DbTableInfo dbTableInfo = new DbTableInfo();
-		dbTableInfo.setColumnInfo(columnInfo);
-		dbTableInfo.setIndexModels(indexModels);
+		// 获取db表信息
+		DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
 
 		Map<String, String> result = new HashMap<>();
+		// 获取全部的实现映射
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			DbTrStrategyApi value = entry.getValue();
@@ -59,4 +51,20 @@ public class DbTrServiceImpl implements DbTrService {
 		}
 		return result;
 	}
+
+	/**
+	 * 获取表信息
+	 */
+	private DbTableInfo getDbTableInfo(String dbName, String tableName) {
+		// 获取列表信息
+		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
+		// 获取表索引
+		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfo(dbName, tableName);
+		// [暂时不做外键的处理]
+		DbTableInfo dbTableInfo = new DbTableInfo();
+		dbTableInfo.setColumnInfo(columnInfo);
+		dbTableInfo.setIndexModels(indexModels);
+		return dbTableInfo;
+	}
+
 }

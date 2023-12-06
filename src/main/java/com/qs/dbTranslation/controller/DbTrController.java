@@ -23,7 +23,8 @@ import com.qs.dbTranslation.util.DbTrUtil;
 @ResponseBody
 public class DbTrController {
 
-	@Resource private DbTrService dbTrService;
+	@Resource
+	private DbTrService dbTrService;
 
 	@GetMapping("/test")
 	public DataResponse test(String dbName, String userName, String password, String tableName) throws SQLException {

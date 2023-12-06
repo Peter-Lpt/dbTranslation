@@ -10,6 +10,7 @@ import static com.qs.dbTranslation.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
 
 /**
  * db2 实现
+ *
  * @author qs
  */
 public class TrDb2Impl extends TrDefaultImpl {
