@@ -80,6 +80,37 @@
         </dependency>
 
     </dependencies>
+
+    <!--多环境配置-->
+    <profiles>
+        <profile>
+            <!--环境的唯一ID-->
+            <id>local</id>
+            <properties>
+                <!--定义环境的属性，此处的标签是自定义的。比如<env>dev</env> 也是可以的 -->
+                <!--这个标签要在application.yml配置中用到-->
+                <profile.env>local</profile.env>
+            </properties>
+            <!--默认环境-->
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <profile.env>dev</profile.env>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <profile.env>prod</profile.env>
+            </properties>
+        </profile>
+    </profiles>
+
+
     <build>
         <plugins>
             <plugin>
@@ -111,6 +142,13 @@
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
+                <!-- 开启过滤，用指定的参数替换directory下的文件中的参数 -->
+                <filtering>true</filtering>
+                <!-- 多环境打包 -->
+                <includes>
+                    <include>application.yml</include>
+                    <include>application-${profile.env}.yml</include>
+                </includes>
             </resource>
             <resource>
                 <directory>src/main/java</directory>

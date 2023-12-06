@@ -1,6 +1,8 @@
 server:
   port: 9011
 spring:
+  profiles:
+    active: @profile.env@
   datasource:
     url: jdbc:mysql://localhost:3306/db_tr?useSSL=false&serverTimezone=UTC
     username: root
