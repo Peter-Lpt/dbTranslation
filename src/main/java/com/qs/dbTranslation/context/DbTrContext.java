@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
+import com.qs.dbTranslation.context.impl.TrDb2Impl;
 import com.qs.dbTranslation.context.impl.TrOracleImpl;
 
 /**
@@ -17,6 +18,7 @@ public class DbTrContext {
 
 	static {
 		map.put(DbTrTypeConstant.ORACLE, new TrOracleImpl());
+		map.put(DbTrTypeConstant.DB2, new TrDb2Impl());
 	}
 
 	public DbTrContext() {
@@ -27,5 +29,9 @@ public class DbTrContext {
 	 */
 	public static DbTrStrategyApi dbTrStrategy(String dbType) {
 		return map.get(dbType);
+	}
+
+	public static Map<String, DbTrStrategyApi> getMap() {
+		return map;
 	}
 }

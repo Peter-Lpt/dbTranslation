@@ -26,37 +26,29 @@ import com.qs.dbTranslation.model.config.DbConfigModel;
 public abstract class TrDefaultImpl implements DbTrStrategyApi {
 
 	/**
-	 * 获取类型映射map
-	 */
-	private final Map<String, String> typeMap = new HashMap<>();
-
-	/**
-	 * 获取类型值映射map
-	 */
-	private final Map<String, Integer> typeValMap = new HashMap<>();
-
-	/**
 	 * 类型配置映射map
 	 */
 	private final Map<String, IFiledConfigModel> typeConfigMap = new HashMap<>();
-
-	public void setTypeMap(Map<String, String> typeMap) {
-		for (Map.Entry<String, String> entry : typeMap.entrySet()) {
-			this.typeMap.put(entry.getKey().toUpperCase(), entry.getValue().toUpperCase());
-		}
-	}
-
-	public void setTypeValMap(Map<String, Integer> typeValMap) {
-		for (Map.Entry<String, Integer> entry : typeValMap.entrySet()) {
-			this.typeValMap.put(entry.getKey().toUpperCase(), entry.getValue());
-		}
-	}
 
 	public void setTypeConfigMap(Map<String, IFiledConfigModel> typeConfigMap) {
 		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
 			this.typeConfigMap.put(entry.getKey().toUpperCase(), entry.getValue());
 		}
 	}
+
+	/**
+	 * 配置对应数据库的映射的配置。
+	 *
+	 * @return 对应数据库配置model
+	 */
+	public abstract DbConfigModel dbConfig();
+
+	/**
+	 * 获取类型映射map
+	 *
+	 * @return 类型映射map
+	 */
+	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
 
 	@Override
 	public void export(String path) {
@@ -154,6 +146,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 	 */
 	private String handleDataLength(String dataType, Integer dataLength, String columnType) {
 		String upperCaseColumnType = columnType.toUpperCase();
+		boolean ignorePrecis = false;
 		if (typeConfigMap.containsKey(dataType)) {
 			IFiledConfigModel configModel = typeConfigMap.get(dataType);
 			if (configModel.getTypeVal() != null) {
@@ -162,6 +155,7 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 				}
 				return null;
 			}
+			ignorePrecis = configModel.isIgnorePrecis();
 		}
 		if (dataLength == null) {
 			// 获取columnType括号中的数据。
@@ -173,7 +167,8 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			// 使用非贪婪匹配
 			if (matcher.find()) {
 				String val = matcher.group(1);
-				if (val.contains(",")) {
+				// 若需要精度，则直接返回，不需要精度且包含 ， 则只返回第一个数
+				if (!ignorePrecis && val.contains(",")) {
 					val = val.split(",")[0];
 				}
 				return val;
@@ -225,19 +220,5 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			return String.join("_", resultList);
 		}
 	}
-
-	/**
-	 * 获取类型映射map
-	 *
-	 * @return 类型映射map
-	 */
-	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
-
-	/**
-	 * 配置对应数据库的映射的配置。
-	 *
-	 * @return 对应数据库配置model
-	 */
-	public abstract DbConfigModel dbConfig();
 
 }

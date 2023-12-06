@@ -1,8 +1,8 @@
 package com.qs.dbTranslation.service.impl;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-
+import java.util.Map;
 import javax.annotation.Resource;
 
 import org.springframework.stereotype.Service;
@@ -23,8 +23,7 @@ import com.qs.dbTranslation.service.DbTrService;
 @Service
 public class DbTrServiceImpl implements DbTrService {
 
-	@Resource
-	private DbTrMapper dbTrMapper;
+	@Resource private DbTrMapper dbTrMapper;
 
 	@Override
 	public String getCreateSql(String dbName, String tableName, String dbType) {
@@ -40,5 +39,24 @@ public class DbTrServiceImpl implements DbTrService {
 		dbTableInfo.setColumnInfo(columnInfo);
 		dbTableInfo.setIndexModels(indexModels);
 		return dbTrStrategyApi.getCreateSql(tableName, dbTableInfo);
+	}
+
+	@Override
+	public Map<String, String> getAllCreateSql(String dbName, String tableName) {
+		// 获取列表信息
+		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
+		// 获取表索引
+		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfo(dbName, tableName);
+		DbTableInfo dbTableInfo = new DbTableInfo();
+		dbTableInfo.setColumnInfo(columnInfo);
+		dbTableInfo.setIndexModels(indexModels);
+
+		Map<String, String> result = new HashMap<>();
+		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
+		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
+			DbTrStrategyApi value = entry.getValue();
+			result.put(entry.getKey(), value.getCreateSql(tableName, dbTableInfo));
+		}
+		return result;
 	}
 }

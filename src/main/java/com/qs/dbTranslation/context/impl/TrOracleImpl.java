@@ -28,21 +28,23 @@ public class TrOracleImpl extends TrDefaultImpl {
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
 		IFiledConfigModel number = new IFiledConfigModel("number");
-		IFiledConfigModel nvarchar2 = new IFiledConfigModel("nvarchar2");
 		IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
-		IFiledConfigModel time = new IFiledConfigModel("time", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel timestamp = new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel blob = new IFiledConfigModel("blob");
 		map.put("int", number);
+		map.put("tinyint", number);
 		map.put("smallint", number);
-		map.put("varchar", nvarchar2);
-		map.put("datetime", date);
+		map.put("mediumint", number);
+		map.put("bigint", number);
 		map.put("float", number);
 		map.put("double", number);
 		map.put("decimal", number);
+		map.put("char", new IFiledConfigModel("char"));
+		map.put("varchar", new IFiledConfigModel("nvarchar2"));
 		map.put("text", new IFiledConfigModel("nvarchar2", COLUMN_VAL_NO_HAVE));
 		map.put("date", date);
-		map.put("time", time);
+		map.put("time", date);
+		map.put("datetime", date);
 		map.put("timestamp", timestamp);
 		map.put("boolean", number);
 		map.put("blob", blob);

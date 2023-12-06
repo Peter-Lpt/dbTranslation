@@ -9,6 +9,8 @@ public interface DbTrTypeConstant {
 
 	String ORACLE = "oracle";
 
+	String DB2 = "db2";
+
 	/**
 	 * 字段长度无需处理
 	 */

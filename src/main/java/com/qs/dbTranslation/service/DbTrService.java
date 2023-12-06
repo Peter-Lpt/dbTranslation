@@ -1,5 +1,7 @@
 package com.qs.dbTranslation.service;
 
+import java.util.Map;
+
 /**
  * DB 服务类
  *
@@ -16,4 +18,13 @@ public interface DbTrService {
 	 * @return sql 字符串
 	 */
 	String getCreateSql(String dbName, String tableName, String dbType);
+
+	/**
+	 * 生成sql 全部
+	 *
+	 * @param dbName    数据库名
+	 * @param tableName 表名
+	 * @return map 类型和sql映射map
+	 */
+	Map<String, String> getAllCreateSql(String dbName, String tableName);
 }
