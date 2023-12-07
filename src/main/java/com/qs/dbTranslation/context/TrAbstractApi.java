@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.context.impl;
+package com.qs.dbTranslation.context;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,7 +10,6 @@ import java.util.regex.Pattern;
 import com.qs.dbTranslation.constant.DbTrConstant;
 import com.qs.dbTranslation.constant.DbTrIsEnum;
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
-import com.qs.dbTranslation.context.DbTrStrategyApi;
 import com.qs.dbTranslation.exception.DtException;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
@@ -23,7 +22,7 @@ import com.qs.dbTranslation.model.config.DbConfigModel;
  *
  * @author qs
  */
-public abstract class TrDefaultImpl implements DbTrStrategyApi {
+public abstract class TrAbstractApi implements DbTrStrategyApi {
 
 	/**
 	 * 类型配置映射map
@@ -32,7 +31,9 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 
 	public void setTypeConfigMap(Map<String, IFiledConfigModel> typeConfigMap) {
 		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
-			this.typeConfigMap.put(entry.getKey().toUpperCase(), entry.getValue());
+			if (entry.getValue() != null) {
+				this.typeConfigMap.put(entry.getKey().toUpperCase(), entry.getValue());
+			}
 		}
 	}
 
@@ -117,10 +118,11 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 				columnSql.append("(").append(dataLengthStr).append(")");
 			}
 			if (columnName.equals(primColumnName)) {
-				columnSql.append(" NOT NULL");
 				if (primaryIndexFront) {
 					primColumnSql = " PRIMARY KEY CONSTRAINT " + tableNamePk;
 					columnSql.append(primColumnSql);
+				} else {
+					columnSql.append(" NOT NULL");
 				}
 			} else {
 				if (DbTrIsEnum.trFlag(isNullable)) {
@@ -175,6 +177,9 @@ public abstract class TrDefaultImpl implements DbTrStrategyApi {
 			}
 		}
 		// 需要处理
+		if (dataLength == null) {
+			return null;
+		}
 		return dataLength + "";
 	}
 

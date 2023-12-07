@@ -6,6 +6,8 @@ import java.util.Map;
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
 import com.qs.dbTranslation.context.impl.TrDb2Impl;
 import com.qs.dbTranslation.context.impl.TrDmImpl;
+import com.qs.dbTranslation.context.impl.TrGBaseImpl;
+import com.qs.dbTranslation.context.impl.TrHighGoImpl;
 import com.qs.dbTranslation.context.impl.TrOracleImpl;
 
 /**
@@ -21,6 +23,8 @@ public class DbTrContext {
 		map.put(DbTrTypeConstant.ORACLE, new TrOracleImpl());
 		map.put(DbTrTypeConstant.DB2, new TrDb2Impl());
 		map.put(DbTrTypeConstant.DM, new TrDmImpl());
+		map.put(DbTrTypeConstant.GBASE, new TrGBaseImpl());
+		map.put(DbTrTypeConstant.HIGHGO, new TrHighGoImpl());
 	}
 
 	public DbTrContext() {

@@ -3,6 +3,7 @@ package com.qs.dbTranslation.context.impl;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.qs.dbTranslation.context.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
@@ -13,7 +14,7 @@ import static com.qs.dbTranslation.constant.DbTrTypeConstant.*;
  *
  * @author qs
  */
-public class TrOracleImpl extends TrDefaultImpl {
+public class TrOracleImpl extends TrAbstractApi {
 
 	@Override
 	public DbConfigModel dbConfig() {
@@ -30,6 +31,7 @@ public class TrOracleImpl extends TrDefaultImpl {
 		IFiledConfigModel number = new IFiledConfigModel("number");
 		IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel timestamp = new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE);
+		IFiledConfigModel nvarchar2 = new IFiledConfigModel("nvarchar2", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel blob = new IFiledConfigModel("blob");
 		map.put("int", number);
 		map.put("tinyint", number);
@@ -41,16 +43,18 @@ public class TrOracleImpl extends TrDefaultImpl {
 		map.put("decimal", number);
 		map.put("char", new IFiledConfigModel("char"));
 		map.put("varchar", new IFiledConfigModel("nvarchar2"));
-		map.put("text", new IFiledConfigModel("nvarchar2", COLUMN_VAL_NO_HAVE));
+		map.put("text", nvarchar2);
+		map.put("mediumtext", nvarchar2);
+		map.put("longtext", nvarchar2);
 		map.put("date", date);
 		map.put("time", date);
 		map.put("datetime", date);
 		map.put("timestamp", timestamp);
 		map.put("boolean", number);
 		map.put("blob", blob);
-		map.put("longblob", blob);
 		map.put("tinyblob", blob);
 		map.put("mediumblob", blob);
+		map.put("longblob", blob);
 		return map;
 	}
 }

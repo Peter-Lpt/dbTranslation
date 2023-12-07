@@ -3,15 +3,18 @@ package com.qs.dbTranslation.context.impl;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.qs.dbTranslation.context.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
+
+import static com.qs.dbTranslation.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
 
 /**
  * dm 实现
  *
  * @author qs
  */
-public class TrDmImpl extends TrDefaultImpl {
+public class TrDmImpl extends TrAbstractApi {
 
 	@Override
 	public DbConfigModel dbConfig() {
@@ -25,6 +28,14 @@ public class TrDmImpl extends TrDefaultImpl {
 	@Override
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
+		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
+		map.put("text", clob);
+		map.put("mediumtext", clob);
+		map.put("longtext", clob);
+		map.put("date", new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE));
+		map.put("time", new IFiledConfigModel("time", COLUMN_VAL_NO_HAVE));
+		map.put("datetime", new IFiledConfigModel("datetime", COLUMN_VAL_NO_HAVE));
+		map.put("timestamp", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
 		return map;
 	}
 }
