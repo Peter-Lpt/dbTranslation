@@ -52,8 +52,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
 
 	@Override
-	public void export(String path) {
-
+	public byte[] export() {
+		return null;
 	}
 
 	@Override

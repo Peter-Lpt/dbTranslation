@@ -12,9 +12,9 @@ public interface DbTrStrategyApi {
 	/**
 	 * 导出到文件目录下
 	 *
-	 * @param path 目标文件目录
+	 * @return 返回二进制数据
 	 */
-	void export(String path);
+	byte[] export();
 
 	/**
 	 * 生成创建sql

@@ -10,11 +10,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
-import com.qs.dbTranslation.constant.DbTrIsEnum;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
-import com.qs.dbTranslation.service.DbTrService;
-
-import cn.hutool.extra.spring.SpringUtil;
 
 /**
  * 处理工具类
@@ -90,6 +86,7 @@ public class DbTrUtil {
 	 * @return 表信息
 	 * @throws SQLException 数据库操作异常
 	 */
+	@Deprecated
 	public static JSONArray getTableInfo(String url, String username, String password, String tableName) throws SQLException {
 		List<DbColumnInfoModel> list = getTableInfoModels(url, username, password, tableName);
 		return JSONArray.parseArray(JSON.toJSONString(list));
