@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import com.qs.dbTranslation.context.DbTrContext;
 import com.qs.dbTranslation.context.DbTrStrategyApi;
+import com.qs.dbTranslation.jdbc.DbJdbcContent;
 import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
@@ -30,6 +31,9 @@ public class DbTrServiceImpl implements DbTrService {
 	@Resource
 	private DbTrMapper dbTrMapper;
 
+	@Resource
+	private DbJdbcContent jdbcService;
+
 	@Override
 	public String getCreateSql(String dbName, String tableName, String dbType) {
 		// 获取db表信息
@@ -44,7 +48,7 @@ public class DbTrServiceImpl implements DbTrService {
 	@Override
 	public Map<String, String> getAllCreateSql(String dbName, String tableName) {
 		// 获取db表信息
-		DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
+		DbTableInfo dbTableInfo = getDbTableInfoUtil(dbName, tableName);
 
 		Map<String, String> result = new HashMap<>();
 		// 获取全部的实现映射
@@ -65,6 +69,21 @@ public class DbTrServiceImpl implements DbTrService {
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
 		// 获取表索引
 		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfo(dbName, tableName);
+		// [暂时不做外键的处理]
+		DbTableInfo dbTableInfo = new DbTableInfo();
+		dbTableInfo.setColumnInfo(columnInfo);
+		dbTableInfo.setIndexModels(indexModels);
+		return dbTableInfo;
+	}
+
+	/**
+	 * 获取表信息
+	 */
+	private DbTableInfo getDbTableInfoUtil(String dbName, String tableName) {
+		// 获取列表信息
+		List<DbColumnInfoModel> columnInfo = jdbcService.getColumnInfo(dbName, tableName);
+		// 获取表索引
+		List<DbIndexModel> indexModels = jdbcService.getIndexInfo(dbName, tableName);
 		// [暂时不做外键的处理]
 		DbTableInfo dbTableInfo = new DbTableInfo();
 		dbTableInfo.setColumnInfo(columnInfo);

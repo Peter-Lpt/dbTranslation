@@ -29,7 +29,7 @@ public class DbTrController {
 	@GetMapping("/test")
 	public DataResponse test(String dbName, String userName, String password, String tableName) throws SQLException {
 		String url = "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC";
-		JSONArray tableInfo = DbTrUtil.getTableInfo(url, userName, password, tableName);
+		JSONArray tableInfo = DbTrUtil.getTableInfo(url, userName, password, dbName, tableName);
 		return new SuccessResponse(tableInfo);
 	}
 
