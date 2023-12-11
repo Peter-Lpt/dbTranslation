@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Resource;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.qs.dbTranslation.context.DbTrContext;
@@ -22,6 +24,8 @@ import com.qs.dbTranslation.service.DbTrService;
  */
 @Service
 public class DbTrServiceImpl implements DbTrService {
+
+	public static final Logger LOGGER = LoggerFactory.getLogger(DbTrServiceImpl.class);
 
 	@Resource
 	private DbTrMapper dbTrMapper;
@@ -48,6 +52,7 @@ public class DbTrServiceImpl implements DbTrService {
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			DbTrStrategyApi value = entry.getValue();
 			result.put(entry.getKey(), value.getCreateSql(tableName, dbTableInfo));
+			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", entry.getKey());
 		}
 		return result;
 	}

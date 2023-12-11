@@ -7,10 +7,12 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.qs.dbTranslation.constant.DbTrConstant;
 import com.qs.dbTranslation.constant.DbTrIsEnum;
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
-import com.qs.dbTranslation.exception.DtException;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
 import com.qs.dbTranslation.model.DbTableInfo;
@@ -23,6 +25,8 @@ import com.qs.dbTranslation.model.config.DbConfigModel;
  * @author qs
  */
 public abstract class TrAbstractApi implements DbTrStrategyApi {
+
+	public static final Logger LOGGER = LoggerFactory.getLogger(TrAbstractApi.class);
 
 	/**
 	 * 类型配置映射map
@@ -84,15 +88,15 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 		List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
 		List<DbIndexModel> indexModels = dbTableInfo.getIndexModels();
 		// 获取主键信息
+		String primColumnName = "";
+		String primColumnSql = "";
 		DbIndexModel primIndexModel = indexModels.stream().filter(item -> DbTrConstant.PRIMARY.equals(item.getIndexName())).findFirst().orElse(null);
 		if (primIndexModel == null) {
-			throw new DtException("获取主键[失败]");
+			LOGGER.warn("[DB-TR]未获取到表的组件数据");
+		} else {
+			primColumnName = primIndexModel.getColumnName();
+			primColumnSql = getPrimColumnSql(primaryIndexFront, tableName, primColumnName);
 		}
-		String primColumnName = primIndexModel.getColumnName();
-		String tableNamePk = tableName + "_PK";
-		// pk索引名称的缩略处理
-		tableNamePk = handleTableNamePk(tableNamePk);
-		String primColumnSql = ",CONSTRAINT " + tableNamePk + " PRIMARY KEY (" + primColumnName + ")";
 
 		DbConfigModel dbConfigModel = dbConfig();
 		boolean showNull = dbConfigModel.isShowNull();
@@ -118,8 +122,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 				columnSql.append("(").append(dataLengthStr).append(")");
 			}
 			if (columnName.equals(primColumnName)) {
-				if (primaryIndexFront) {
-					primColumnSql = " PRIMARY KEY CONSTRAINT " + tableNamePk;
+				if (primaryIndexFront && !"".equals(primColumnSql)) {
 					columnSql.append(primColumnSql);
 				} else {
 					columnSql.append(" NOT NULL");
@@ -141,6 +144,20 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 			columnSql.append(primColumnSql);
 		}
 		return columnSql.toString();
+	}
+
+	/**
+	 * 获取主键索引组装的sql
+	 */
+	private String getPrimColumnSql(boolean primaryIndexFront, String tableName, String primColumnName) {
+		String tableNamePk = tableName + "_PK";
+		if (!primaryIndexFront) {
+			// pk索引名称的缩略处理
+			tableNamePk = handleTableNamePk(tableNamePk);
+			return ",CONSTRAINT " + tableNamePk + " PRIMARY KEY (" + primColumnName + ")";
+		} else {
+			return " PRIMARY KEY CONSTRAINT " + tableNamePk;
+		}
 	}
 
 	/**

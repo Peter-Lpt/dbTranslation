@@ -8,7 +8,13 @@ import com.qs.dbTranslation.context.impl.TrDb2Impl;
 import com.qs.dbTranslation.context.impl.TrDmImpl;
 import com.qs.dbTranslation.context.impl.TrGBaseImpl;
 import com.qs.dbTranslation.context.impl.TrHighGoImpl;
+import com.qs.dbTranslation.context.impl.TrInformixImpl;
+import com.qs.dbTranslation.context.impl.TrKingBaseImpl;
 import com.qs.dbTranslation.context.impl.TrOracleImpl;
+import com.qs.dbTranslation.context.impl.TrOscarImpl;
+import com.qs.dbTranslation.context.impl.TrPostgresqlImpl;
+import com.qs.dbTranslation.context.impl.TrSqlserverImpl;
+import com.qs.dbTranslation.context.impl.TrSybaseImpl;
 
 /**
  * db转换策略控制
@@ -25,6 +31,12 @@ public class DbTrContext {
 		map.put(DbTrTypeConstant.DM, new TrDmImpl());
 		map.put(DbTrTypeConstant.GBASE, new TrGBaseImpl());
 		map.put(DbTrTypeConstant.HIGHGO, new TrHighGoImpl());
+		map.put(DbTrTypeConstant.INFORMIX, new TrInformixImpl());
+		map.put(DbTrTypeConstant.KINGBASE, new TrKingBaseImpl());
+		map.put(DbTrTypeConstant.OSCAR, new TrOscarImpl());
+		map.put(DbTrTypeConstant.POSTGRESQL, new TrPostgresqlImpl());
+		map.put(DbTrTypeConstant.SQLSERVER, new TrSqlserverImpl());
+		map.put(DbTrTypeConstant.SYBASE, new TrSybaseImpl());
 	}
 
 	public DbTrContext() {

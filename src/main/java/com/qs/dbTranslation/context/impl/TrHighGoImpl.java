@@ -19,7 +19,7 @@ public class TrHighGoImpl extends TrAbstractApi {
 		DbConfigModel configModel = new DbConfigModel();
 		configModel.setPrimaryIndexFront(false);
 		configModel.setShowNull(false);
-		configModel.setTableLengthLimit(true);
+		configModel.setTableLengthLimit(false);
 		return configModel;
 	}
 

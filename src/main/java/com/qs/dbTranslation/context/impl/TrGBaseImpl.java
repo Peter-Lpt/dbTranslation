@@ -21,7 +21,7 @@ public class TrGBaseImpl extends TrAbstractApi {
 		DbConfigModel configModel = new DbConfigModel();
 		configModel.setPrimaryIndexFront(true);
 		configModel.setShowNull(false);
-		configModel.setTableLengthLimit(true);
+		configModel.setTableLengthLimit(false);
 		return configModel;
 	}
 

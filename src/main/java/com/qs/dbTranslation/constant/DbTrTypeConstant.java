@@ -17,6 +17,8 @@ public interface DbTrTypeConstant {
 
 	String HIGHGO = "highgo";
 
+	String INFORMIX = "informix";
+
 	String KINGBASE = "kingbase";
 
 	String OSCAR = "oscar";
