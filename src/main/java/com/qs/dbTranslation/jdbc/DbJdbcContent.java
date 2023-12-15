@@ -55,7 +55,6 @@ public class DbJdbcContent {
 	 * @param dbName 数据库名
 	 * @param tableName 表名
 	 * @return 表信息
-	 * @throws SQLException 数据库操作异常
 	 */
 	public List<DbColumnInfoModel> getColumnInfo(String dbName, String tableName) {
 		// 加载 MySQL 驱动程序
@@ -111,6 +110,12 @@ public class DbJdbcContent {
 		}
 	}
 
+	/**
+	 * 获取索引
+	 *
+	 * @param dbName 数据库名
+	 * @param tableName 表名
+	 */
 	public List<DbIndexModel> getIndexInfo(String dbName, String tableName) {
 		// 加载 MySQL 驱动程序
 		try {

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.alibaba.fastjson.JSONArray;
 import com.qs.dbTranslation.model.base.DataResponse;
 import com.qs.dbTranslation.model.base.SuccessResponse;
 import com.qs.dbTranslation.service.DbTrService;
@@ -29,7 +28,7 @@ public class DbTrController {
 	@GetMapping("/test")
 	public DataResponse test(String dbName, String userName, String password, String tableName) throws SQLException {
 		String url = "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC";
-		JSONArray tableInfo = DbTrUtil.getTableInfo(url, userName, password, dbName, tableName);
+		Map<String, String> tableInfo = DbTrUtil.getAllCreateSql(url, userName, password, dbName, tableName);
 		return new SuccessResponse(tableInfo);
 	}
 
