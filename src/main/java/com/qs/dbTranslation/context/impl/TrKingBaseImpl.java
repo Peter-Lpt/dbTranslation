@@ -28,6 +28,7 @@ public class TrKingBaseImpl extends TrAbstractApi {
 	@Override
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
+		map.put("smallint", new IFiledConfigModel("decimal"));
 		map.put("tinyint", new IFiledConfigModel("smallint"));
 		map.put("mediumint", new IFiledConfigModel("int"));
 		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));

@@ -29,6 +29,7 @@ public class TrDmImpl extends TrAbstractApi {
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
 		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
+		map.put("smallint", new IFiledConfigModel("number"));
 		map.put("text", clob);
 		map.put("mediumtext", clob);
 		map.put("longtext", clob);

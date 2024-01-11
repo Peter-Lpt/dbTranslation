@@ -30,7 +30,7 @@ public class TrHighGoImpl extends TrAbstractApi {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
 		map.put("int", null);
 		map.put("tinyint", new IFiledConfigModel("smallint"));
-		map.put("smallint", null);
+		map.put("smallint", new IFiledConfigModel("number", COLUMN_VAL_NO_HAVE));
 		map.put("mediumint", new IFiledConfigModel("int"));
 		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("float", new IFiledConfigModel("float4"));
