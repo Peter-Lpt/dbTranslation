@@ -7,6 +7,8 @@ import com.qs.dbTranslation.context.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
+import static com.qs.dbTranslation.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
+
 /**
  * postgresql 实现
  *
@@ -30,7 +32,7 @@ public class TrPostgresqlImpl extends TrAbstractApi {
 		map.put("tinyint", new IFiledConfigModel("smallint"));
 		map.put("smallint", null);
 		map.put("mediumint", new IFiledConfigModel("integer"));
-		map.put("bigint", null);
+		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("float", new IFiledConfigModel("real"));
 		map.put("double", new IFiledConfigModel("double precision"));
 		map.put("decimal", null);

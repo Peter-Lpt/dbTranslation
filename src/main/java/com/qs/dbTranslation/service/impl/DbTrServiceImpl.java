@@ -1,5 +1,7 @@
 package com.qs.dbTranslation.service.impl;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,15 +45,29 @@ public class DbTrServiceImpl implements DbTrService {
 
 	@Override
 	public Map<String, String> getAllCreateSql(String dbName, String tableName) {
+		List<String> tableNameList = Collections.singletonList(tableName);
+		if (tableName != null && tableName.contains(",")) {
+			tableNameList = Arrays.asList(tableName.split(","));
+		}
+
 		// 获取db表信息
-		DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
+		Map<String, DbTableInfo> infoMap = new HashMap<>(tableNameList.size());
+		for (String table : tableNameList) {
+			// 获取db表信息
+			DbTableInfo dbTableInfo = getDbTableInfo(dbName, table);
+			infoMap.put(table, dbTableInfo);
+		}
 
 		Map<String, String> result = new HashMap<>();
 		// 获取全部的实现映射
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			DbTrStrategyApi value = entry.getValue();
-			result.put(entry.getKey(), value.getCreateSql(tableName, dbTableInfo));
+			StringBuilder createSql = new StringBuilder();
+			for (String table : tableNameList) {
+				createSql.append(value.getCreateSql(table, infoMap.get(table))).append("\n");
+			}
+			result.put(entry.getKey(), createSql.toString());
 			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", entry.getKey());
 		}
 		return result;

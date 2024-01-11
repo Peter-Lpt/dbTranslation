@@ -92,7 +92,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 		String primColumnSql = "";
 		DbIndexModel primIndexModel = indexModels.stream().filter(item -> DbTrConstant.PRIMARY.equals(item.getIndexName())).findFirst().orElse(null);
 		if (primIndexModel == null) {
-			LOGGER.warn("[DB-TR]未获取到表的组件数据");
+			LOGGER.warn("[DB-TR]未获取到表的主键数据");
 		} else {
 			primColumnName = primIndexModel.getColumnName();
 			primColumnSql = getPrimColumnSql(primaryIndexFront, tableName, primColumnName);

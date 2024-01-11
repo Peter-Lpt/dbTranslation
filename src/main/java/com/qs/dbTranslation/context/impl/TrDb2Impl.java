@@ -32,6 +32,7 @@ public class TrDb2Impl extends TrAbstractApi {
 		IFiledConfigModel blob = new IFiledConfigModel("blob", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
 		map.put("tinyint", smallint);
+		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("mediumint", smallint);
 		map.put("varchar", new IFiledConfigModel("nvarchar"));
 		map.put("text", clob);
