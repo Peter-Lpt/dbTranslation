@@ -1,15 +1,15 @@
 package com.qs.dbTranslation.config;
 
-import java.util.HashMap;
-import javax.sql.DataSource;
-
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
+
+import javax.sql.DataSource;
+import java.util.HashMap;
 
 /**
  * 动态数据源配置
@@ -27,7 +27,6 @@ public class DynamicDataSourceConfig {
 	@Bean
 	public DataSource dynamicDataSource() {
 		DynamicDataSourceHandler dataSource = new DynamicDataSourceHandler();
-		// dataSource.setDefaultTargetDataSource(defaultDataSource());
 		dataSource.setTargetDataSources(new HashMap<>());
 		return dataSource;
 	}
@@ -37,8 +36,8 @@ public class DynamicDataSourceConfig {
 		SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
 		sqlSessionFactoryBean.setDataSource(dynamicDataSource());
 		// 此处设置为了解决找不到mapper文件的问题
-		// sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().
-		// getResources("classpath:mybatis/mapper/**/*.xml"));
+		sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().
+				getResources("classpath*:com/qs/**/mapping/*.xml"));
 		return sqlSessionFactoryBean.getObject();
 	}
 
