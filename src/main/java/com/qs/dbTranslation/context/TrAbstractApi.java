@@ -84,6 +84,10 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 		// sql
 		StringBuilder columnSql = new StringBuilder();
 
+		DbConfigModel dbConfigModel = dbConfig();
+		boolean showNull = dbConfigModel.isShowNull();
+		boolean tableLengthLimit = dbConfigModel.isTableLengthLimit();
+
 		// 获取信息
 		List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
 		List<DbIndexModel> indexModels = dbTableInfo.getIndexModels();
@@ -95,11 +99,9 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 			LOGGER.warn("[DB-TR]未获取到表的主键数据");
 		} else {
 			primColumnName = primIndexModel.getColumnName();
-			primColumnSql = getPrimColumnSql(primaryIndexFront, tableName, primColumnName);
+			primColumnSql = getPrimColumnSql(primaryIndexFront, tableLengthLimit, tableName, primColumnName);
 		}
 
-		DbConfigModel dbConfigModel = dbConfig();
-		boolean showNull = dbConfigModel.isShowNull();
 		for (DbColumnInfoModel model : columnInfo) {
 			String columnName = model.getColumnName();
 			String dataType = model.getDataType();
@@ -149,11 +151,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	/**
 	 * 获取主键索引组装的sql
 	 */
-	private String getPrimColumnSql(boolean primaryIndexFront, String tableName, String primColumnName) {
+	private String getPrimColumnSql(boolean primaryIndexFront, boolean tableLengthLimit, String tableName, String primColumnName) {
 		String tableNamePk = tableName + "_PK";
+		// 长度判断处理
+		tableNamePk = tableLengthLimit ? handleTableNamePk(tableNamePk) : tableNamePk;
 		if (!primaryIndexFront) {
 			// pk索引名称的缩略处理
-			tableNamePk = handleTableNamePk(tableNamePk);
 			return ",CONSTRAINT " + tableNamePk + " PRIMARY KEY (" + primColumnName + ")";
 		} else {
 			return " PRIMARY KEY CONSTRAINT " + tableNamePk;
