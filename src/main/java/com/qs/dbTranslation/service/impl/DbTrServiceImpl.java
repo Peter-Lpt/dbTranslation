@@ -67,6 +67,7 @@ public class DbTrServiceImpl implements DbTrService {
 			for (String table : tableNameList) {
 				createSql.append(value.getCreateSql(table, infoMap.get(table))).append("\n");
 			}
+			createSql.delete(createSql.length()-1, createSql.length());
 			result.put(entry.getKey(), createSql.toString());
 			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", entry.getKey());
 		}
