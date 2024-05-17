@@ -28,10 +28,10 @@ public class TrPostgresqlImpl extends TrAbstractApi {
 	@Override
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
-		map.put("int", new IFiledConfigModel("integer"));
+		map.put("int", new IFiledConfigModel("decimal"));
 		map.put("tinyint", new IFiledConfigModel("smallint"));
 		map.put("smallint", new IFiledConfigModel("decimal"));
-		map.put("mediumint", new IFiledConfigModel("integer"));
+		map.put("mediumint", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
 		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("float", new IFiledConfigModel("real"));
 		map.put("double", new IFiledConfigModel("double precision"));

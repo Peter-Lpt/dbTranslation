@@ -65,7 +65,7 @@ public class DbTrServiceImpl implements DbTrService {
 			DbTrStrategyApi value = entry.getValue();
 			StringBuilder createSql = new StringBuilder();
 			for (String table : tableNameList) {
-				createSql.append(value.getCreateSql(table, infoMap.get(table))).append("\n");
+				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
 			}
 			createSql.delete(createSql.length()-1, createSql.length());
 			result.put(entry.getKey(), createSql.toString());

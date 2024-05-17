@@ -28,10 +28,10 @@ public class TrSqlserverImpl extends TrAbstractApi {
 	@Override
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
-		map.put("int", null);
-		map.put("tinyint", null);
+		map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
+		map.put("tinyint", new IFiledConfigModel("tinyint", COLUMN_VAL_NO_HAVE));
 		map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
-		map.put("mediumint", new IFiledConfigModel("int"));
+		map.put("mediumint", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
 		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("float", null);
 		map.put("double", null);
