@@ -38,7 +38,7 @@ public class TrSybaseImpl extends TrAbstractApi {
 		map.put("decimal", new IFiledConfigModel("numeric"));
 		map.put("char", null);
 		map.put("varchar", new IFiledConfigModel("nvarchar"));
-		map.put("text", null);
+		map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
 		map.put("mediumtext", new IFiledConfigModel("text"));
 		map.put("longtext", new IFiledConfigModel("text"));
 		map.put("date", null);

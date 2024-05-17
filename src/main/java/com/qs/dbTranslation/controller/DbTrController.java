@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.qs.dbTranslation.model.base.DataResponse;
 import com.qs.dbTranslation.model.base.SuccessResponse;
 import com.qs.dbTranslation.service.DbTrService;
-import com.qs.dbTranslation.util.DbTrUtil;
 
 /**
  * DB转换控制类
@@ -22,15 +21,7 @@ import com.qs.dbTranslation.util.DbTrUtil;
 @ResponseBody
 public class DbTrController {
 
-	@Resource
-	private DbTrService dbTrService;
-
-	@GetMapping("/test")
-	public DataResponse test(String dbName, String userName, String password, String tableName) throws SQLException {
-		String url = "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC";
-		Map<String, String> tableInfo = DbTrUtil.getAllCreateSql(url, userName, password, dbName, tableName);
-		return new SuccessResponse(tableInfo);
-	}
+	@Resource private DbTrService dbTrService;
 
 	/**
 	 * 生成sql

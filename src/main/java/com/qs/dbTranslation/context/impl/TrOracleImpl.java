@@ -32,6 +32,7 @@ public class TrOracleImpl extends TrAbstractApi {
 		IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel timestamp = new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel nvarchar2 = new IFiledConfigModel("nvarchar2", COLUMN_VAL_NO_HAVE);
+		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel blob = new IFiledConfigModel("blob");
 		map.put("int", number);
 		map.put("tinyint", number);
@@ -43,7 +44,7 @@ public class TrOracleImpl extends TrAbstractApi {
 		map.put("decimal", number);
 		map.put("char", new IFiledConfigModel("char"));
 		map.put("varchar", new IFiledConfigModel("nvarchar2"));
-		map.put("text", nvarchar2);
+		map.put("text", clob);
 		map.put("mediumtext", nvarchar2);
 		map.put("longtext", nvarchar2);
 		map.put("date", date);

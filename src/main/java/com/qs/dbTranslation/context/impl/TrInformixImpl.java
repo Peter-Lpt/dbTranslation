@@ -38,7 +38,7 @@ public class TrInformixImpl extends TrAbstractApi {
 		map.put("decimal", null);
 		map.put("char", null);
 		map.put("varchar", null);
-		map.put("text", null);
+		map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
 		map.put("mediumtext", new IFiledConfigModel("lvarchar"));
 		map.put("longtext", new IFiledConfigModel("lvarchar"));
 		map.put("date", null);

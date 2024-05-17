@@ -30,7 +30,7 @@ public class TrGBaseImpl extends TrAbstractApi {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
 		IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
 		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
-		IFiledConfigModel text = new IFiledConfigModel("text");
+		IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
 		map.put("int", new IFiledConfigModel("integer"));
 		map.put("tinyint", null);
 		map.put("smallint", new IFiledConfigModel("decimal"));
@@ -41,7 +41,7 @@ public class TrGBaseImpl extends TrAbstractApi {
 		map.put("decimal", null);
 		map.put("char", null);
 		map.put("varchar", null);
-		map.put("text", clob);
+		map.put("text", text);
 		map.put("mediumtext", clob);
 		map.put("longtext", clob);
 		map.put("date", date);
