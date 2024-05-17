@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.context;
+package com.qs.dbTranslation.context.db;
 
 import java.util.ArrayList;
 import java.util.HashMap;

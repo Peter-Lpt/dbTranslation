@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.context;
+package com.qs.dbTranslation.context.db;
 
 import com.qs.dbTranslation.model.DbTableInfo;
 

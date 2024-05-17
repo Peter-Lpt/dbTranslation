@@ -1,20 +1,20 @@
-package com.qs.dbTranslation.context;
+package com.qs.dbTranslation.context.db;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
-import com.qs.dbTranslation.context.impl.TrDb2Impl;
-import com.qs.dbTranslation.context.impl.TrDmImpl;
-import com.qs.dbTranslation.context.impl.TrGBaseImpl;
-import com.qs.dbTranslation.context.impl.TrHighGoImpl;
-import com.qs.dbTranslation.context.impl.TrInformixImpl;
-import com.qs.dbTranslation.context.impl.TrKingBaseImpl;
-import com.qs.dbTranslation.context.impl.TrOracleImpl;
-import com.qs.dbTranslation.context.impl.TrOscarImpl;
-import com.qs.dbTranslation.context.impl.TrPostgresqlImpl;
-import com.qs.dbTranslation.context.impl.TrSqlserverImpl;
-import com.qs.dbTranslation.context.impl.TrSybaseImpl;
+import com.qs.dbTranslation.context.db.impl.TrDb2Impl;
+import com.qs.dbTranslation.context.db.impl.TrDmImpl;
+import com.qs.dbTranslation.context.db.impl.TrGBaseImpl;
+import com.qs.dbTranslation.context.db.impl.TrHighGoImpl;
+import com.qs.dbTranslation.context.db.impl.TrInformixImpl;
+import com.qs.dbTranslation.context.db.impl.TrKingBaseImpl;
+import com.qs.dbTranslation.context.db.impl.TrOracleImpl;
+import com.qs.dbTranslation.context.db.impl.TrOscarImpl;
+import com.qs.dbTranslation.context.db.impl.TrPostgresqlImpl;
+import com.qs.dbTranslation.context.db.impl.TrSqlserverImpl;
+import com.qs.dbTranslation.context.db.impl.TrSybaseImpl;
 
 /**
  * db转换策略控制

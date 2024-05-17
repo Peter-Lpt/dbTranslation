@@ -1,20 +1,20 @@
-package com.qs.dbTranslation.context.impl;
+package com.qs.dbTranslation.context.db.impl;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.qs.dbTranslation.context.TrAbstractApi;
+import com.qs.dbTranslation.context.db.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
 import static com.qs.dbTranslation.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
 
 /**
- * Informix 实现
+ * GBase 实现
  *
  * @author qs
  */
-public class TrInformixImpl extends TrAbstractApi {
+public class TrGBaseImpl extends TrAbstractApi {
 
 	@Override
 	public DbConfigModel dbConfig() {
@@ -28,28 +28,31 @@ public class TrInformixImpl extends TrAbstractApi {
 	@Override
 	public Map<String, IFiledConfigModel> getTypeConfigMap() {
 		Map<String, IFiledConfigModel> map = new HashMap<>();
+		IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
+		IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
+		IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
 		map.put("int", new IFiledConfigModel("integer"));
-		map.put("tinyint", new IFiledConfigModel("smallint"));
+		map.put("tinyint", null);
 		map.put("smallint", new IFiledConfigModel("decimal"));
-		map.put("mediumint", new IFiledConfigModel("integer"));
+		map.put("mediumint", new IFiledConfigModel("int"));
 		map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
 		map.put("float", null);
-		map.put("double", new IFiledConfigModel("float"));
+		map.put("double", null);
 		map.put("decimal", null);
 		map.put("char", null);
 		map.put("varchar", null);
-		map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
-		map.put("mediumtext", new IFiledConfigModel("lvarchar"));
-		map.put("longtext", new IFiledConfigModel("lvarchar"));
-		map.put("date", null);
-		map.put("time", new IFiledConfigModel("datetime"));
-		map.put("datetime", null);
-		map.put("timestamp", new IFiledConfigModel("datetime"));
+		map.put("text", text);
+		map.put("mediumtext", clob);
+		map.put("longtext", clob);
+		map.put("date", date);
+		map.put("time", null);
+		map.put("datetime", new IFiledConfigModel("timestamp"));
+		map.put("timestamp", null);
 		map.put("boolean", null);
-		map.put("blob", new IFiledConfigModel("byte"));
-		map.put("tinyblob", new IFiledConfigModel("byte"));
-		map.put("mediumblob", new IFiledConfigModel("byte"));
-		map.put("longblob", new IFiledConfigModel("byte"));
+		map.put("blob", null);
+		map.put("tinyblob", text);
+		map.put("mediumblob", text);
+		map.put("longblob", text);
 		return map;
 	}
 }

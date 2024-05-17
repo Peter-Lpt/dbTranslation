@@ -7,8 +7,8 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.qs.dbTranslation.context.DbTrContext;
-import com.qs.dbTranslation.context.DbTrStrategyApi;
+import com.qs.dbTranslation.extend.db.context.DbTrContext;
+import com.qs.dbTranslation.extend.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.jdbc.DbJdbcContent;
 import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;

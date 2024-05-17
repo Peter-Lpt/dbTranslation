@@ -1,9 +1,9 @@
-package com.qs.dbTranslation.context.impl;
+package com.qs.dbTranslation.context.db.impl;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.qs.dbTranslation.context.TrAbstractApi;
+import com.qs.dbTranslation.context.db.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
 
