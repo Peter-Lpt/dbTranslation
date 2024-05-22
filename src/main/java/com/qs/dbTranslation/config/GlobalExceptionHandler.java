@@ -17,7 +17,6 @@ public class GlobalExceptionHandler {
     @ResponseBody
     public ErrorResponse businessError(Exception e) {
 
-
         ErrorResponse errorResponse = new ErrorResponse();
 
         // 填充异常类信息

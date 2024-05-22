@@ -46,4 +46,21 @@ public interface DbTrMapper {
 	 */
 	List<DbIndexModel> getIndexInfo(@Param("dbName") String dbName, @Param("tableName") String tableName);
 
+	/**
+	 * 获取表列信息集合
+	 *
+	 * @param dbName    数据库名
+	 * @param tableList 表名集合
+	 * @return 列信息 DbColumnInfoModel
+	 */
+	List<DbColumnInfoModel> getColumnInfoByTableList(String dbName, List<String> tableList);
+
+	/**
+	 * 获取外键信息
+	 *
+	 * @param dbName    数据库名
+	 * @param tableList 表名集合
+	 * @return 列信息 DbForeignKeyModel
+	 */
+	List<DbIndexModel> getIndexInfoByTableList(String dbName, List<String> tableList);
 }

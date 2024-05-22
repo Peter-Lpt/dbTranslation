@@ -15,6 +15,11 @@ import lombok.ToString;
 public class DbColumnInfoModel {
 
 	/**
+	 * 表名
+	 */
+	private String tableName;
+
+	/**
 	 * 列名
 	 */
 	private String columnName;

@@ -1,10 +1,13 @@
 package com.qs.dbTranslation.service.impl;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import javax.annotation.Resource;
 
 import org.slf4j.Logger;
@@ -18,6 +21,8 @@ import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
 import com.qs.dbTranslation.model.DbTableInfo;
 import com.qs.dbTranslation.service.DbTrService;
+
+import cn.hutool.core.util.StrUtil;
 
 /**
  * DB 服务实现类
@@ -44,19 +49,12 @@ public class DbTrServiceImpl implements DbTrService {
 	}
 
 	@Override
-	public Map<String, String> getAllCreateSql(String dbName, String tableName) {
-		List<String> tableNameList = Collections.singletonList(tableName);
-		if (tableName != null && tableName.contains(",")) {
-			tableNameList = Arrays.asList(tableName.split(","));
-		}
+	public Map<String, String> getAllCreateSql(String dbName, String tableNames) {
+		List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
+		tableList.removeIf(String::isEmpty);
 
 		// 获取db表信息
-		Map<String, DbTableInfo> infoMap = new HashMap<>(tableNameList.size());
-		for (String table : tableNameList) {
-			// 获取db表信息
-			DbTableInfo dbTableInfo = getDbTableInfo(dbName, table);
-			infoMap.put(table, dbTableInfo);
-		}
+		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
 
 		Map<String, String> result = new HashMap<>();
 		// 获取全部的实现映射
@@ -64,7 +62,7 @@ public class DbTrServiceImpl implements DbTrService {
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			DbTrStrategyApi value = entry.getValue();
 			StringBuilder createSql = new StringBuilder();
-			for (String table : tableNameList) {
+			for (String table : tableList) {
 				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
 			}
 			createSql.delete(createSql.length()-1, createSql.length());
@@ -74,9 +72,18 @@ public class DbTrServiceImpl implements DbTrService {
 		return result;
 	}
 
+	@Override
+	public void generateWriteDirSql(String dbName, String tableNames, String dirPath, Boolean isCover) {
+		List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
+		tableList.removeIf(String::isEmpty);
+		// 获取db表信息
+		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
+	}
+
 	/**
 	 * 获取表信息
 	 */
+	@Deprecated
 	private DbTableInfo getDbTableInfo(String dbName, String tableName) {
 		// 获取列表信息
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);
@@ -87,6 +94,23 @@ public class DbTrServiceImpl implements DbTrService {
 		dbTableInfo.setColumnInfo(columnInfo);
 		dbTableInfo.setIndexModels(indexModels);
 		return dbTableInfo;
+	}
+
+	/**
+	 * 查询全部数据并组装
+	 */
+	private Map<String, DbTableInfo> wrapperDbTableInfo(String dbName, List<String> tableList) {
+		// 获取列表信息
+		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
+		// tableAndModelMap
+		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
+		Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(DbColumnInfoModel::getTableName));
+		Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(DbIndexModel::getTableName));
+		Map<String, DbTableInfo> map = new HashMap<>(tableList.size());
+		for (String tableName : tableList) {
+			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName.toLowerCase()), tableAndIndexModelMap.get(tableName.toLowerCase())));
+		}
+		return map;
 	}
 
 }
