@@ -1,12 +1,15 @@
 package com.qs.dbTranslation.service.impl;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import javax.annotation.Resource;
 
@@ -22,8 +25,6 @@ import com.qs.dbTranslation.model.DbIndexModel;
 import com.qs.dbTranslation.model.DbTableInfo;
 import com.qs.dbTranslation.service.DbTrService;
 
-import cn.hutool.core.util.StrUtil;
-
 /**
  * DB 服务实现类
  *
@@ -34,8 +35,7 @@ public class DbTrServiceImpl implements DbTrService {
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(DbTrServiceImpl.class);
 
-	@Resource
-	private DbTrMapper dbTrMapper;
+	@Resource private DbTrMapper dbTrMapper;
 
 	@Override
 	public String getCreateSql(String dbName, String tableName, String dbType) {
@@ -56,7 +56,7 @@ public class DbTrServiceImpl implements DbTrService {
 		// 获取db表信息
 		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
 
-		Map<String, String> result = new HashMap<>();
+		Map<String, String> result = new LinkedHashMap<>();
 		// 获取全部的实现映射
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
@@ -65,7 +65,7 @@ public class DbTrServiceImpl implements DbTrService {
 			for (String table : tableList) {
 				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
 			}
-			createSql.delete(createSql.length()-1, createSql.length());
+			createSql.delete(createSql.length() - 1, createSql.length());
 			result.put(entry.getKey(), createSql.toString());
 			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", entry.getKey());
 		}
@@ -78,6 +78,24 @@ public class DbTrServiceImpl implements DbTrService {
 		tableList.removeIf(String::isEmpty);
 		// 获取db表信息
 		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
+
+		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
+		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
+			String key = entry.getKey();
+			DbTrStrategyApi value = entry.getValue();
+			StringBuilder content = new StringBuilder();
+			for (String table : tableList) {
+				content.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
+			}
+			try (BufferedWriter writer = new BufferedWriter(new FileWriter(new File(dirPath, key + ".sql")))) {
+				writer.write(content.toString());
+				writer.newLine(); // 如果需要在内容后面添加换行符
+			} catch (IOException e) {
+				System.err.println("Error writing to file: " + e.getMessage());
+			}
+			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", key);
+		}
+
 	}
 
 	/**
@@ -104,11 +122,11 @@ public class DbTrServiceImpl implements DbTrService {
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
 		// tableAndModelMap
 		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-		Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(DbColumnInfoModel::getTableName));
-		Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(DbIndexModel::getTableName));
+		Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
+		Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
 		Map<String, DbTableInfo> map = new HashMap<>(tableList.size());
 		for (String tableName : tableList) {
-			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName.toLowerCase()), tableAndIndexModelMap.get(tableName.toLowerCase())));
+			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName.toUpperCase()), tableAndIndexModelMap.get(tableName.toUpperCase())));
 		}
 		return map;
 	}

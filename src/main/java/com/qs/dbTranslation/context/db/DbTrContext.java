@@ -1,6 +1,6 @@
 package com.qs.dbTranslation.context.db;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.qs.dbTranslation.constant.DbTrTypeConstant;
@@ -23,20 +23,20 @@ import com.qs.dbTranslation.context.db.impl.TrSybaseImpl;
  */
 public class DbTrContext {
 
-	private static final Map<String, DbTrStrategyApi> map = new HashMap<>();
+	private static final Map<String, DbTrStrategyApi> MAP = new LinkedHashMap<>();
 
 	static {
-		map.put(DbTrTypeConstant.ORACLE, new TrOracleImpl());
-		map.put(DbTrTypeConstant.DB2, new TrDb2Impl());
-		map.put(DbTrTypeConstant.DM, new TrDmImpl());
-		map.put(DbTrTypeConstant.GBASE, new TrGBaseImpl());
-		map.put(DbTrTypeConstant.HIGHGO, new TrHighGoImpl());
-		map.put(DbTrTypeConstant.INFORMIX, new TrInformixImpl());
-		map.put(DbTrTypeConstant.KINGBASE, new TrKingBaseImpl());
-		map.put(DbTrTypeConstant.OSCAR, new TrOscarImpl());
-		map.put(DbTrTypeConstant.POSTGRESQL, new TrPostgresqlImpl());
-		map.put(DbTrTypeConstant.SQLSERVER, new TrSqlserverImpl());
-		map.put(DbTrTypeConstant.SYBASE, new TrSybaseImpl());
+		MAP.put(DbTrTypeConstant.DB2, new TrDb2Impl());
+		MAP.put(DbTrTypeConstant.DM, new TrDmImpl());
+		MAP.put(DbTrTypeConstant.GBASE, new TrGBaseImpl());
+		MAP.put(DbTrTypeConstant.HIGHGO, new TrHighGoImpl());
+		MAP.put(DbTrTypeConstant.INFORMIX, new TrInformixImpl());
+		MAP.put(DbTrTypeConstant.KINGBASE, new TrKingBaseImpl());
+		MAP.put(DbTrTypeConstant.ORACLE, new TrOracleImpl());
+		MAP.put(DbTrTypeConstant.OSCAR, new TrOscarImpl());
+		MAP.put(DbTrTypeConstant.POSTGRESQL, new TrPostgresqlImpl());
+		MAP.put(DbTrTypeConstant.SQLSERVER, new TrSqlserverImpl());
+		MAP.put(DbTrTypeConstant.SYBASE, new TrSybaseImpl());
 	}
 
 	public DbTrContext() {
@@ -46,10 +46,10 @@ public class DbTrContext {
 	 * 获取策略
 	 */
 	public static DbTrStrategyApi dbTrStrategy(String dbType) {
-		return map.get(dbType);
+		return MAP.get(dbType);
 	}
 
 	public static Map<String, DbTrStrategyApi> getMap() {
-		return map;
+		return MAP;
 	}
 }
