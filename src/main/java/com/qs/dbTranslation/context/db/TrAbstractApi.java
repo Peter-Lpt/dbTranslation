@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.annotation.PostConstruct;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,6 +43,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 		}
 	}
 
+	@PostConstruct
+	private void init() {
+		// map 赋值
+		setTypeConfigMap(getTypeConfigMap());
+	}
+
 	/**
 	 * 配置对应数据库的映射的配置。
 	 *
@@ -56,8 +64,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
 
 	@Override
-	public byte[] export() {
-		return null;
+	public String invertSql(String sql) {
+		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
+			String dataType = entry.getKey();
+			IFiledConfigModel value = entry.getValue();
+		}
+		return sql;
 	}
 
 	@Override
@@ -79,8 +91,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	 * 组装字段sql
 	 */
 	private String wrapperColumnSql(String tableName, DbTableInfo dbTableInfo, boolean primaryIndexFront) {
-		// map 赋值
-		setTypeConfigMap(getTypeConfigMap());
+
 		// sql
 		StringBuilder columnSql = new StringBuilder();
 
