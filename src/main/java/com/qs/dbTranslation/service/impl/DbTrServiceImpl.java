@@ -1,9 +1,6 @@
 package com.qs.dbTranslation.service.impl;
 
-import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -17,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.qs.dbTranslation.constant.DbTrWriteModeEnum;
 import com.qs.dbTranslation.context.db.DbTrContext;
 import com.qs.dbTranslation.context.db.DbTrStrategyApi;
 import com.qs.dbTranslation.mapper.DbTrMapper;
@@ -24,6 +22,10 @@ import com.qs.dbTranslation.model.DbColumnInfoModel;
 import com.qs.dbTranslation.model.DbIndexModel;
 import com.qs.dbTranslation.model.DbTableInfo;
 import com.qs.dbTranslation.service.DbTrService;
+
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.io.IORuntimeException;
+import cn.hutool.core.util.StrUtil;
 
 /**
  * DB 服务实现类
@@ -38,7 +40,7 @@ public class DbTrServiceImpl implements DbTrService {
 	@Resource private DbTrMapper dbTrMapper;
 
 	@Override
-	public String getCreateSql(String dbName, String tableName, String dbType) {
+	public String queryCreateSql(String dbName, String tableName, String dbType) {
 		// 获取db表信息
 		DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
 
@@ -49,7 +51,7 @@ public class DbTrServiceImpl implements DbTrService {
 	}
 
 	@Override
-	public Map<String, String> getAllCreateSql(String dbName, String tableNames) {
+	public Map<String, String> queryAllCreateSql(String dbName, String tableNames) {
 		List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
 		tableList.removeIf(String::isEmpty);
 
@@ -73,27 +75,51 @@ public class DbTrServiceImpl implements DbTrService {
 	}
 
 	@Override
-	public void generateWriteDirSql(String dbName, String tableNames, String dirPath, Boolean isCover) {
+	public void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) {
 		List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
 		tableList.removeIf(String::isEmpty);
 		// 获取db表信息
 		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
 
+		File dirFile = new File(dirPath);
+		if (!dirFile.exists()) {
+			boolean mkdirs = dirFile.mkdirs();
+			if (mkdirs) {
+				LOGGER.info("[DB-TR]文件夹创建成功");
+			} else {
+				throw new RuntimeException("输入的文件夹创建失败");
+			}
+		}
+		DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			String key = entry.getKey();
 			DbTrStrategyApi value = entry.getValue();
-			StringBuilder content = new StringBuilder();
+			StringBuilder createSql = new StringBuilder();
 			for (String table : tableList) {
-				content.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
+				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
 			}
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(new File(dirPath, key + ".sql")))) {
-				writer.write(content.toString());
-				writer.newLine(); // 如果需要在内容后面添加换行符
-			} catch (IOException e) {
-				System.err.println("Error writing to file: " + e.getMessage());
+			try {
+				// 输出文件
+				File outFile = new File(dirPath, key + ".sql");
+				if (outFile.exists()) {
+					if (DbTrWriteModeEnum.COVER == writeModeEnum) {
+						FileUtil.writeUtf8String(createSql.toString(), outFile);
+					} else if (DbTrWriteModeEnum.ADD == writeModeEnum) {
+						String oldContent = FileUtil.readUtf8String(outFile);
+						FileUtil.writeUtf8String(oldContent + "\n" + createSql.toString(), outFile);
+					} else {
+						LOGGER.warn("[DB-TR]sql转换，key：{}，处理模式：{}，文件路径：{}，请检查路径下文件是否存在。转换[跳过]", key, writeModeEnum.getName(), outFile.getPath());
+						continue;
+					}
+				} else {
+					FileUtil.writeUtf8String(createSql.toString(), outFile);
+				}
+			} catch (IORuntimeException e) {
+				LOGGER.error("[DB-TR]文件处理[失败]，key：{}", key, e);
+				throw new RuntimeException("文件处理[失败]");
 			}
-			LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", key);
+			LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
 		}
 
 	}
@@ -122,11 +148,14 @@ public class DbTrServiceImpl implements DbTrService {
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
 		// tableAndModelMap
 		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
+		// column map
 		Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
+		// index map
 		Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
 		Map<String, DbTableInfo> map = new HashMap<>(tableList.size());
 		for (String tableName : tableList) {
-			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName.toUpperCase()), tableAndIndexModelMap.get(tableName.toUpperCase())));
+			tableName = tableName.toUpperCase();
+			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName), tableAndIndexModelMap.get(tableName)));
 		}
 		return map;
 	}

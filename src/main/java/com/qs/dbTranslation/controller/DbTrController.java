@@ -1,6 +1,5 @@
 package com.qs.dbTranslation.controller;
 
-import java.sql.SQLException;
 import java.util.Map;
 import javax.annotation.Resource;
 
@@ -26,18 +25,18 @@ public class DbTrController {
 	/**
 	 * 单个表 生成sql
 	 */
-	@GetMapping("/bdTr/getCreateSql")
-	public DataResponse getCreateSql(String dbName, String tableName, String dbType) throws Exception {
-		String generateSql = dbTrService.getCreateSql(dbName, tableName, dbType);
+	@GetMapping("/bdTr/queryCreateSql")
+	public DataResponse queryCreateSql(String dbName, String tableName, String dbType) throws Exception {
+		String generateSql = dbTrService.queryCreateSql(dbName, tableName, dbType);
 		return new SuccessResponse(generateSql);
 	}
 
 	/**
 	 * 生成sql 全部
 	 */
-	@GetMapping("/bdTr/getAllCreateSql")
-	public DataResponse getAllCreateSql(String dbName, String tableNames) throws Exception {
-		Map<String, String> generateSql = dbTrService.getAllCreateSql(dbName, tableNames);
+	@GetMapping("/bdTr/queryAllCreateSql")
+	public DataResponse queryAllCreateSql(String dbName, String tableNames) throws Exception {
+		Map<String, String> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
 		return new SuccessResponse(generateSql);
 	}
 
@@ -45,8 +44,8 @@ public class DbTrController {
 	 * 生成sql 并将对应实现写入到指定目录
 	 */
 	@GetMapping("/bdTr/generateWriteDirSql")
-	public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, Boolean isCover) throws Exception {
-		dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, isCover);
+	public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) throws Exception {
+		dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode);
 		return new SuccessResponse();
 	}
 

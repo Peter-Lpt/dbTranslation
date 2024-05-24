@@ -17,7 +17,7 @@ public interface DbTrService {
 	 * @param dbType     数据库类型
 	 * @return sql 字符串
 	 */
-	String getCreateSql(String dbName, String tableName, String dbType);
+	String queryCreateSql(String dbName, String tableName, String dbType);
 
 	/**
 	 * 生成sql 全部
@@ -26,7 +26,7 @@ public interface DbTrService {
 	 * @param tableNames 表名
 	 * @return map 类型和sql映射map
 	 */
-	Map<String, String> getAllCreateSql(String dbName, String tableNames);
+	Map<String, String> queryAllCreateSql(String dbName, String tableNames);
 
 	/**
 	 * 生成sql 并将对应实现写入到指定目录
@@ -34,7 +34,7 @@ public interface DbTrService {
 	 * @param dbName     数据库名
 	 * @param tableNames 表名
 	 * @param dirPath    指定目录
-	 * @param isCover    是否覆盖 默认不覆盖，若存在则跳过 并给出日志
+	 * @param writeMode 写入方式 cover 覆盖、add 追加、skip 跳过。 默认跳过
 	 */
-	void generateWriteDirSql(String dbName, String tableNames, String dirPath, Boolean isCover);
+	void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode);
 }
