@@ -1,0 +1,57 @@
+package gen;
+
+import java.io.IOException;
+
+import org.beetl.core.Configuration;
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.Template;
+import org.beetl.core.resource.FileResourceLoader;
+import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.junit.Test;
+
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+
+public class testGen {
+
+	@Test
+	public void stringGen() throws IOException {
+		// 初始化代码
+		StringTemplateResourceLoader resourceLoader = new StringTemplateResourceLoader();
+		Configuration cfg = Configuration.defaultConfiguration();
+		GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
+		// 获取模板
+		Template t = gt.getTemplate("hello,${name}");
+		t.binding("name", "beetl");
+		//渲染结果
+		String str = t.render();
+		System.out.println(str);
+	}
+
+	@Test
+	public void fileGen() throws IOException {
+		// 初始化代码
+		FileResourceLoader resourceLoader = new FileResourceLoader("src/main/resources");
+		Configuration cfg = Configuration.defaultConfiguration();
+		GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
+		// 获取模板
+		Template t = gt.getTemplate("beetl/template/test/test.java");
+		JSONArray fieldInfo = new JSONArray();
+		JSONObject field1 = new JSONObject();
+		field1.put("upFieldNameUnder", "ID");
+		field1.put("upFieldName", "ID");
+		JSONObject field2 = new JSONObject();
+		field2.put("upFieldNameUnder", "APP_ID");
+		field2.put("upFieldName", "APPID");
+		fieldInfo.add(field1);
+		fieldInfo.add(field2);
+		t.binding("name", "12Name");
+		t.binding("fieldInfo", fieldInfo);
+		t.binding("shortTableName", "PalNoticeCfg");
+		t.binding("tableName", "PalNoticeCfg");
+		t.binding("allParams", "allParams");
+		// 渲染结果
+		String str = t.render();
+		System.out.println(str);
+	}
+}

@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.context.gen;
+package com.qs.dbTranslation.gen.context;
 
 /**
  * 模板配置

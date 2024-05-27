@@ -86,6 +86,12 @@
             <artifactId>logback-classic</artifactId>
             <version>${logback.version}</version>
         </dependency>
+        <!-- beetl -->
+        <dependency>
+            <groupId>com.ibeetl</groupId>
+            <artifactId>beetl</artifactId>
+            <version>3.16.1.RELEASE</version>
+        </dependency>
 
         <dependency>
             <groupId>junit</groupId>
