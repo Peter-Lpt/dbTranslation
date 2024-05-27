@@ -80,14 +80,9 @@ public class DbTrServiceImpl implements DbTrService {
 		// 获取db表信息
 		Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
 
-		File dirFile = new File(dirPath);
-		if (!dirFile.exists()) {
-			boolean mkdirs = dirFile.mkdirs();
-			if (mkdirs) {
-				LOGGER.info("[DB-TR]文件夹创建成功");
-			} else {
-				throw new RuntimeException("输入的文件夹创建失败");
-			}
+		File file = FileUtil.mkdir(dirPath);
+		if (file == null) {
+			throw new RuntimeException("输入的文件夹创建失败");
 		}
 		DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
@@ -124,21 +119,16 @@ public class DbTrServiceImpl implements DbTrService {
 
 	@Override
 	public void invertSqlWriteDir(String sql, String dirPath, String writeMode) {
-		File dirFile = new File(dirPath);
-		if (!dirFile.exists()) {
-			boolean mkdirs = dirFile.mkdirs();
-			if (mkdirs) {
-				LOGGER.info("[DB-TR]文件夹创建成功");
-			} else {
-				throw new RuntimeException("输入的文件夹创建失败");
-			}
+		File file = FileUtil.mkdir(dirPath);
+		if (file == null) {
+			throw new RuntimeException("输入的文件夹创建失败");
 		}
 		DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			String key = entry.getKey();
 			DbTrStrategyApi value = entry.getValue();
-			String outSql = sql + "";
+			String outSql = value.invertSql(sql);
 			try {
 				// 输出文件
 				File outFile = new File(dirPath, key + ".sql");
@@ -162,6 +152,36 @@ public class DbTrServiceImpl implements DbTrService {
 			LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
 		}
 
+	}
+
+	@Override
+	public void invertSqlWriteDirByDbType(String sql, String dirPath, String writeMode, String dbType) {
+		File file = FileUtil.mkdir(dirPath);
+		if (file == null) {
+			throw new RuntimeException("输入的文件夹创建失败");
+		}
+		DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
+		DbTrStrategyApi api = DbTrContext.getStrategyApi(dbType);
+		String outSql = api.invertSql(sql);
+		try {
+			// 输出文件
+			File outFile = new File(dirPath, dbType + ".sql");
+			if (outFile.exists()) {
+				if (DbTrWriteModeEnum.COVER == writeModeEnum) {
+					FileUtil.writeUtf8String(outSql, outFile);
+				} else if (DbTrWriteModeEnum.ADD == writeModeEnum) {
+					String oldContent = FileUtil.readUtf8String(outFile);
+					FileUtil.writeUtf8String(oldContent + "\n" + outSql, outFile);
+				} else {
+					LOGGER.warn("[DB-TR]sql转换，dbType：{}，处理模式：{}，文件路径：{}，请检查路径下文件是否存在。转换[跳过]", dbType, writeModeEnum.getName(), outFile.getPath());
+				}
+			} else {
+				FileUtil.writeUtf8String(outSql, outFile);
+			}
+		} catch (IORuntimeException e) {
+			LOGGER.error("[DB-TR]文件处理[失败]，dbType：{}", dbType, e);
+			throw new RuntimeException("文件处理[失败]");
+		}
 	}
 
 	/**

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
@@ -65,6 +64,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
 	@Override
 	public String invertSql(String sql) {
+		String upperCaseSql = sql.toUpperCase();
 		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
 			String dataType = entry.getKey();
 			IFiledConfigModel value = entry.getValue();
@@ -91,13 +91,10 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	 * 组装字段sql
 	 */
 	private String wrapperColumnSql(String tableName, DbTableInfo dbTableInfo, boolean primaryIndexFront) {
-
-		// sql
-		StringBuilder columnSql = new StringBuilder();
-
+		// 获取基础配置
 		DbConfigModel dbConfigModel = dbConfig();
 		boolean showNull = dbConfigModel.isShowNull();
-		boolean tableLengthLimit = dbConfigModel.isTableLengthLimit();
+		Integer tableLengthLimit = dbConfigModel.getTableLengthLimit();
 
 		// 获取信息
 		List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
@@ -113,6 +110,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 			primColumnSql = getPrimColumnSql(primaryIndexFront, tableLengthLimit, tableName, primColumnName);
 		}
 
+		// sql
+		StringBuilder columnSql = new StringBuilder();
 		for (DbColumnInfoModel model : columnInfo) {
 			String columnName = model.getColumnName();
 			String dataType = model.getDataType();
@@ -162,10 +161,10 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 	/**
 	 * 获取主键索引组装的sql
 	 */
-	private String getPrimColumnSql(boolean primaryIndexFront, boolean tableLengthLimit, String tableName, String primColumnName) {
+	private String getPrimColumnSql(boolean primaryIndexFront, Integer tableLengthLimit, String tableName, String primColumnName) {
 		String tableNamePk = tableName + "_PK";
 		// 长度判断处理
-		tableNamePk = tableLengthLimit ? handleTableNamePk(tableNamePk) : tableNamePk;
+		tableNamePk = tableLengthLimit != null ? handleTableNamePk(tableNamePk, tableLengthLimit) : tableNamePk;
 		if (!primaryIndexFront) {
 			// pk索引名称的缩略处理
 			return ",CONSTRAINT " + tableNamePk + " PRIMARY KEY (" + primColumnName + ")";
@@ -231,8 +230,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
 	/**
 	 * 处理字段pk索引名称 限制PK长度处理
+	 *
+	 * @param tableNamePk      表名 携带 _PK
+	 * @param tableLengthLimit 表名长度
+	 * @return 将携带PK的表名缩短到指定长度
 	 */
-	private String handleTableNamePk(String tableNamePk) {
+	private String handleTableNamePk(String tableNamePk, Integer tableLengthLimit) {
 		if (tableNamePk == null) {
 			return null;
 		}
@@ -244,7 +247,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 			List<String> resultList = new ArrayList<>(split.length - 1);
 			for (int i = split.length - 1; i > 0; i--) {
 				String str = split[i];
-				if (!"PK".equalsIgnoreCase(str) && length > DbTrConstant.LIMIT_PK) {
+				if (!"PK".equalsIgnoreCase(str) && length > tableLengthLimit) {
 					int strLen = str.length();
 					int sLen = Math.min(strLen, 3);
 					str = str.substring(0, sLen);

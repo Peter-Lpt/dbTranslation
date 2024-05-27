@@ -18,8 +18,8 @@ import com.qs.dbTranslation.context.db.impl.TrSybaseImpl;
 
 /**
  * db转换策略控制
- * 
- * @author qs 
+ *
+ * @author qs
  */
 public class DbTrContext {
 
@@ -51,5 +51,12 @@ public class DbTrContext {
 
 	public static Map<String, DbTrStrategyApi> getMap() {
 		return MAP;
+	}
+
+	/**
+	 * 获取对应数据库类型的api
+	 */
+	public static DbTrStrategyApi getStrategyApi(String dbType) {
+		return MAP.get(MAP.keySet().stream().filter(item -> item.equalsIgnoreCase(dbType)).findFirst().orElse(null));
 	}
 }

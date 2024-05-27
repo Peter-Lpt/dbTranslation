@@ -3,6 +3,7 @@ package com.qs.dbTranslation.context.db.impl;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.qs.dbTranslation.constant.DbTrConstant;
 import com.qs.dbTranslation.context.db.TrAbstractApi;
 import com.qs.dbTranslation.model.IFiledConfigModel;
 import com.qs.dbTranslation.model.config.DbConfigModel;
@@ -21,7 +22,7 @@ public class TrOracleImpl extends TrAbstractApi {
 		DbConfigModel configModel = new DbConfigModel();
 		configModel.setPrimaryIndexFront(false);
 		configModel.setShowNull(false);
-		configModel.setTableLengthLimit(true);
+		configModel.setTableLengthLimit(DbTrConstant.LIMIT_PK);
 		return configModel;
 	}
 

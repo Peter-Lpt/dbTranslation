@@ -25,5 +25,5 @@ public class DbConfigModel {
 	/**
 	 * 表名长度是否存在限制
 	 */
-	private boolean isTableLengthLimit = false;
+	private Integer tableLengthLimit;
 }

@@ -46,4 +46,14 @@ public interface DbTrService {
 	 * @param writeMode 写入方式 cover 覆盖、add 追加、skip 跳过。 默认跳过
 	 */
 	void invertSqlWriteDir(String sql, String dirPath, String writeMode);
+
+	/**
+	 * 转化sql 并将对应实现写入到指定目录
+	 *
+	 * @param sql       指定sql
+	 * @param dirPath   指定目录
+	 * @param writeMode 写入方式 cover 覆盖、add 追加、skip 跳过。 默认跳过
+	 * @param dbType    数据库类型
+	 */
+	void invertSqlWriteDirByDbType(String sql, String dirPath, String writeMode, String dbType);
 }
