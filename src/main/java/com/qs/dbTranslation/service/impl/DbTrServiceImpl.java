@@ -14,13 +14,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import com.qs.dbTranslation.constant.DbTrWriteModeEnum;
-import com.qs.dbTranslation.context.db.DbTrContext;
-import com.qs.dbTranslation.context.db.DbTrStrategyApi;
+import com.qs.dbTranslation.db.constant.DbTrWriteModeEnum;
+import com.qs.dbTranslation.db.context.DbTrContext;
+import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.mapper.DbTrMapper;
-import com.qs.dbTranslation.model.DbColumnInfoModel;
-import com.qs.dbTranslation.model.DbIndexModel;
-import com.qs.dbTranslation.model.DbTableInfo;
+import com.qs.dbTranslation.db.model.DbColumnInfoModel;
+import com.qs.dbTranslation.db.model.DbIndexModel;
+import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.service.DbTrService;
 
 import cn.hutool.core.io.FileUtil;

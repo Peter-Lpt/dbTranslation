@@ -6,9 +6,9 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;
 
-import com.qs.dbTranslation.model.DbColumnInfoModel;
-import com.qs.dbTranslation.model.DbForeignKeyModel;
-import com.qs.dbTranslation.model.DbIndexModel;
+import com.qs.dbTranslation.db.model.DbColumnInfoModel;
+import com.qs.dbTranslation.db.model.DbForeignKeyModel;
+import com.qs.dbTranslation.db.model.DbIndexModel;
 
 /**
  * DB mapper映射

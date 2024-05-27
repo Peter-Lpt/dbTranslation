@@ -3,7 +3,7 @@
 <mapper namespace="com.qs.dbTranslation.mapper.DbTrMapper">
 
     <!-- 获取列表信息 -->
-    <select id="getColumnInfo" resultType="com.qs.dbTranslation.model.DbColumnInfoModel">
+    <select id="getColumnInfo" resultType="com.qs.dbTranslation.db.model.DbColumnInfoModel">
         SELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH as dataLength, COLUMN_COMMENT, ORDINAL_POSITION, COLUMN_TYPE
         FROM information_schema.columns
         WHERE 1 = 1
@@ -15,7 +15,7 @@
         </if>
         ORDER BY ORDINAL_POSITION
     </select>
-    <select id="getColumnInfoByTableList" resultType="com.qs.dbTranslation.model.DbColumnInfoModel">
+    <select id="getColumnInfoByTableList" resultType="com.qs.dbTranslation.db.model.DbColumnInfoModel">
         SELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH as dataLength, COLUMN_COMMENT, ORDINAL_POSITION, COLUMN_TYPE
         FROM information_schema.columns
         WHERE 1 = 1
@@ -32,7 +32,7 @@
     </select>
 
     <!-- 获取外键信息 -->
-    <select id="getForeignerInfo" resultType="com.qs.dbTranslation.model.DbForeignKeyModel">
+    <select id="getForeignerInfo" resultType="com.qs.dbTranslation.db.model.DbForeignKeyModel">
         SELECT TABLE_NAME, COLUMN_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
         FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
         WHERE 1 = 1
@@ -45,7 +45,7 @@
     </select>
 
     <!-- 获取索引信息 -->
-    <select id="getIndexInfo" resultType="com.qs.dbTranslation.model.DbIndexModel">
+    <select id="getIndexInfo" resultType="com.qs.dbTranslation.db.model.DbIndexModel">
         SELECT TABLE_NAME,INDEX_SCHEMA,INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX,NULLABLE
         FROM information_schema.statistics
         WHERE 1 = 1
@@ -58,7 +58,7 @@
     </select>
 
     <!-- 获取索引信息 -->
-    <select id="getIndexInfoByTableList" resultType="com.qs.dbTranslation.model.DbIndexModel">
+    <select id="getIndexInfoByTableList" resultType="com.qs.dbTranslation.db.model.DbIndexModel">
         SELECT TABLE_NAME,INDEX_SCHEMA,INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX,NULLABLE
         FROM information_schema.statistics
         WHERE 1 = 1

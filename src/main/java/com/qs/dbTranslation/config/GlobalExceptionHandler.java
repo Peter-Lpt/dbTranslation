@@ -1,6 +1,6 @@
 package com.qs.dbTranslation.config;
 
-import com.qs.dbTranslation.model.base.ErrorResponse;
+import com.qs.dbTranslation.db.model.base.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.ExceptionHandler;
