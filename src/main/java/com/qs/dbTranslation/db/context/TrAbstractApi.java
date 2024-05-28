@@ -68,6 +68,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 		for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
 			String dataType = entry.getKey();
 			IFiledConfigModel value = entry.getValue();
+			// NamingCase.toCamelCase()
+			// NamingCase.toUnderlineCase()
 		}
 		return sql;
 	}

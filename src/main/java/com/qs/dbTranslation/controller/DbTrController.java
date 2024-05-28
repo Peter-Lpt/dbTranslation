@@ -25,7 +25,7 @@ public class DbTrController {
 	/**
 	 * 单个表 生成sql
 	 */
-	@GetMapping("/bdTr/queryCreateSql")
+	@GetMapping("/dbTr/queryCreateSql")
 	public DataResponse queryCreateSql(String dbName, String tableName, String dbType) throws Exception {
 		String generateSql = dbTrService.queryCreateSql(dbName, tableName, dbType);
 		return new SuccessResponse(generateSql);
@@ -34,7 +34,7 @@ public class DbTrController {
 	/**
 	 * 生成sql 全部
 	 */
-	@GetMapping("/bdTr/queryAllCreateSql")
+	@GetMapping("/dbTr/queryAllCreateSql")
 	public DataResponse queryAllCreateSql(String dbName, String tableNames) throws Exception {
 		Map<String, String> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
 		return new SuccessResponse(generateSql);
@@ -43,7 +43,7 @@ public class DbTrController {
 	/**
 	 * 生成sql 并将对应实现写入到指定目录
 	 */
-	@GetMapping("/bdTr/generateWriteDirSql")
+	@GetMapping("/dbTr/generateWriteDirSql")
 	public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) throws Exception {
 		dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode);
 		return new SuccessResponse();
@@ -52,7 +52,7 @@ public class DbTrController {
 	/**
 	 * 转化sql 并将对应实现写入到指定目录
 	 */
-	@GetMapping("/bdTr/generateWriteDirSql")
+	@GetMapping("/dbTr/generateWriteDirSql")
 	public DataResponse invertSqlWriteDir(String sql, String dirPath, String writeMode) throws Exception {
 		dbTrService.invertSqlWriteDir(sql, dirPath, writeMode);
 		return new SuccessResponse();

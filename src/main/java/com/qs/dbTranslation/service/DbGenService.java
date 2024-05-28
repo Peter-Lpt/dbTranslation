@@ -1,0 +1,11 @@
+package com.qs.dbTranslation.service;
+
+/**
+ * DB 生成code 服务类
+ *
+ * @author qs
+ */
+public interface DbGenService {
+
+	void generateCode(String dbName, String tableNames, String templateKey);
+}
