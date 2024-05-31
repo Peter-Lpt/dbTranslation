@@ -14,12 +14,11 @@ import com.qs.dbTranslation.service.DbGenService;
 @ResponseBody
 public class DbGenController {
 
-	@Resource
-	private DbGenService dbGenService;
+	@Resource private DbGenService dbGenService;
 
 	@GetMapping("/dbGen/generateCode")
-	public DataResponse generateCode(String dbName, String tableNames, String templateKey) throws Exception {
-		dbGenService.generateCode(dbName, tableNames, templateKey);
+	public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames) throws Exception {
+		dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames);
 		return new SuccessResponse();
 	}
 }

@@ -32,6 +32,7 @@ public class DbTrContext {
 		MAP.put(DbTrTypeConstant.HIGHGO, new TrHighGoImpl());
 		MAP.put(DbTrTypeConstant.INFORMIX, new TrInformixImpl());
 		MAP.put(DbTrTypeConstant.KINGBASE, new TrKingBaseImpl());
+		MAP.put(DbTrTypeConstant.MYSQL, null);
 		MAP.put(DbTrTypeConstant.ORACLE, new TrOracleImpl());
 		MAP.put(DbTrTypeConstant.OSCAR, new TrOscarImpl());
 		MAP.put(DbTrTypeConstant.POSTGRESQL, new TrPostgresqlImpl());

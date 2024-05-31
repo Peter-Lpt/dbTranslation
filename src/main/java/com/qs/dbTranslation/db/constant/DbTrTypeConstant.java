@@ -21,6 +21,8 @@ public interface DbTrTypeConstant {
 
 	String KINGBASE = "kingbase";
 
+	String MYSQL = "mysql";
+
 	String OSCAR = "oscar";
 
 	String POSTGRESQL = "postgresql";

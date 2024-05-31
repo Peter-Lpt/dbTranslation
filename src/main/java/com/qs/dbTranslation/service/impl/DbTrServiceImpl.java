@@ -62,6 +62,9 @@ public class DbTrServiceImpl implements DbTrService {
 		Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			DbTrStrategyApi value = entry.getValue();
+			if (value == null) {
+				continue;
+			}
 			StringBuilder createSql = new StringBuilder();
 			for (String table : tableList) {
 				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
@@ -89,6 +92,9 @@ public class DbTrServiceImpl implements DbTrService {
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			String key = entry.getKey();
 			DbTrStrategyApi value = entry.getValue();
+			if (value == null) {
+				continue;
+			}
 			StringBuilder createSql = new StringBuilder();
 			for (String table : tableList) {
 				createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
@@ -128,6 +134,9 @@ public class DbTrServiceImpl implements DbTrService {
 		for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
 			String key = entry.getKey();
 			DbTrStrategyApi value = entry.getValue();
+			if (value == null) {
+				continue;
+			}
 			String outSql = value.invertSql(sql);
 			try {
 				// 输出文件

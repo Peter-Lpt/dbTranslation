@@ -1,5 +1,7 @@
 package com.qs.dbTranslation.gen.context;
 
+import com.qs.dbTranslation.gen.model.DbGenConfModel;
+
 /**
  * 生成代码 api
  *
@@ -12,4 +14,9 @@ public interface DbGenCodeApi {
 	 * @return 返回模板路径
 	 */
 	String templatePath();
+
+	/**
+	 * 模板文件对应生成配置
+	 */
+	DbGenConfModel templateFileConfig();
 }
