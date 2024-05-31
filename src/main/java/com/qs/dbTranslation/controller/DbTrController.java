@@ -52,7 +52,7 @@ public class DbTrController {
 	/**
 	 * 转化sql 并将对应实现写入到指定目录
 	 */
-	@GetMapping("/dbTr/generateWriteDirSql")
+	@GetMapping("/dbTr/invertSqlWriteDir")
 	public DataResponse invertSqlWriteDir(String sql, String dirPath, String writeMode) throws Exception {
 		dbTrService.invertSqlWriteDir(sql, dirPath, writeMode);
 		return new SuccessResponse();
