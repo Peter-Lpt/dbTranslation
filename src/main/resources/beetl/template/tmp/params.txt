@@ -1,0 +1,37 @@
+-- dbConst
+tableComment 表注释
+tableName 表名
+shortTableName 短表
+fieldInfos 字段信息
+    upFieldNameUnder 大写字段下划线连接
+    upFieldName 大写字段
+allParams 字段全部数据逗号拼接
+
+-- model
+tableComment 表注释
+upCamelTableName 首字母大写的驼峰命名 表名
+fieldInfos 字段信息
+    fieldType 字段对应java中的类型
+    camelField 字段驼峰字符串
+
+-- dao
+modelPath model所在路径
+dbConstPath db所在路径
+tableComment 表注释
+upCamelTableName 首字母大写的驼峰命名 表名
+fieldInfos 字段信息
+    fieldType 字段对应java中的类型
+    upCamelField 首字母大写字段驼峰字符串
+    upFieldNameUnder 大写字段下划线连接
+
+-- Factory
+daoPath dao 所在路径
+appConstant 应用常量存储位置 需要用到 常量 APP_ID
+unitUpCamelTableName 多个dao中统一的表名
+tableInfos 表信息
+    halfTableNameUnder 表名，一般，下划线拼接
+    upCamelTableName 首字母大写的驼峰命名 表名
+
+-- Adapter
+upCamelTableName 首字母大写的驼峰命名 表名
+daoPath dao 所在路径
