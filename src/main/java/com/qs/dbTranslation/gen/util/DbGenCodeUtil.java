@@ -10,6 +10,7 @@ import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.model.DbGenFileRuleModel;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
+import org.beetl.core.resource.FileResourceLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,8 +32,8 @@ public class DbGenCodeUtil {
     /**
      * 将代码生成到 指定文件中
      */
-    public static void genCodeIntoFile(GroupTemplate gt, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, String outputPath, JSONObject tempInfo, JSONArray tableInfos) {
-        File outputFile = new File(outputPath);
+    public static void genCodeIntoFile(GroupTemplate gt, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject tempInfo, JSONArray tableInfos) {
+        File outputFile = new File(DbGenCodeUtil.getOutputPath());
         if (!outputFile.exists()) {
             boolean mkdirs = outputFile.mkdirs();
             if (mkdirs) {
@@ -43,7 +44,7 @@ public class DbGenCodeUtil {
         }
         Map<String, DbGenFileRuleModel> fileNameGenRuleMap = confModel.getFileNameGenRuleMap();
         for (File templateFile : fileList) {
-            String rootPath = outputPath + File.separator + templateFile.getParent().replace(parentPath, "");
+            String rootPath = outputFile.getPath() + File.separator + templateFile.getParent().replace(parentPath, "");
             String path = templateFile.getPath().replace("src/main/resources/", "");
             Boolean dbTypeGenFlag = false;
             Boolean tableGenFlag = false;
@@ -142,4 +143,7 @@ public class DbGenCodeUtil {
         return map.getOrDefault(dbFieldType.toLowerCase(), dbFieldType);
     }
 
+    public static String getOutputPath() {
+        return new FileResourceLoader("output").getRoot();
+    }
 }

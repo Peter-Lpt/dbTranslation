@@ -1,6 +1,7 @@
 package com.qs.dbTranslation.service.impl;
 
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.ZipUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
@@ -20,6 +21,9 @@ import org.beetl.core.GroupTemplate;
 import org.beetl.core.resource.FileResourceLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -92,7 +96,19 @@ public class DbGenServiceImpl implements DbGenService {
             tableInfos.add(tableInfo);
         }
         // 生成代码到文件中
-        DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, outputPath, tempInfo, tableInfos);
+        DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo, tableInfos);
+    }
+
+    @Override
+    public ResponseEntity<FileSystemResource> downloadGenZipFile(String templateKey) {
+        // 创建临时目录来存储ZIP文件
+        File zip = ZipUtil.zip(new File(DbGenCodeUtil.getOutputPath(), templateKey));
+        String fileName = "genCode.zip";
+        // 设置响应头
+        FileSystemResource resource = new FileSystemResource(zip);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + fileName)
+                .body(resource);
     }
 
     /**

@@ -3,11 +3,14 @@ package com.qs.dbTranslation.controller;
 import com.qs.dbTranslation.db.model.base.DataResponse;
 import com.qs.dbTranslation.db.model.base.SuccessResponse;
 import com.qs.dbTranslation.service.DbGenService;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 
 @Controller
 @ResponseBody
@@ -20,5 +23,11 @@ public class DbGenController {
     public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames) throws Exception {
         dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames);
         return new SuccessResponse();
+    }
+
+    @GetMapping("dbGen/downloadZip")
+    public ResponseEntity<FileSystemResource> downloadGenZipFile(String templateKey) throws IOException {
+        return dbGenService.downloadGenZipFile(templateKey);
+
     }
 }
