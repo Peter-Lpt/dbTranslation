@@ -3,11 +3,9 @@ package com.qs.dbTranslation.service.impl;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import javax.annotation.Resource;
 
 import org.slf4j.Logger;
@@ -17,10 +15,11 @@ import org.springframework.stereotype.Service;
 import com.qs.dbTranslation.db.constant.DbTrWriteModeEnum;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
-import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.db.util.DbTrUtil;
+import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.service.DbTrService;
 
 import cn.hutool.core.io.FileUtil;
@@ -217,16 +216,7 @@ public class DbTrServiceImpl implements DbTrService {
 		List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
 		// tableAndModelMap
 		List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-		// column map
-		Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
-		// index map
-		Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
-		Map<String, DbTableInfo> map = new HashMap<>(tableList.size());
-		for (String tableName : tableList) {
-			tableName = tableName.toUpperCase();
-			map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName), tableAndIndexModelMap.get(tableName)));
-		}
-		return map;
+		return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels);
 	}
 
 }

@@ -12,7 +12,7 @@ public interface DbTrStrategyApi {
 	/**
 	 * 生成创建sql
 	 *
-	 * @param tableName 表名称
+	 * @param tableName   表名称
 	 * @param dbTableInfo 表数据
 	 * @return 需要输出的字符串
 	 */

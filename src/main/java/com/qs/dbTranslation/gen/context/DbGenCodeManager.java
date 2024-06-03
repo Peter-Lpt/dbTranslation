@@ -21,5 +21,4 @@ public class DbGenCodeManager {
 		MAP.put(key, genCodeApi);
 	}
 
-
 }

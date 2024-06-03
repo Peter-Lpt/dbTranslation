@@ -8,7 +8,7 @@ import com.qs.dbTranslation.db.context.TrAbstractApi;
 import com.qs.dbTranslation.db.model.IFiledConfigModel;
 import com.qs.dbTranslation.db.model.config.DbConfigModel;
 
-import static com.qs.dbTranslation.db.constant.DbTrTypeConstant.*;
+import static com.qs.dbTranslation.db.constant.DbTrTypeConstant.COLUMN_VAL_NO_HAVE;
 
 /**
  * oracle 实现

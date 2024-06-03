@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 /**
  * 文件写入模式枚举
  *
- * @author lipt
+ * @author qs
  */
 @AllArgsConstructor
 public enum DbTrWriteModeEnum {

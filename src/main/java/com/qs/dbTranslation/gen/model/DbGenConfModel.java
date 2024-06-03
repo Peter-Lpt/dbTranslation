@@ -1,7 +1,6 @@
 package com.qs.dbTranslation.gen.model;
 
 import java.util.Map;
-import java.util.Set;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

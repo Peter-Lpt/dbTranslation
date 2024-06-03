@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 /**
  * db转换表类型枚举
  *
- * @author lipt
+ * @author qs
  */
 @AllArgsConstructor
 public enum DbTrTypeEnum {

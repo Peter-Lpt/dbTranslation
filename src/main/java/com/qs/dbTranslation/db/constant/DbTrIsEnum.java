@@ -3,7 +3,7 @@ package com.qs.dbTranslation.db.constant;
 /**
  * 是否枚举
  *
- * @author lipt
+ * @author qs
  */
 public enum DbTrIsEnum {
 	/**
@@ -14,8 +14,7 @@ public enum DbTrIsEnum {
 	/**
 	 * 否
 	 */
-	NO("NO", "否")
-	;
+	NO("NO", "否");
 
 	DbTrIsEnum(String code, String msg) {
 		this.code = code;

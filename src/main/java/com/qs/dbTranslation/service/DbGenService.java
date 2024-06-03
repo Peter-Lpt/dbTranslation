@@ -1,7 +1,5 @@
 package com.qs.dbTranslation.service;
 
-import java.util.List;
-
 /**
  * DB 生成code 服务类
  *

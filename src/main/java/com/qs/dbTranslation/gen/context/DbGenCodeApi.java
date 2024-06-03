@@ -1,16 +1,22 @@
 package com.qs.dbTranslation.gen.context;
 
+import java.util.Map;
+import java.util.Set;
+
+import com.alibaba.fastjson.JSONObject;
+import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 
 /**
  * 生成代码 api
  *
- * @author lipt
+ * @author qs
  */
 public interface DbGenCodeApi {
 
 	/**
 	 * 模板路径
+	 *
 	 * @return 返回模板路径
 	 */
 	String templatePath();
@@ -19,4 +25,9 @@ public interface DbGenCodeApi {
 	 * 模板文件对应生成配置
 	 */
 	DbGenConfModel templateFileConfig();
+
+	/**
+	 * 获取模板使用的信息数据
+	 */
+	JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix);
 }

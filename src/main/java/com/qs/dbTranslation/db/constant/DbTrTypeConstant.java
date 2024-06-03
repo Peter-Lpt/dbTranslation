@@ -2,8 +2,8 @@ package com.qs.dbTranslation.db.constant;
 
 /**
  * db转换表类型常量
- * 
- * @author qs 
+ *
+ * @author qs
  */
 public interface DbTrTypeConstant {
 
