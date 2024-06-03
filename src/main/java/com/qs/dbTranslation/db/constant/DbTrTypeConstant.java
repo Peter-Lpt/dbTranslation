@@ -7,38 +7,38 @@ package com.qs.dbTranslation.db.constant;
  */
 public interface DbTrTypeConstant {
 
-	String ORACLE = "oracle";
+    String ORACLE = "oracle";
 
-	String DB2 = "db2";
+    String DB2 = "db2";
 
-	String DM = "dm";
+    String DM = "dm";
 
-	String GBASE = "gbase";
+    String GBASE = "gbase";
 
-	String HIGHGO = "highgo";
+    String HIGHGO = "highgo";
 
-	String INFORMIX = "informix";
+    String INFORMIX = "informix";
 
-	String KINGBASE = "kingbase";
+    String KINGBASE = "kingbase";
 
-	String MYSQL = "mysql";
+    String MYSQL = "mysql";
 
-	String OSCAR = "oscar";
+    String OSCAR = "oscar";
 
-	String POSTGRESQL = "postgresql";
+    String POSTGRESQL = "postgresql";
 
-	String SQLSERVER = "sqlserver";
+    String SQLSERVER = "sqlserver";
 
-	String SYBASE = "sybase";
+    String SYBASE = "sybase";
 
-	/**
-	 * 字段长度无需处理
-	 */
-	Integer COLUMN_VAL_NOTHING = 0;
+    /**
+     * 字段长度无需处理
+     */
+    Integer COLUMN_VAL_NOTHING = 0;
 
-	/**
-	 * 字段长度无值
-	 */
-	Integer COLUMN_VAL_NO_HAVE = 1;
+    /**
+     * 字段长度无值
+     */
+    Integer COLUMN_VAL_NO_HAVE = 1;
 
 }

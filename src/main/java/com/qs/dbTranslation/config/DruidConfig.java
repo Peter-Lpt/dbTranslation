@@ -1,13 +1,12 @@
 package com.qs.dbTranslation.config;
 
-import java.sql.SQLException;
-
 import com.alibaba.druid.pool.DruidDataSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.sql.DataSource;
+import java.sql.SQLException;
 
 @Configuration
 public class DruidConfig {
@@ -39,8 +38,8 @@ public class DruidConfig {
         // 调整最大活跃连接数以适应服务器规格和数据库负载
         dataSource.setMaxActive(50);
 
-        // 调整最长等待时间以符合业务需求
-        dataSource.setMaxWait(30000); // 30秒
+        // 调整最长等待时间以符合业务需求 30秒
+        dataSource.setMaxWait(30000);
 
         // 启用合并SQL和定义慢SQL的标准
         dataSource.setConnectionProperties("druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000");

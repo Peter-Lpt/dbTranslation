@@ -7,5 +7,5 @@ package com.qs.dbTranslation.service;
  */
 public interface DbGenService {
 
-	void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames);
+    void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames);
 }

@@ -10,69 +10,69 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public enum DbTrTypeEnum {
 
-	/**
-	 * oracle
-	 */
-	ORACLE("oracle"),
+    /**
+     * oracle
+     */
+    ORACLE("oracle"),
 
-	/**
-	 * db2
-	 */
-	DB2("db2"),
+    /**
+     * db2
+     */
+    DB2("db2"),
 
-	/**
-	 * dm
-	 */
-	DM("dm"),
+    /**
+     * dm
+     */
+    DM("dm"),
 
-	/**
-	 * gbase
-	 */
-	GBASE("gbase"),
+    /**
+     * gbase
+     */
+    GBASE("gbase"),
 
-	/**
-	 * highgo
-	 */
-	HIGHGO("highgo"),
+    /**
+     * highgo
+     */
+    HIGHGO("highgo"),
 
-	/**
-	 * informix
-	 */
-	INFORMIX("informix"),
+    /**
+     * informix
+     */
+    INFORMIX("informix"),
 
-	/**
-	 * kingbase
-	 */
-	KINGBASE("kingbase"),
+    /**
+     * kingbase
+     */
+    KINGBASE("kingbase"),
 
-	/**
-	 * oscar
-	 */
-	OSCAR("oscar"),
+    /**
+     * oscar
+     */
+    OSCAR("oscar"),
 
-	/**
-	 * postgresql
-	 */
-	POSTGRESQL("postgresql"),
+    /**
+     * postgresql
+     */
+    POSTGRESQL("postgresql"),
 
-	/**
-	 * sqlserver
-	 */
-	SQLSERVER("sqlserver"),
+    /**
+     * sqlserver
+     */
+    SQLSERVER("sqlserver"),
 
-	/**
-	 * sybase
-	 */
-	SYBASE("sybase"),
-	;
+    /**
+     * sybase
+     */
+    SYBASE("sybase"),
+    ;
 
-	private String type;
+    private String type;
 
-	public String getType() {
-		return type;
-	}
+    public String getType() {
+        return type;
+    }
 
-	public void setType(String type) {
-		this.type = type;
-	}
+    public void setType(String type) {
+        this.type = type;
+    }
 }

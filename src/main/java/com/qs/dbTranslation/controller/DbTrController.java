@@ -1,15 +1,14 @@
 package com.qs.dbTranslation.controller;
 
-import java.util.Map;
-import javax.annotation.Resource;
-
+import com.qs.dbTranslation.db.model.base.DataResponse;
+import com.qs.dbTranslation.db.model.base.SuccessResponse;
+import com.qs.dbTranslation.service.DbTrService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.qs.dbTranslation.db.model.base.DataResponse;
-import com.qs.dbTranslation.db.model.base.SuccessResponse;
-import com.qs.dbTranslation.service.DbTrService;
+import javax.annotation.Resource;
+import java.util.Map;
 
 /**
  * DB转换控制类
@@ -20,42 +19,43 @@ import com.qs.dbTranslation.service.DbTrService;
 @ResponseBody
 public class DbTrController {
 
-	@Resource private DbTrService dbTrService;
+    @Resource
+    private DbTrService dbTrService;
 
-	/**
-	 * 单个表 生成sql
-	 */
-	@GetMapping("/dbTr/queryCreateSql")
-	public DataResponse queryCreateSql(String dbName, String tableName, String dbType) throws Exception {
-		String generateSql = dbTrService.queryCreateSql(dbName, tableName, dbType);
-		return new SuccessResponse(generateSql);
-	}
+    /**
+     * 单个表 生成sql
+     */
+    @GetMapping("/dbTr/queryCreateSql")
+    public DataResponse queryCreateSql(String dbName, String tableName, String dbType) throws Exception {
+        String generateSql = dbTrService.queryCreateSql(dbName, tableName, dbType);
+        return new SuccessResponse(generateSql);
+    }
 
-	/**
-	 * 生成sql 全部
-	 */
-	@GetMapping("/dbTr/queryAllCreateSql")
-	public DataResponse queryAllCreateSql(String dbName, String tableNames) throws Exception {
-		Map<String, String> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
-		return new SuccessResponse(generateSql);
-	}
+    /**
+     * 生成sql 全部
+     */
+    @GetMapping("/dbTr/queryAllCreateSql")
+    public DataResponse queryAllCreateSql(String dbName, String tableNames) throws Exception {
+        Map<String, String> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
+        return new SuccessResponse(generateSql);
+    }
 
-	/**
-	 * 生成sql 并将对应实现写入到指定目录
-	 */
-	@GetMapping("/dbTr/generateWriteDirSql")
-	public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) throws Exception {
-		dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode);
-		return new SuccessResponse();
-	}
+    /**
+     * 生成sql 并将对应实现写入到指定目录
+     */
+    @GetMapping("/dbTr/generateWriteDirSql")
+    public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) throws Exception {
+        dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode);
+        return new SuccessResponse();
+    }
 
-	/**
-	 * 转化sql 并将对应实现写入到指定目录
-	 */
-	@GetMapping("/dbTr/invertSqlWriteDir")
-	public DataResponse invertSqlWriteDir(String sql, String dirPath, String writeMode) throws Exception {
-		dbTrService.invertSqlWriteDir(sql, dirPath, writeMode);
-		return new SuccessResponse();
-	}
+    /**
+     * 转化sql 并将对应实现写入到指定目录
+     */
+    @GetMapping("/dbTr/invertSqlWriteDir")
+    public DataResponse invertSqlWriteDir(String sql, String dirPath, String writeMode) throws Exception {
+        dbTrService.invertSqlWriteDir(sql, dirPath, writeMode);
+        return new SuccessResponse();
+    }
 
 }

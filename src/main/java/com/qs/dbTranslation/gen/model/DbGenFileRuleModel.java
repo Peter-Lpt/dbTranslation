@@ -10,19 +10,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class DbGenFileRuleModel {
 
-	/**
-	 * 依据数据库类型来生成
-	 */
-	private Boolean dbTypeGenFlag;
+    /**
+     * 依据数据库类型来生成
+     */
+    private Boolean dbTypeGenFlag;
 
-	/**
-	 * 依据表来生成
-	 */
-	private Boolean tableGenFlag;
+    /**
+     * 依据表来生成
+     */
+    private Boolean tableGenFlag;
 
-	public DbGenFileRuleModel(Boolean dbTypeGenFlag) {
-		this.dbTypeGenFlag = dbTypeGenFlag;
-		this.tableGenFlag = true;
-	}
+    public DbGenFileRuleModel(Boolean dbTypeGenFlag) {
+        this.dbTypeGenFlag = dbTypeGenFlag;
+        this.tableGenFlag = true;
+    }
 
 }

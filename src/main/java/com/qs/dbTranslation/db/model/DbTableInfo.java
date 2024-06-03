@@ -1,12 +1,8 @@
 package com.qs.dbTranslation.db.model;
 
-import java.util.List;
+import lombok.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import java.util.List;
 
 /**
  * 表信息model
@@ -20,14 +16,14 @@ import lombok.ToString;
 @NoArgsConstructor
 public class DbTableInfo {
 
-	/**
-	 * 列信息
-	 */
-	private List<DbColumnInfoModel> columnInfo;
+    /**
+     * 列信息
+     */
+    private List<DbColumnInfoModel> columnInfo;
 
-	/**
-	 * 索引信息
-	 */
-	private List<DbIndexModel> indexModels;
+    /**
+     * 索引信息
+     */
+    private List<DbIndexModel> indexModels;
 
 }

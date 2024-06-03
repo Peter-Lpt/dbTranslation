@@ -1,9 +1,9 @@
 package com.qs.dbTranslation.db.model;
 
-import java.util.List;
-
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.util.List;
 
 /**
  * db表 model
@@ -14,29 +14,29 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode
 public class DbTableModel {
 
-	/**
-	 * 表名
-	 */
-	private String tableName;
+    /**
+     * 表名
+     */
+    private String tableName;
 
-	/**
-	 * 表描述
-	 */
-	private String tableComment;
+    /**
+     * 表描述
+     */
+    private String tableComment;
 
-	/**
-	 * 列信息
-	 */
-	private List<DbColumnInfoModel> columns;
+    /**
+     * 列信息
+     */
+    private List<DbColumnInfoModel> columns;
 
-	/**
-	 * 外键信息
-	 */
-	private List<DbForeignKeyModel> foreignKeys;
+    /**
+     * 外键信息
+     */
+    private List<DbForeignKeyModel> foreignKeys;
 
-	/**
-	 * 索引信息
-	 */
-	private List<DbIndexModel> indexes;
+    /**
+     * 索引信息
+     */
+    private List<DbIndexModel> indexes;
 
 }

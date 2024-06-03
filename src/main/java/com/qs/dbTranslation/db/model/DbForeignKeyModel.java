@@ -17,11 +17,11 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode
 public class DbForeignKeyModel {
-	/**
-	 * 外键列名
-	 */
+    /**
+     * 外键列名
+     */
     private String columnName;
-    
+
     /**
      * 关联表名
      */

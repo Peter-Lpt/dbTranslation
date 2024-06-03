@@ -12,18 +12,18 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode
 public class DbConfigModel {
 
-	/**
-	 * 索引是否亲职
-	 */
-	private boolean isPrimaryIndexFront = false;
+    /**
+     * 索引是否亲职
+     */
+    private boolean isPrimaryIndexFront = false;
 
-	/**
-	 * 是否显示default null
-	 */
-	private boolean isShowNull = false;
+    /**
+     * 是否显示default null
+     */
+    private boolean isShowNull = false;
 
-	/**
-	 * 表名长度是否存在限制
-	 */
-	private Integer tableLengthLimit;
+    /**
+     * 表名长度是否存在限制
+     */
+    private Integer tableLengthLimit;
 }

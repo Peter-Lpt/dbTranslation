@@ -6,25 +6,25 @@ package com.qs.dbTranslation.db.constant;
  * @author qs
  */
 public enum DbTrIsEnum {
-	/**
-	 * 是
-	 */
-	YSE("YSE", "是"),
+    /**
+     * 是
+     */
+    YSE("YSE", "是"),
 
-	/**
-	 * 否
-	 */
-	NO("NO", "否");
+    /**
+     * 否
+     */
+    NO("NO", "否");
 
-	DbTrIsEnum(String code, String msg) {
-		this.code = code;
-		this.msg = msg;
-	}
+    DbTrIsEnum(String code, String msg) {
+        this.code = code;
+        this.msg = msg;
+    }
 
-	private String code;
-	private String msg;
+    private String code;
+    private String msg;
 
-	public static Boolean trFlag(String flag) {
-		return YSE.code.equals(flag);
-	}
+    public static Boolean trFlag(String flag) {
+        return YSE.code.equals(flag);
+    }
 }

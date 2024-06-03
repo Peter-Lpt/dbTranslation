@@ -17,7 +17,7 @@ public class SuccessResponse extends DataResponse {
     }
 
     public SuccessResponse(Object data) {
-        super(Boolean.TRUE, "200","ok", data);
+        super(Boolean.TRUE, "200", "ok", data);
     }
 
     public SuccessResponse(String message, Object data) {

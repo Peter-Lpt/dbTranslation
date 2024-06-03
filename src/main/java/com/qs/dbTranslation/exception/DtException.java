@@ -7,18 +7,18 @@ package com.qs.dbTranslation.exception;
  */
 public class DtException extends RuntimeException {
 
-	public DtException() {
-	}
+    public DtException() {
+    }
 
-	public DtException(String message) {
-		super(message);
-	}
+    public DtException(String message) {
+        super(message);
+    }
 
-	public DtException(String message, Throwable cause) {
-		super(message, cause);
-	}
+    public DtException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public DtException(Throwable cause) {
-		super(cause);
-	}
+    public DtException(Throwable cause) {
+        super(cause);
+    }
 }

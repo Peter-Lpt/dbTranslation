@@ -10,7 +10,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 public class DbTranslationApplication {
-	public static void main(String[] args) {
-		SpringApplication.run(DbTranslationApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(DbTranslationApplication.class, args);
+    }
 }

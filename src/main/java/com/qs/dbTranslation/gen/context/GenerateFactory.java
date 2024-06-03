@@ -7,19 +7,19 @@ package com.qs.dbTranslation.gen.context;
  */
 public class GenerateFactory {
 
-	/**
-	 * 生成代码
-	 */
-	public String genCode() {
+    /**
+     * 生成代码
+     */
+    public String genCode() {
 
-		return "";
-	}
+        return "";
+    }
 
-	/**
-	 * 将生成的代码输出到指定文件夹下
-	 */
-	public void genCodeToFile(String dirPath) {
+    /**
+     * 将生成的代码输出到指定文件夹下
+     */
+    public void genCodeToFile(String dirPath) {
 
-	}
+    }
 
 }

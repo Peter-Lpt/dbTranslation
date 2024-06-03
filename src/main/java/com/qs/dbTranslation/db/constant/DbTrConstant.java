@@ -7,13 +7,13 @@ package com.qs.dbTranslation.db.constant;
  */
 public interface DbTrConstant {
 
-	/**
-	 * 主键识别
-	 */
-	String PRIMARY = "PRIMARY";
+    /**
+     * 主键识别
+     */
+    String PRIMARY = "PRIMARY";
 
-	/**
-	 * 索引PK长度限制
-	 */
-	int LIMIT_PK = 30;
+    /**
+     * 索引PK长度限制
+     */
+    int LIMIT_PK = 30;
 }

@@ -10,30 +10,30 @@ import lombok.Data;
 @Data
 public class IFiledConfigModel {
 
-	private String type;
+    private String type;
 
-	/**
-	 * DbTrTypeConstant 常量
-	 */
-	private Integer typeVal;
+    /**
+     * DbTrTypeConstant 常量
+     */
+    private Integer typeVal;
 
-	/**
-	 * 是否忽略精度
-	 */
-	private boolean isIgnorePrecis = false;
+    /**
+     * 是否忽略精度
+     */
+    private boolean isIgnorePrecis = false;
 
-	public IFiledConfigModel(String type) {
-		this.type = type;
-	}
+    public IFiledConfigModel(String type) {
+        this.type = type;
+    }
 
-	public IFiledConfigModel(String type, Integer typeVal) {
-		this.type = type;
-		this.typeVal = typeVal;
-	}
+    public IFiledConfigModel(String type, Integer typeVal) {
+        this.type = type;
+        this.typeVal = typeVal;
+    }
 
-	public IFiledConfigModel(String type, Integer typeVal, boolean isPrecision, boolean isIgnorePrecis) {
-		this.type = type;
-		this.typeVal = typeVal;
-		this.isIgnorePrecis = isIgnorePrecis;
-	}
+    public IFiledConfigModel(String type, Integer typeVal, boolean isPrecision, boolean isIgnorePrecis) {
+        this.type = type;
+        this.typeVal = typeVal;
+        this.isIgnorePrecis = isIgnorePrecis;
+    }
 }

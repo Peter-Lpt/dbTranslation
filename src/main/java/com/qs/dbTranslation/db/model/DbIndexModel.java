@@ -32,16 +32,16 @@ import lombok.ToString;
 @EqualsAndHashCode
 public class DbIndexModel {
 
-	private String tableName;
+    private String tableName;
 
-	private Integer nonUnique;
+    private Integer nonUnique;
 
-	private String indexName;
+    private String indexName;
 
-	private Integer seqInIndex;
+    private Integer seqInIndex;
 
-	private String columnName;
+    private String columnName;
 
-	private String nullable;
+    private String nullable;
 
 }

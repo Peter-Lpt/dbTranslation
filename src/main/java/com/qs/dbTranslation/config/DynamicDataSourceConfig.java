@@ -19,40 +19,40 @@ import java.util.HashMap;
 // @Configuration
 public class DynamicDataSourceConfig {
 
-	/**
-	 * 核心动态数据源
-	 *
-	 * @return 数据源实例
-	 */
-	@Bean
-	public DataSource dynamicDataSource() {
-		DynamicDataSourceHandler dataSource = new DynamicDataSourceHandler();
-		dataSource.setTargetDataSources(new HashMap<>());
-		return dataSource;
-	}
+    /**
+     * 核心动态数据源
+     *
+     * @return 数据源实例
+     */
+    @Bean
+    public DataSource dynamicDataSource() {
+        DynamicDataSourceHandler dataSource = new DynamicDataSourceHandler();
+        dataSource.setTargetDataSources(new HashMap<>());
+        return dataSource;
+    }
 
-	@Bean
-	public SqlSessionFactory sqlSessionFactory() throws Exception {
-		SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
-		sqlSessionFactoryBean.setDataSource(dynamicDataSource());
-		// 此处设置为了解决找不到mapper文件的问题
-		sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().
-				getResources("classpath*:com/qs/**/mapping/*.xml"));
-		return sqlSessionFactoryBean.getObject();
-	}
+    @Bean
+    public SqlSessionFactory sqlSessionFactory() throws Exception {
+        SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
+        sqlSessionFactoryBean.setDataSource(dynamicDataSource());
+        // 此处设置为了解决找不到mapper文件的问题
+        sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().
+                getResources("classpath*:com/qs/**/mapping/*.xml"));
+        return sqlSessionFactoryBean.getObject();
+    }
 
-	@Bean
-	public SqlSessionTemplate sqlSessionTemplate() throws Exception {
-		return new SqlSessionTemplate(sqlSessionFactory());
-	}
+    @Bean
+    public SqlSessionTemplate sqlSessionTemplate() throws Exception {
+        return new SqlSessionTemplate(sqlSessionFactory());
+    }
 
-	/**
-	 * 事务管理
-	 *
-	 * @return 事务管理实例
-	 */
-	@Bean
-	public PlatformTransactionManager platformTransactionManager() {
-		return new DataSourceTransactionManager(dynamicDataSource());
-	}
+    /**
+     * 事务管理
+     *
+     * @return 事务管理实例
+     */
+    @Bean
+    public PlatformTransactionManager platformTransactionManager() {
+        return new DataSourceTransactionManager(dynamicDataSource());
+    }
 }
