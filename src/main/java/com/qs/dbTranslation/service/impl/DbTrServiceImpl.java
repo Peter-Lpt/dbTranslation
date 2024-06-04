@@ -211,7 +211,7 @@ public class DbTrServiceImpl implements DbTrService {
         List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
         // tableAndModelMap
         List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels);
+        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels, null);
     }
 
 }

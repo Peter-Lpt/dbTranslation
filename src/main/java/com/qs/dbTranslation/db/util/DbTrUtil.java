@@ -3,6 +3,7 @@ package com.qs.dbTranslation.db.util;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.db.model.DbTableModel;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,15 +17,25 @@ import java.util.stream.Collectors;
  */
 public class DbTrUtil {
 
-    public static Map<String, DbTableInfo> wrapperDbInfoToMap(List<String> tableList, List<DbColumnInfoModel> columnInfo, List<DbIndexModel> indexModels) {
+    /**
+     * 组装db信息 到map中
+     */
+    public static Map<String, DbTableInfo> wrapperDbInfoToMap(List<String> tableList, List<DbColumnInfoModel> columnInfo, List<DbIndexModel> indexModels, List<DbTableModel> tableModels) {
         // column map
         Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
         // index map
         Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
+        // table map
+        Map<String, DbTableModel> tableAndModelMap = new HashMap<>();
+        if (tableModels != null) {
+            for (DbTableModel tableModel : tableModels) {
+                tableAndModelMap.put(tableModel.getTableName().toUpperCase(), tableModel);
+            }
+        }
         Map<String, DbTableInfo> map = new HashMap<>(tableList.size());
         for (String tableName : tableList) {
             tableName = tableName.toUpperCase();
-            map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName), tableAndIndexModelMap.get(tableName)));
+            map.put(tableName, new DbTableInfo(tableAndColumnModelMap.get(tableName), tableAndIndexModelMap.get(tableName), tableAndModelMap.get(tableName).getTableComment()));
         }
         return map;
     }

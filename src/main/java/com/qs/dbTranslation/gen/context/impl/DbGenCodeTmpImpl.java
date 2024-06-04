@@ -37,17 +37,25 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
 
     @Override
     public JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix) {
-        JSONObject tableInfos = new JSONObject();
+        JSONArray tableInfos = new JSONArray();
+        JSONObject tableInfo = new JSONObject();
+        for (String tableName : infoMap.keySet()) {
+            tableInfo.put("halfTableNameUnder", DbGenCodeUtil.getHalfTableNameUnder(tableName));
+            tableInfo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
+            tableInfos.add(tableInfo);
+        }
+        JSONObject result = new JSONObject();
         for (Map.Entry<String, DbTableInfo> entry : infoMap.entrySet()) {
             String tableName = entry.getKey();
             DbTableInfo value = entry.getValue();
             List<DbColumnInfoModel> columnInfo = value.getColumnInfo();
+            String tableComment = value.getTableComment();
 
-            JSONObject tableInfo = new JSONObject();
-            tableInfo.put("tableName", tableName);
+            JSONObject resultJo = new JSONObject();
+            resultJo.put("tableName", tableName);
             // 移除前缀
             tableName = tableName.replace(removeSuffix, "");
-            tableInfo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
+            resultJo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
             JSONArray fieldInfos = new JSONArray();
             List<String> allParamsList = new ArrayList<>();
             for (DbColumnInfoModel columnInfoModel : columnInfo) {
@@ -64,63 +72,17 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
                 fieldInfos.add(fieldJo);
                 allParamsList.add(columnName.toUpperCase());
             }
-            tableInfo.put("fieldInfos", fieldInfos);
-            tableInfo.put("allParams", String.join(",", allParamsList));
-            tableInfo.put("tableComment", "表注释待定");
-            tableInfo.put("unitUpCamelTableName", "参数传递");
-            tableInfo.put("daoPath", "com.actionsoft.apps.coe.pmi.dao");
-            tableInfo.put("dbConstPath", "com.actionsoft.apps.coe.pmi.const.db");
-            tableInfo.put("modelPath", "com.actionsoft.apps.coe.pmi.model");
-            tableInfo.put("appConstant", "PmiConstant");
-            tableInfos.put(tableName, tableInfo);
+            resultJo.put("fieldInfos", fieldInfos);
+            resultJo.put("allParams", String.join(",", allParamsList));
+            resultJo.put("tableComment", tableComment);
+            resultJo.put("unitUpCamelTableName", "参数传递");
+            resultJo.put("daoPath", "com.actionsoft.apps.coe.pmi.dao");
+            resultJo.put("dbConstPath", "com.actionsoft.apps.coe.pmi.const.db");
+            resultJo.put("modelPath", "com.actionsoft.apps.coe.pmi.model");
+            resultJo.put("appConstant", "PmiConstant");
+            resultJo.put("tableInfos", tableInfos);
+            result.put(tableName, resultJo);
         }
-        return tableInfos;
+        return result;
     }
-
-    public Map<String, Object> getInitMap(String tableName) {
-        Map<String, Object> map = new HashMap<>();
-
-        JSONArray tableInfos = new JSONArray();
-        JSONObject table1 = new JSONObject();
-        table1.put("halfTableNameUnder", "NOTICE_CONFIG");
-        table1.put("upCamelTableName", "PalNoticeConfig");
-
-        JSONObject table2 = new JSONObject();
-        table2.put("halfTableNameUnder", "NOTICE_MSG");
-        table2.put("upCamelTableName", "PalNoticeMsg");
-        tableInfos.add(table1);
-        tableInfos.add(table2);
-
-        JSONArray fieldInfo = new JSONArray();
-        JSONObject field1 = new JSONObject();
-        field1.put("fieldComment", "注释1");
-        field1.put("upFieldName", "ID");
-        field1.put("fieldType", "String");
-        field1.put("camelField", "id");
-        field1.put("upCamelField", "id");
-        field1.put("upFieldNameUnder", "ID");
-        JSONObject field2 = new JSONObject();
-        field1.put("fieldComment", "注释2");
-        field2.put("fieldType", "String");
-        field2.put("camelField", "noticeName");
-        field2.put("upCamelField", "NoticeName");
-        field2.put("upFieldNameUnder", "NOTICE_NAME");
-        field2.put("upFieldName", "APPID");
-        fieldInfo.add(field1);
-        fieldInfo.add(field2);
-        map.put("fieldInfos", fieldInfo);
-        map.put("unitUpCamelTableName", "PalNotice");
-        map.put("tableInfos", tableInfos);
-        map.put("appConstant", "PmiConstant");
-
-        map.put("upCamelTableName", "PalNoticeConfig");
-        map.put("dbConstPath", "com.actionsoft.apps.coe.pmi.const.db");
-        map.put("modelPath", "com.actionsoft.apps.coe.pmi.model");
-        map.put("tableName", "PalNoticeCfg");
-        map.put("allParams", "allParams");
-        map.put("tableComment", "PAL 通知配置");
-        map.put("daoPath", "com.actionsoft.apps.coe.pmi.dao");
-        return map;
-    }
-
 }

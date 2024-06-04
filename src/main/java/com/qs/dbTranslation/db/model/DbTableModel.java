@@ -24,19 +24,4 @@ public class DbTableModel {
      */
     private String tableComment;
 
-    /**
-     * 列信息
-     */
-    private List<DbColumnInfoModel> columns;
-
-    /**
-     * 外键信息
-     */
-    private List<DbForeignKeyModel> foreignKeys;
-
-    /**
-     * 索引信息
-     */
-    private List<DbIndexModel> indexes;
-
 }

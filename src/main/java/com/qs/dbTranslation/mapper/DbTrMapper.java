@@ -3,6 +3,7 @@ package com.qs.dbTranslation.mapper;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbForeignKeyModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
+import com.qs.dbTranslation.db.model.DbTableModel;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;
@@ -62,4 +63,13 @@ public interface DbTrMapper {
      * @return 列信息 DbForeignKeyModel
      */
     List<DbIndexModel> getIndexInfoByTableList(String dbName, List<String> tableList);
+
+    /**
+     * 获取表信息
+     *
+     * @param dbName    数据库名
+     * @param tableList 表名集合
+     * @return 表信息 DbTableModel
+     */
+    List<DbTableModel> getTableInfo(String dbName, List<String> tableList);
 }

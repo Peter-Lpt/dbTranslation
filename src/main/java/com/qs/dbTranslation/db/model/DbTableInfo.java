@@ -26,4 +26,8 @@ public class DbTableInfo {
      */
     private List<DbIndexModel> indexModels;
 
+    /**
+     * 表注释
+     */
+    private String tableComment;
 }

@@ -2,7 +2,6 @@ package com.qs.dbTranslation.gen.util;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
@@ -32,7 +31,7 @@ public class DbGenCodeUtil {
     /**
      * 将代码生成到 指定文件中
      */
-    public static void genCodeIntoFile(GroupTemplate gt, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject tempInfo, JSONArray tableInfos) {
+    public static void genCodeIntoFile(GroupTemplate gt, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject tempInfo) {
         File outputFile = new File(DbGenCodeUtil.getOutputPath());
         if (!outputFile.exists()) {
             boolean mkdirs = outputFile.mkdirs();
@@ -68,7 +67,6 @@ public class DbGenCodeUtil {
                             tableName = tableName.replace(removeSuffix, "");
                             String outputFileName = dbType + File.separator + getUpCamelTableName(tableName) + fileName;
                             JSONObject genDataInfo = tempInfo.getJSONObject(tableName);
-                            genDataInfo.put("tableInfos", tableInfos);
                             String content = genCode(gt, path, genDataInfo);
                             FileUtil.writeUtf8String(content, new File(rootPath, outputFileName));
                         }
@@ -78,7 +76,6 @@ public class DbGenCodeUtil {
                         tableName = tableName.replace(removeSuffix, "");
                         String outputFileName = getUpCamelTableName(tableName) + fileName;
                         JSONObject genDataInfo = tempInfo.getJSONObject(tableName);
-                        genDataInfo.put("tableInfos", tableInfos);
                         String content = genCode(gt, path, genDataInfo);
                         FileUtil.writeUtf8String(content, new File(rootPath, outputFileName));
                     }

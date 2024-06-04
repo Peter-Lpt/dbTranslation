@@ -2,13 +2,13 @@ package com.qs.dbTranslation.service.impl;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.ZipUtil;
-import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.db.model.DbTableModel;
 import com.qs.dbTranslation.db.util.DbTrUtil;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
@@ -71,8 +71,6 @@ public class DbGenServiceImpl implements DbGenService {
         if (!file.exists()) {
             return;
         }
-        String outputPath = new FileResourceLoader().getRoot() + "/output";
-
         // 过滤指定文件
         List<String> filterFileNameList = new ArrayList<>();
         if (filterFileNames != null) {
@@ -88,15 +86,8 @@ public class DbGenServiceImpl implements DbGenService {
         Set<String> dbTypes = map.keySet();
         // 删除前缀后的表名
         JSONObject tempInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix);
-        JSONArray tableInfos = new JSONArray();
-        JSONObject tableInfo = new JSONObject();
-        for (String tableName : infoMap.keySet()) {
-            tableInfo.put("halfTableNameUnder", DbGenCodeUtil.getHalfTableNameUnder(tableName));
-            tableInfo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
-            tableInfos.add(tableInfo);
-        }
         // 生成代码到文件中
-        DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo, tableInfos);
+        DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo);
     }
 
     @Override
@@ -119,8 +110,9 @@ public class DbGenServiceImpl implements DbGenService {
         List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
         // tableAndModelMap
         List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-
-        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels);
+        // 表信息
+        List<DbTableModel> tableModels = dbTrMapper.getTableInfo(dbName, tableList);
+        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels, tableModels);
     }
 
 }
