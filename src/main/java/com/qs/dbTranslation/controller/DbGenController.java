@@ -7,6 +7,7 @@ import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
@@ -19,7 +20,7 @@ public class DbGenController {
     @Resource
     private DbGenService dbGenService;
 
-    @GetMapping("/dbGen/generateCode")
+    @PostMapping("/dbGen/generateCode")
     public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) throws Exception {
         dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames, packagePath, paramsInfo);
         return new SuccessResponse();

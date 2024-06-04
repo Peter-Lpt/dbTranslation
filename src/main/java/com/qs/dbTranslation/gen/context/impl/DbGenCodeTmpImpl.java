@@ -38,9 +38,9 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
 
     @Override
     public JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix, String packagePath, String paramsInfo) {
-        JSONObject paramsInfoJo = new JSONObject();
-        if (paramsInfo != null) {
-            paramsInfoJo = JSONObject.parseObject(paramsInfo);
+        JSONObject paramsInfoJo = JSONObject.parseObject(paramsInfo);
+        if (paramsInfoJo == null) {
+            paramsInfoJo = new JSONObject();
         }
 
         JSONArray tableInfos = new JSONArray();
