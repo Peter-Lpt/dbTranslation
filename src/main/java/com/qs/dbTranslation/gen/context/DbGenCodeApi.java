@@ -29,5 +29,5 @@ public interface DbGenCodeApi {
     /**
      * 获取模板使用的信息数据
      */
-    JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix);
+    JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix, String packagePath, String paramsInfo);
 }

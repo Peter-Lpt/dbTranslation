@@ -13,7 +13,7 @@ public interface DbGenService {
     /**
      * 生成代码
      */
-    void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames);
+    void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo);
 
     /**
      * 生成代码 zip 下载

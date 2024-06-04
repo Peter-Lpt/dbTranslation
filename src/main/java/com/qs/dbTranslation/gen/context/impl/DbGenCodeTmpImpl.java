@@ -1,5 +1,6 @@
 package com.qs.dbTranslation.gen.context.impl;
 
+import cn.hutool.core.text.NamingCase;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -36,12 +37,17 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
     }
 
     @Override
-    public JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix) {
+    public JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix, String packagePath, String paramsInfo) {
+        JSONObject paramsInfoJo = new JSONObject();
+        if (paramsInfo != null) {
+            paramsInfoJo = JSONObject.parseObject(paramsInfo);
+        }
+
         JSONArray tableInfos = new JSONArray();
         JSONObject tableInfo = new JSONObject();
         for (String tableName : infoMap.keySet()) {
             tableInfo.put("halfTableNameUnder", DbGenCodeUtil.getHalfTableNameUnder(tableName));
-            tableInfo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
+            tableInfo.put("upCamelTableName", NamingCase.toPascalCase(tableName));
             tableInfos.add(tableInfo);
         }
         JSONObject result = new JSONObject();
@@ -55,31 +61,32 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
             resultJo.put("tableName", tableName);
             // 移除前缀
             tableName = tableName.replace(removeSuffix, "");
-            resultJo.put("upCamelTableName", DbGenCodeUtil.getUpCamelTableName(tableName));
+            resultJo.put("upCamelTableName", NamingCase.toPascalCase(tableName));
             JSONArray fieldInfos = new JSONArray();
             List<String> allParamsList = new ArrayList<>();
             for (DbColumnInfoModel columnInfoModel : columnInfo) {
-                String columnName = columnInfoModel.getColumnName();
+                String columnName = columnInfoModel.getColumnName().toLowerCase();
                 // type 需要映射
                 String columnType = columnInfoModel.getColumnType();
                 JSONObject fieldJo = new JSONObject();
                 fieldJo.put("fieldComment", columnInfoModel.getColumnComment());
                 fieldJo.put("upFieldName", columnName.toUpperCase());
                 fieldJo.put("fieldType", DbGenCodeUtil.fieldTypeDb2Java(columnType));
-                fieldJo.put("camelField", columnName);
-                fieldJo.put("upCamelField", StrUtil.toCamelCase(columnName));
-                fieldJo.put("upFieldNameUnder", StrUtil.toCamelCase(columnName).toUpperCase());
+                fieldJo.put("camelField", NamingCase.toCamelCase(columnName));
+                fieldJo.put("upCamelField", NamingCase.toPascalCase(columnName));
+                fieldJo.put("upFieldNameUnder", StrUtil.toUnderlineCase(columnName).toUpperCase());
                 fieldInfos.add(fieldJo);
                 allParamsList.add(columnName.toUpperCase());
             }
             resultJo.put("fieldInfos", fieldInfos);
             resultJo.put("allParams", String.join(",", allParamsList));
             resultJo.put("tableComment", tableComment);
-            resultJo.put("unitUpCamelTableName", "参数传递");
-            resultJo.put("daoPath", "com.actionsoft.apps.coe.pmi.dao");
-            resultJo.put("dbConstPath", "com.actionsoft.apps.coe.pmi.const.db");
-            resultJo.put("modelPath", "com.actionsoft.apps.coe.pmi.model");
-            resultJo.put("appConstant", "PmiConstant");
+            String unitUpCamelTableName = paramsInfoJo.getString("unitUpCamelTableName");
+            resultJo.put("unitUpCamelTableName", unitUpCamelTableName == null ? " " : unitUpCamelTableName);
+            resultJo.put("packagePath", packagePath);
+            resultJo.put("modelPath", packagePath + ".model");
+            String appConstant = paramsInfoJo.getString("appConstant");
+            resultJo.put("appConstant", appConstant == null ? " " : appConstant);
             resultJo.put("tableInfos", tableInfos);
             result.put(tableName, resultJo);
         }

@@ -1,4 +1,4 @@
-import ${daoPath}.${upCamelTableName}Dao;
+import ${packagePath}.dao.${upCamelTableName}Dao;
 
 public class ${upCamelTableName}Adapter extends ${upCamelTableName}Dao {
 

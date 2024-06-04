@@ -7,8 +7,8 @@ import com.actionsoft.bpms.util.ClassReflect;
 import com.actionsoft.exception.AWSException;
 
 <%for(table in tableInfos){%>
-	<%if(daoPath != null) {%>
-import ${daoPath}.${table.upCamelTableName}Dao;
+	<%if(packagePath != null) {%>
+import ${packagePath}.dao.${table.upCamelTableName}Dao;
 	<%}%>
 <%}%>
 
@@ -16,7 +16,7 @@ public class ${unitUpCamelTableName}Factory extends DaoFactory {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(${unitUpCamelTableName}Factory.class);
 
-	private static final String DAO_ADAPTER_CLASSPATH = "${daoPath}.adapter.";
+	private static final String DAO_ADAPTER_CLASSPATH = "${packagePath}.dao.adapter.";
 
 <%for(table in tableInfos){%>
 	public static String ${table.halfTableNameUnder}_ADAPTER = "${table.upCamelTableName}Adapter";

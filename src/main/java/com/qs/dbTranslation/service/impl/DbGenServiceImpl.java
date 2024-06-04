@@ -45,7 +45,7 @@ public class DbGenServiceImpl implements DbGenService {
     private DbTrMapper dbTrMapper;
 
     @Override
-    public void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames) {
+    public void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) {
         if (tableNames == null) {
             throw new RuntimeException("表名称不能为空");
         }
@@ -85,7 +85,7 @@ public class DbGenServiceImpl implements DbGenService {
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
         Set<String> dbTypes = map.keySet();
         // 删除前缀后的表名
-        JSONObject tempInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix);
+        JSONObject tempInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfo);
         // 生成代码到文件中
         DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo);
     }

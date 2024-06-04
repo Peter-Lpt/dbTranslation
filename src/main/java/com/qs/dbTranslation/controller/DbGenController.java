@@ -20,8 +20,8 @@ public class DbGenController {
     private DbGenService dbGenService;
 
     @GetMapping("/dbGen/generateCode")
-    public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames) throws Exception {
-        dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames);
+    public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) throws Exception {
+        dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames, packagePath, paramsInfo);
         return new SuccessResponse();
     }
 

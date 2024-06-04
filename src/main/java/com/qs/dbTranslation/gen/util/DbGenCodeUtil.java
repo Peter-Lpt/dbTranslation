@@ -1,6 +1,7 @@
 package com.qs.dbTranslation.gen.util;
 
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.text.NamingCase;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
@@ -95,15 +96,14 @@ public class DbGenCodeUtil {
      * 驼峰，首字母大写
      */
     public static String getUpCamelTableName(String tableName) {
-        return StrUtil.upperFirst(StrUtil.toCamelCase(tableName));
+        return NamingCase.toPascalCase(tableName);
     }
 
     /**
      * 驼峰 halfTableNameUnder
      */
     public static String getHalfTableNameUnder(String tableName) {
-        String camelCase = StrUtil.toCamelCase(tableName, '_').toUpperCase();
-        return camelCase.substring(camelCase.indexOf('_') + 1);
+        return tableName.toUpperCase().substring(tableName.indexOf('_') + 1);
     }
 
     static Map<String, String> map = new HashMap<>();
