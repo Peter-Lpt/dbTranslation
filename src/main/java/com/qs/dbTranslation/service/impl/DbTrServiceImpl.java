@@ -8,9 +8,11 @@ import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.db.model.DbTableModel;
 import com.qs.dbTranslation.db.util.DbTrUtil;
 import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.service.DbTrService;
+import com.qs.dbTranslation.util.DbUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -49,7 +51,7 @@ public class DbTrServiceImpl implements DbTrService {
         tableList.removeIf(String::isEmpty);
 
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
 
         Map<String, String> result = new LinkedHashMap<>();
         // 获取全部的实现映射
@@ -75,7 +77,7 @@ public class DbTrServiceImpl implements DbTrService {
         List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
         tableList.removeIf(String::isEmpty);
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
 
         File file = FileUtil.mkdir(dirPath);
         if (file == null) {
@@ -201,17 +203,6 @@ public class DbTrServiceImpl implements DbTrService {
         dbTableInfo.setColumnInfo(columnInfo);
         dbTableInfo.setIndexModels(indexModels);
         return dbTableInfo;
-    }
-
-    /**
-     * 查询全部数据并组装
-     */
-    private Map<String, DbTableInfo> wrapperDbTableInfo(String dbName, List<String> tableList) {
-        // 获取列表信息
-        List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
-        // tableAndModelMap
-        List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels, null);
     }
 
 }

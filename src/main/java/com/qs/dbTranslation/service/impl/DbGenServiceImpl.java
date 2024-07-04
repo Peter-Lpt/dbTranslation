@@ -16,6 +16,7 @@ import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.util.DbGenCodeUtil;
 import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.service.DbGenService;
+import com.qs.dbTranslation.util.DbUtil;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.resource.FileResourceLoader;
@@ -80,7 +81,7 @@ public class DbGenServiceImpl implements DbGenService {
         List<String> finalFilterFileNameList = filterFileNameList;
         List<File> fileList = FileUtil.loopFiles(file, pathname -> !finalFilterFileNameList.contains(pathname.getName()));
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = wrapperDbTableInfo(dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
 
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
         Set<String> dbTypes = map.keySet();
@@ -100,19 +101,6 @@ public class DbGenServiceImpl implements DbGenService {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + fileName)
                 .body(resource);
-    }
-
-    /**
-     * 数据库数据查询 组装
-     */
-    private Map<String, DbTableInfo> wrapperDbTableInfo(String dbName, List<String> tableList) {
-        // 获取列表信息
-        List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfoByTableList(dbName, tableList);
-        // tableAndModelMap
-        List<DbIndexModel> indexModels = dbTrMapper.getIndexInfoByTableList(dbName, tableList);
-        // 表信息
-        List<DbTableModel> tableModels = dbTrMapper.getTableInfo(dbName, tableList);
-        return DbTrUtil.wrapperDbInfoToMap(tableList, columnInfo, indexModels, tableModels);
     }
 
 }

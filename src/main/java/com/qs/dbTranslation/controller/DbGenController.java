@@ -29,6 +29,5 @@ public class DbGenController {
     @GetMapping("dbGen/downloadZip")
     public ResponseEntity<FileSystemResource> downloadGenZipFile(String templateKey) throws IOException {
         return dbGenService.downloadGenZipFile(templateKey);
-
     }
 }
