@@ -23,6 +23,9 @@ public class DbTrUtil {
     public static Map<String, DbTableInfo> wrapperDbInfoToMap(List<String> tableList, List<DbColumnInfoModel> columnInfo, List<DbIndexModel> indexModels, List<DbTableModel> tableModels) {
         // column map
         Map<String, List<DbColumnInfoModel>> tableAndColumnModelMap = columnInfo.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
+        if (tableAndColumnModelMap.size() != tableList.size()) {
+            throw new RuntimeException("表未找到");
+        }
         // index map
         Map<String, List<DbIndexModel>> tableAndIndexModelMap = indexModels.stream().collect(Collectors.groupingBy(item -> item.getTableName().toUpperCase()));
         // table map
