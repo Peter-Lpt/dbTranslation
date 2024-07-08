@@ -3,7 +3,6 @@ package com.qs.dbTranslation.db.model.base;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
 
 /**
  * 错误响应类
@@ -11,10 +10,9 @@ import lombok.NoArgsConstructor;
  * @author qs
  */
 @Data
-@EqualsAndHashCode
+@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
-@NoArgsConstructor
-public class ErrorResponse {
+public class ErrorResponse extends DataResponse {
 
     /**
      * 异常的具体类名称
@@ -31,5 +29,7 @@ public class ErrorResponse {
      */
     private String exceptionPlace;
 
-
+    public ErrorResponse() {
+        super(Boolean.FALSE, "500", "error", null);
+    }
 }

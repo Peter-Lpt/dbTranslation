@@ -13,6 +13,11 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import javax.annotation.Resource;
 import java.io.IOException;
 
+/**
+ * DB 生成 控制类
+ *
+ * @author qs
+ */
 @Controller
 @ResponseBody
 public class DbGenController {
