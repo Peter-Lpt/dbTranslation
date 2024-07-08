@@ -2,13 +2,14 @@ package com.qs.dbTranslation.controller;
 
 import com.qs.dbTranslation.db.model.base.DataResponse;
 import com.qs.dbTranslation.db.model.base.SuccessResponse;
+import com.qs.dbTranslation.model.DbTrSqlResponse;
 import com.qs.dbTranslation.service.DbTrService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
-import java.util.Map;
+import java.util.List;
 
 /**
  * DB转换控制类
@@ -36,7 +37,7 @@ public class DbTrController {
      */
     @GetMapping("/dbTr/queryAllCreateSql")
     public DataResponse queryAllCreateSql(String dbName, String tableNames) throws Exception {
-        Map<String, String> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
+        List<DbTrSqlResponse> generateSql = dbTrService.queryAllCreateSql(dbName, tableNames);
         return new SuccessResponse(generateSql);
     }
 

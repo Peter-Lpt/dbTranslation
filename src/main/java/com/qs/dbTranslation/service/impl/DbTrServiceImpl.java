@@ -8,9 +8,8 @@ import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
-import com.qs.dbTranslation.db.model.DbTableModel;
-import com.qs.dbTranslation.db.util.DbTrUtil;
 import com.qs.dbTranslation.mapper.DbTrMapper;
+import com.qs.dbTranslation.model.DbTrSqlResponse;
 import com.qs.dbTranslation.service.DbTrService;
 import com.qs.dbTranslation.util.DbUtil;
 import org.slf4j.Logger;
@@ -19,7 +18,10 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.io.File;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 /**
  * DB 服务实现类
@@ -46,14 +48,13 @@ public class DbTrServiceImpl implements DbTrService {
     }
 
     @Override
-    public Map<String, String> queryAllCreateSql(String dbName, String tableNames) {
+    public List<DbTrSqlResponse> queryAllCreateSql(String dbName, String tableNames) {
         List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
         tableList.removeIf(String::isEmpty);
 
         // 获取db表信息
         Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
-
-        Map<String, String> result = new LinkedHashMap<>();
+        List<DbTrSqlResponse> list = new ArrayList<>();
         // 获取全部的实现映射
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
         for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
@@ -66,10 +67,11 @@ public class DbTrServiceImpl implements DbTrService {
                 createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
             }
             createSql.delete(createSql.length() - 1, createSql.length());
-            result.put(entry.getKey(), createSql.toString());
+            DbTrSqlResponse response = new DbTrSqlResponse(entry.getKey(), createSql.toString());
+            list.add(response);
             LOGGER.info("[DB-TR]sql转换，key：{}。转换[成功]", entry.getKey());
         }
-        return result;
+        return list;
     }
 
     @Override

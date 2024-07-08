@@ -1,6 +1,8 @@
 package com.qs.dbTranslation.service;
 
-import java.util.Map;
+import com.qs.dbTranslation.model.DbTrSqlResponse;
+
+import java.util.List;
 
 /**
  * DB 服务类
@@ -26,7 +28,7 @@ public interface DbTrService {
      * @param tableNames 表名
      * @return map 类型和sql映射map
      */
-    Map<String, String> queryAllCreateSql(String dbName, String tableNames);
+    List<DbTrSqlResponse> queryAllCreateSql(String dbName, String tableNames);
 
     /**
      * 生成sql 并将对应实现写入到指定目录
