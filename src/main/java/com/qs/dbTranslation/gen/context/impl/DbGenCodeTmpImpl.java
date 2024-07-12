@@ -46,6 +46,8 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
         JSONArray tableInfos = new JSONArray();
         JSONObject tableInfo = new JSONObject();
         for (String tableName : infoMap.keySet()) {
+            // 移除前缀
+            tableName = tableName.replace(removeSuffix, "");
             tableInfo.put("halfTableNameUnder", DbGenCodeUtil.getHalfTableNameUnder(tableName));
             tableInfo.put("upCamelTableName", NamingCase.toPascalCase(tableName));
             tableInfos.add(tableInfo);

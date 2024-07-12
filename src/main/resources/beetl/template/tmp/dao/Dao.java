@@ -7,7 +7,7 @@ import com.actionsoft.exception.AWSDataAccessException;
 
 import ${modelPath}.${upCamelTableName}Model;
 
-import static ${packagePath}.const.db.${upCamelTableName}DbConst.*;
+import static ${packagePath}.constant.db.${upCamelTableName}DbConst.*;
 
 /**
  * ${tableComment} dao
@@ -57,7 +57,7 @@ public class ${upCamelTableName}Dao extends DaoObject<${upCamelTableName}Model> 
 			model.setId(UUIDGener.getUUID());
 		}
 	<%for(field in fieldInfos){%>
-		paramsMap.put(${field.upFieldNameUnder}, model.get${field.upCamelField});
+		paramsMap.put(${field.upFieldNameUnder}, model.get${field.upCamelField}());
 	<%}%>
 		return paramsMap;
 	}

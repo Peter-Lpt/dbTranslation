@@ -25,7 +25,7 @@ public class ${unitUpCamelTableName}Factory extends DaoFactory {
 
 	public static ${table.upCamelTableName}Dao create${table.upCamelTableName}Dao() {
 		try {
-		Class<?> c = ClassReflect.forName(DAO_ADAPTER_CLASSPATH + AWSServerConf.getDatabaseProvider() + "." + ${table.halfTableNameUnder}_ADAPTER, ${appConstant}.APP_ID);
+			Class<?> c = ClassReflect.forName(DAO_ADAPTER_CLASSPATH + AWSServerConf.getDatabaseProvider() + "." + ${table.halfTableNameUnder}_ADAPTER, ${appConstant}.APP_ID);
 			return (${table.upCamelTableName}Dao) create(c);
 		} catch (ClassNotFoundException e) {
 			LOGGER.error(e.getMessage(), e);

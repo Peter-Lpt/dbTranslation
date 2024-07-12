@@ -9,6 +9,6 @@ public interface ${upCamelTableName}DbConst {
 	String ${field.upFieldNameUnder} = "${field.upFieldName}";
 <%}%>
 
-	String ALL_PARAMS = "${allParams}"
+	String DB_ALL_PARAMS = "${allParams}"
 
 }
