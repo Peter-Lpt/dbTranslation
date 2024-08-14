@@ -11,7 +11,6 @@ import com.qs.dbTranslation.db.model.config.DbConfigModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.annotation.PostConstruct;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -41,8 +40,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         }
     }
 
-    @PostConstruct
-    private void init() {
+    public TrAbstractApi() {
         // map 赋值
         setTypeConfigMap(getTypeConfigMap());
     }
