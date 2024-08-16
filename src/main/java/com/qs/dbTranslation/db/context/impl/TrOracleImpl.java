@@ -46,8 +46,8 @@ public class TrOracleImpl extends TrAbstractApi {
         map.put("char", new IFiledConfigModel("char"));
         map.put("varchar", new IFiledConfigModel("nvarchar2"));
         map.put("text", clob);
-        map.put("mediumtext", nvarchar2);
-        map.put("longtext", nvarchar2);
+        map.put("mediumtext", clob);
+        map.put("longtext", clob);
         map.put("date", date);
         map.put("time", date);
         map.put("datetime", date);

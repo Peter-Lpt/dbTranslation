@@ -27,6 +27,7 @@ public class TrSqlserverImpl extends TrAbstractApi {
     @Override
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
+        IFiledConfigModel nvarcharMax = new IFiledConfigModel("nvarchar(MAX)", COLUMN_VAL_NO_HAVE);
         map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
         map.put("tinyint", new IFiledConfigModel("tinyint", COLUMN_VAL_NO_HAVE));
         map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
@@ -37,9 +38,9 @@ public class TrSqlserverImpl extends TrAbstractApi {
         map.put("decimal", null);
         map.put("char", null);
         map.put("varchar", new IFiledConfigModel("nvarchar"));
-        map.put("text", new IFiledConfigModel("nvarchar(MAX)", COLUMN_VAL_NO_HAVE));
-        map.put("mediumtext", new IFiledConfigModel("text"));
-        map.put("longtext", new IFiledConfigModel("text"));
+        map.put("text", nvarcharMax);
+        map.put("mediumtext", nvarcharMax);
+        map.put("longtext", nvarcharMax);
         map.put("date", null);
         map.put("time", null);
         map.put("datetime", null);

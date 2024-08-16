@@ -27,6 +27,7 @@ public class TrSybaseImpl extends TrAbstractApi {
     @Override
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
+        IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
         map.put("int", null);
         map.put("tinyint", null);
         map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
@@ -37,9 +38,9 @@ public class TrSybaseImpl extends TrAbstractApi {
         map.put("decimal", new IFiledConfigModel("numeric"));
         map.put("char", null);
         map.put("varchar", new IFiledConfigModel("nvarchar"));
-        map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
-        map.put("mediumtext", new IFiledConfigModel("text"));
-        map.put("longtext", new IFiledConfigModel("text"));
+        map.put("text", text);
+        map.put("mediumtext", text);
+        map.put("longtext", text);
         map.put("date", null);
         map.put("time", null);
         map.put("datetime", null);

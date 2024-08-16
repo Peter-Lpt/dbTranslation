@@ -27,6 +27,7 @@ public class TrPostgresqlImpl extends TrAbstractApi {
     @Override
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
+        IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
         map.put("int", new IFiledConfigModel("decimal"));
         map.put("tinyint", new IFiledConfigModel("smallint"));
         map.put("smallint", new IFiledConfigModel("decimal"));
@@ -37,9 +38,9 @@ public class TrPostgresqlImpl extends TrAbstractApi {
         map.put("decimal", null);
         map.put("char", null);
         map.put("varchar", null);
-        map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
-        map.put("mediumtext", new IFiledConfigModel("text"));
-        map.put("longtext", new IFiledConfigModel("text"));
+        map.put("text", text);
+        map.put("mediumtext", text);
+        map.put("longtext", text);
         map.put("date", null);
         map.put("time", null);
         map.put("datetime", new IFiledConfigModel("timestamp"));
