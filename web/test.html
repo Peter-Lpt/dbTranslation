@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Example</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<textarea id="messages" rows="10" cols="50" disabled></textarea><br/>
+<input type="text" id="message" value="Hello World!">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+    var stompClient = null;
+
+    function connect() {
+        var socket = new SockJS('http://localhost:9011/ws');
+        stompClient = Stomp.over(socket);
+        stompClient.connect({}, function(frame) {
+            console.log('Connected: ' + frame);
+            stompClient.subscribe('/topic/messages', function(message) {
+                document.getElementById('messages').value += '\n' + message.body;
+            });
+        }, function(error) {
+            console.log('Connection failed: ' + error);
+        });
+    }
+
+    function sendMessage() {
+        var message = document.getElementById('message').value;
+        stompClient.send("/app/send", {}, JSON.stringify({ 'message': message }));
+        document.getElementById('message').value = '';
+    }
+
+    connect();
+</script>
+</body>
+</html>
