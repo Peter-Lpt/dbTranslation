@@ -4,6 +4,9 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UUIDGener;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSDataAccessException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.util.*;
 
 import ${modelPath}.${upCamelTableName}Model;
 
@@ -42,7 +45,11 @@ public class ${upCamelTableName}Dao extends DaoObject<${upCamelTableName}Model> 
 		return (resultSet, i) -> {
 		${upCamelTableName}Model model = new ${upCamelTableName}Model();
 		<%for(field in fieldInfos){%>
+				<%if(field.fieldType == "Integer") {%>
+			model.set${field.upCamelField}(resultSet.getInt(${field.upFieldNameUnder}));
+				<%} else {%>
 			model.set${field.upCamelField}(resultSet.get${field.fieldType}(${field.upFieldNameUnder}));
+				<%}%>
 		<%}%>
 			return model;
 		};

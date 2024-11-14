@@ -1,5 +1,7 @@
 import java.io.Serializable;
-
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.*;
 /**
  * ${tableComment} db常量
  */
@@ -19,7 +21,7 @@ public class ${upCamelTableName}Model implements Serializable {
 		this.${field.camelField} = ${field.camelField};
 	}
 
-	public String get${field.upCamelField}() {
+	public ${field.fieldType} get${field.upCamelField}() {
 		return ${field.camelField};
 	}
 <%}%>
