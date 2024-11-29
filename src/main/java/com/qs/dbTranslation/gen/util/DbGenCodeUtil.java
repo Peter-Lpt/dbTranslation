@@ -5,11 +5,11 @@ import cn.hutool.core.text.NamingCase;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
+import com.qs.dbTranslation.property.ConfigProperties;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.model.DbGenFileRuleModel;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
-import org.beetl.core.resource.FileResourceLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,7 +32,7 @@ public class DbGenCodeUtil {
      * 将代码生成到 指定文件中
      */
     public static void genCodeIntoFile(GroupTemplate gt, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject tempInfo) {
-        File outputFile = new File(DbGenCodeUtil.getOutputPath());
+        File outputFile = new File(new ConfigProperties().getGenOutputDir());
         if (!outputFile.exists()) {
             boolean mkdirs = outputFile.mkdirs();
             if (mkdirs) {
@@ -139,7 +139,4 @@ public class DbGenCodeUtil {
         return map.getOrDefault(dbFieldType.toLowerCase(), dbFieldType);
     }
 
-    public static String getOutputPath() {
-        return new FileResourceLoader("output").getRoot();
-    }
 }

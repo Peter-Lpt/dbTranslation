@@ -6,6 +6,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.property.ConfigProperties;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
@@ -94,7 +95,7 @@ public class DbGenServiceImpl implements DbGenService {
     @Override
     public ResponseEntity<FileSystemResource> downloadGenZipFile(String templateKey) {
         // 创建临时目录来存储ZIP文件
-        File zip = ZipUtil.zip(new File(DbGenCodeUtil.getOutputPath(), templateKey));
+        File zip = ZipUtil.zip(new File(new ConfigProperties().getGenOutputDir(), templateKey));
         String fileName = "genCode.zip";
         // 设置响应头
         FileSystemResource resource = new FileSystemResource(zip);
