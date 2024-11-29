@@ -3,7 +3,6 @@ package com.qs.dbTranslation.mapper;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbForeignKeyModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
-import com.qs.dbTranslation.db.model.DbTableModel;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;

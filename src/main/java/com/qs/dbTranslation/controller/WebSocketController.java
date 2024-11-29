@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class WebSocketController {
 
-	@MessageMapping("/send")
-	@SendTo("/topic/messages")
-	public String getData(@RequestParam String messages) {
-		return "messages : " + messages;
-	}
+    @MessageMapping("/send")
+    @SendTo("/topic/messages")
+    public String getData(@RequestParam String messages) {
+        return "messages : " + messages;
+    }
 
 }

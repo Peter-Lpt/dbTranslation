@@ -3,8 +3,6 @@ package com.qs.dbTranslation.db.model;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
 /**
  * db表 model
  *

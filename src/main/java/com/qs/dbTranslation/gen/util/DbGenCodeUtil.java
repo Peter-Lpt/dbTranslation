@@ -2,7 +2,6 @@ package com.qs.dbTranslation.gen.util;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.text.NamingCase;
-import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
