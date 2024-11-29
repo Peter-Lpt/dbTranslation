@@ -5,15 +5,12 @@ import cn.hutool.core.util.ZipUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
-import com.qs.dbTranslation.db.model.DbColumnInfoModel;
-import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
-import com.qs.dbTranslation.db.model.DbTableModel;
-import com.qs.dbTranslation.db.util.DbTrUtil;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.util.DbGenCodeUtil;
+import com.qs.dbTranslation.mapper.DbCommonMapper;
 import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.service.DbGenService;
 import com.qs.dbTranslation.util.DbUtil;
@@ -44,6 +41,9 @@ public class DbGenServiceImpl implements DbGenService {
 
     @Resource
     private DbTrMapper dbTrMapper;
+
+    @Resource
+    private DbCommonMapper dbCommonMapper;
 
     @Override
     public void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) {
@@ -81,7 +81,7 @@ public class DbGenServiceImpl implements DbGenService {
         List<String> finalFilterFileNameList = filterFileNameList;
         List<File> fileList = FileUtil.loopFiles(file, pathname -> !finalFilterFileNameList.contains(pathname.getName()));
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
 
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
         Set<String> dbTypes = map.keySet();

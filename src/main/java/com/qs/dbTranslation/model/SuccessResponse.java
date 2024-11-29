@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.db.model.base;
+package com.qs.dbTranslation.model;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

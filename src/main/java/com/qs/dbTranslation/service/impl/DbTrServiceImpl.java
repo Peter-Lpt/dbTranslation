@@ -8,8 +8,9 @@ import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
+import com.qs.dbTranslation.mapper.DbCommonMapper;
 import com.qs.dbTranslation.mapper.DbTrMapper;
-import com.qs.dbTranslation.model.DbTrSqlResponse;
+import com.qs.dbTranslation.db.model.DbTrSqlResponse;
 import com.qs.dbTranslation.service.DbTrService;
 import com.qs.dbTranslation.util.DbUtil;
 import org.slf4j.Logger;
@@ -36,6 +37,9 @@ public class DbTrServiceImpl implements DbTrService {
     @Resource
     private DbTrMapper dbTrMapper;
 
+    @Resource
+    private DbCommonMapper dbCommonMapper;
+
     @Override
     public String queryCreateSql(String dbName, String tableName, String dbType) {
         // 获取db表信息
@@ -53,7 +57,7 @@ public class DbTrServiceImpl implements DbTrService {
         tableList.removeIf(String::isEmpty);
 
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
         List<DbTrSqlResponse> list = new ArrayList<>();
         // 获取全部的实现映射
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
@@ -79,7 +83,7 @@ public class DbTrServiceImpl implements DbTrService {
         List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
         tableList.removeIf(String::isEmpty);
         // 获取db表信息
-        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbName, tableList);
+        Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
 
         File file = FileUtil.mkdir(dirPath);
         if (file == null) {

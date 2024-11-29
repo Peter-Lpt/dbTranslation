@@ -1,6 +1,6 @@
 package com.qs.dbTranslation.config;
 
-import com.qs.dbTranslation.db.model.base.ErrorResponse;
+import com.qs.dbTranslation.model.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.util.ObjectUtils;

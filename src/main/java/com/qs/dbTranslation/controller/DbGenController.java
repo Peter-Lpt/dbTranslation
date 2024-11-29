@@ -1,7 +1,7 @@
 package com.qs.dbTranslation.controller;
 
-import com.qs.dbTranslation.db.model.base.DataResponse;
-import com.qs.dbTranslation.db.model.base.SuccessResponse;
+import com.qs.dbTranslation.model.DataResponse;
+import com.qs.dbTranslation.model.SuccessResponse;
 import com.qs.dbTranslation.service.DbGenService;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.ResponseEntity;

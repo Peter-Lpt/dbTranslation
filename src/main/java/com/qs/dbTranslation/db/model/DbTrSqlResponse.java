@@ -1,4 +1,4 @@
-package com.qs.dbTranslation.model;
+package com.qs.dbTranslation.db.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

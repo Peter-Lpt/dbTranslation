@@ -1,6 +1,6 @@
 package com.qs.dbTranslation.service;
 
-import com.qs.dbTranslation.model.DbTrSqlResponse;
+import com.qs.dbTranslation.db.model.DbTrSqlResponse;
 
 import java.util.List;
 

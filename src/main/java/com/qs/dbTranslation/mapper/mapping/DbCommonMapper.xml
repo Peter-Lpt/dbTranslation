@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qs.dbTranslation.mapper.DbCommonMapper">
+
+    <!-- 查询DB列表 -->
+    <select id="queryDbList" resultType="com.qs.dbTranslation.common.model.DBCommonModel">
+        SELECT SCHEMA_NAME AS dbName, DEFAULT_CHARACTER_SET_NAME AS encode
+        FROM INFORMATION_SCHEMA.SCHEMATA
+        WHERE SCHEMA_NAME NOT IN ('mysql', 'sys', 'information_schema', 'performance_schema');
+    </select>
+    <!-- 获取表信息 -->
+    <select id="queryTableInfo" resultType="com.qs.dbTranslation.db.model.DbTableModel">
+        SELECT TABLE_NAME,TABLE_COMMENT
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND TABLE_SCHEMA = #{dbName}
+        </if>
+        <if test="tableList != null and tableList.size > 0">
+            AND TABLE_NAME IN
+            <foreach item="tableName" index="index" collection="tableList" open="(" separator="," close=")">
+                #{tableName}
+            </foreach>
+        </if>
+    </select>
+</mapper>

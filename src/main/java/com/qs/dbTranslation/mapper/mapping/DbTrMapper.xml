@@ -74,20 +74,5 @@
             </foreach>
         </if>
     </select>
-    <!-- 获取表信息 -->
-    <select id="getTableInfo" resultType="com.qs.dbTranslation.db.model.DbTableModel">
-        SELECT TABLE_NAME,TABLE_COMMENT
-        FROM INFORMATION_SCHEMA.TABLES
-        WHERE 1 = 1
-        <if test="dbName != null and dbName != '' ">
-            AND TABLE_SCHEMA = #{dbName}
-        </if>
-        <if test="tableList != null and tableList.size > 0">
-            AND TABLE_NAME IN
-            <foreach item="tableName" index="index" collection="tableList" open="(" separator="," close=")">
-                #{tableName}
-            </foreach>
-        </if>
-    </select>
 
 </mapper>
