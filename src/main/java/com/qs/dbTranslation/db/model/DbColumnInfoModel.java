@@ -42,7 +42,7 @@ public class DbColumnInfoModel {
     /**
      * 数据长度
      */
-    private Integer dataLength;
+    private Long dataLength;
 
     /**
      * 列描述

@@ -6,13 +6,13 @@ import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbTableInfo;
-import com.qs.dbTranslation.property.ConfigProperties;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.util.DbGenCodeUtil;
 import com.qs.dbTranslation.mapper.DbCommonMapper;
 import com.qs.dbTranslation.mapper.DbTrMapper;
+import com.qs.dbTranslation.property.ConfigProperties;
 import com.qs.dbTranslation.service.DbGenService;
 import com.qs.dbTranslation.util.DbUtil;
 import org.beetl.core.Configuration;
@@ -51,8 +51,7 @@ public class DbGenServiceImpl implements DbGenService {
         if (tableNames == null) {
             throw new RuntimeException("表名称不能为空");
         }
-        List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
-        tableList.removeIf(String::isEmpty);
+        List<String> tableList = DbUtil.getTableNameList(tableNames);
 
         removeSuffix = removeSuffix == null ? "" : removeSuffix;
 

@@ -101,12 +101,16 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         // 获取主键信息
         String primColumnName = "";
         String primColumnSql = "";
-        DbIndexModel primIndexModel = indexModels.stream().filter(item -> DbTrConstant.PRIMARY.equals(item.getIndexName())).findFirst().orElse(null);
-        if (primIndexModel == null) {
-            LOGGER.warn("[DB-TR]未获取到表的主键数据");
+        if (indexModels != null) {
+            DbIndexModel primIndexModel = indexModels.stream().filter(item -> DbTrConstant.PRIMARY.equals(item.getIndexName())).findFirst().orElse(null);
+            if (primIndexModel == null) {
+                LOGGER.warn("[DB-TR]未获取到表的主键数据");
+            } else {
+                primColumnName = primIndexModel.getColumnName();
+                primColumnSql = getPrimColumnSql(primaryIndexFront, tableLengthLimit, tableName, primColumnName);
+            }
         } else {
-            primColumnName = primIndexModel.getColumnName();
-            primColumnSql = getPrimColumnSql(primaryIndexFront, tableLengthLimit, tableName, primColumnName);
+            LOGGER.warn("[DB-TR]索引获取失败");
         }
 
         // sql
@@ -114,7 +118,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         for (DbColumnInfoModel model : columnInfo) {
             String columnName = model.getColumnName();
             String dataType = model.getDataType();
-            Integer dataLength = model.getDataLength();
+            Long dataLength = model.getDataLength();
             Boolean defaultValue = model.getDefaultValue();
             String isNullable = model.getIsNullable();
             String columnType = model.getColumnType();
@@ -129,11 +133,11 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
             // 组装sql
             columnSql.append(columnName).append(" ").append(iDataType);
-            if (dataLengthStr != null && !"".equals(dataLengthStr)) {
+            if (dataLengthStr != null && !dataLengthStr.isEmpty()) {
                 columnSql.append("(").append(dataLengthStr).append(")");
             }
             if (columnName.equals(primColumnName)) {
-                if (primaryIndexFront && !"".equals(primColumnSql)) {
+                if (primaryIndexFront && !primColumnSql.isEmpty()) {
                     columnSql.append(primColumnSql);
                 } else {
                     columnSql.append(" NOT NULL");
@@ -175,7 +179,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
     /**
      * 处理字段长度数据
      */
-    private String handleDataLength(String dataType, Integer dataLength, String columnType) {
+    private String handleDataLength(String dataType, Long dataLength, String columnType) {
         String upperCaseColumnType = columnType.toUpperCase();
         boolean ignorePrecis = false;
         if (typeConfigMap.containsKey(dataType)) {

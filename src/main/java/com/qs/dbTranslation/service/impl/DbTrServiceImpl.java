@@ -53,8 +53,7 @@ public class DbTrServiceImpl implements DbTrService {
 
     @Override
     public List<DbTrSqlResponse> queryAllCreateSql(String dbName, String tableNames) {
-        List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
-        tableList.removeIf(String::isEmpty);
+        List<String> tableList = DbUtil.getTableNameList(tableNames);
 
         // 获取db表信息
         Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
