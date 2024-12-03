@@ -26,4 +26,4 @@ mybatis-plus:
 
 gen:
   dir:
-    output: ./output
+    output: output

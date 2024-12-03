@@ -46,6 +46,9 @@ public class DbGenServiceImpl implements DbGenService {
     @Resource
     private DbCommonMapper dbCommonMapper;
 
+    @Resource
+    private ConfigProperties properties;
+
     @Override
     public void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) {
         if (tableNames == null) {
@@ -88,13 +91,13 @@ public class DbGenServiceImpl implements DbGenService {
         // 删除前缀后的表名
         JSONObject tempInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfo);
         // 生成代码到文件中
-        DbGenCodeUtil.genCodeIntoFile(gt, file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo);
+        DbGenCodeUtil.genCodeIntoFile(gt, properties.outputPath(), file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo);
     }
 
     @Override
     public ResponseEntity<FileSystemResource> downloadGenZipFile(String templateKey) {
         // 创建临时目录来存储ZIP文件
-        File zip = ZipUtil.zip(new File(new ConfigProperties().getGenOutputDir(), templateKey));
+        File zip = ZipUtil.zip(new File(properties.outputPath(), templateKey));
         String fileName = "genCode.zip";
         // 设置响应头
         FileSystemResource resource = new FileSystemResource(zip);
