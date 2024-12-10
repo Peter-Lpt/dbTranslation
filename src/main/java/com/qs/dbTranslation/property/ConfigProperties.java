@@ -10,6 +10,9 @@ public class ConfigProperties {
     @Value("${gen.dir.output}")
     private String genOutputDir;
 
+    /**
+     * 获取输出路径
+     */
     public String outputPath() {
         try (FileResourceLoader fileResourceLoader = new FileResourceLoader(genOutputDir)) {
             // 使用 fileResourceLoader

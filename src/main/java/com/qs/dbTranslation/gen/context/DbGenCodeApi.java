@@ -4,8 +4,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 
+import java.util.Collection;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * 生成代码 api
@@ -29,5 +29,5 @@ public interface DbGenCodeApi {
     /**
      * 获取模板使用的信息数据
      */
-    JSONObject getTemplateInfoData(Set<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix, String packagePath, String paramsInfo);
+    JSONObject getTemplateInfoData(Collection<String> dbTypes, Map<String, DbTableInfo> infoMap, String removeSuffix, String packagePath, JSONObject paramsInfo);
 }

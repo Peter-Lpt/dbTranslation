@@ -4,7 +4,6 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.ZipUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.db.context.DbTrContext;
-import com.qs.dbTranslation.db.context.DbTrStrategyApi;
 import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
@@ -54,6 +53,10 @@ public class DbGenServiceImpl implements DbGenService {
         if (tableNames == null) {
             throw new RuntimeException("表名称不能为空");
         }
+        JSONObject paramsInfoJo = JSONObject.parseObject(paramsInfo);
+        if (paramsInfoJo == null) {
+            paramsInfoJo = new JSONObject();
+        }
         List<String> tableList = DbUtil.getTableNameList(tableNames);
 
         removeSuffix = removeSuffix == null ? "" : removeSuffix;
@@ -86,12 +89,11 @@ public class DbGenServiceImpl implements DbGenService {
         // 获取db表信息
         Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
 
-        Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
-        Set<String> dbTypes = map.keySet();
+        Set<String> dbTypes = DbTrContext.getDbTypes();
         // 删除前缀后的表名
-        JSONObject tempInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfo);
+        JSONObject templateInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfoJo);
         // 生成代码到文件中
-        DbGenCodeUtil.genCodeIntoFile(gt, properties.outputPath(), file.getParent(), fileList, tableList, confModel, removeSuffix, tempInfo);
+        DbGenCodeUtil.genCodeIntoFile(gt, properties.outputPath(), file.getParent(), fileList, tableList, confModel, removeSuffix, templateInfo);
     }
 
     @Override

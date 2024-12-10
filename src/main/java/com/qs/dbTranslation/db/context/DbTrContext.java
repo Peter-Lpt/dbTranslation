@@ -5,6 +5,7 @@ import com.qs.dbTranslation.db.context.impl.*;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * db转换策略控制
@@ -42,6 +43,10 @@ public class DbTrContext {
 
     public static Map<String, DbTrStrategyApi> getMap() {
         return MAP;
+    }
+
+    public static Set<String> getDbTypes() {
+        return MAP.keySet();
     }
 
     /**
