@@ -20,7 +20,7 @@ public interface DbGenRuleApi {
     /**
      * 生成代码
      */
-    void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo);
+    void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> dbTypes, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo);
 
     /**
      * dbType 循环生成文件

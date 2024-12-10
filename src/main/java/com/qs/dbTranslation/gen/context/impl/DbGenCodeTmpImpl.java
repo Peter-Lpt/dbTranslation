@@ -46,7 +46,7 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
 
         pathMap.put("Factory.java", new AbstractDbGenRuleImpl() {
             @Override
-            public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
+            public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> dbTypes, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
                 String fileName = templateFile.getName();
                 String path = templateFile.getPath().replace("src/main/resources/", "");
                 // 获取输出的名称
@@ -79,10 +79,7 @@ public class DbGenCodeTmpImpl implements DbGenCodeApi {
         JSONObject defaultJo = new JSONObject();
         defaultJo.put("packagePath", packagePath);
         defaultJo.put("modelPath", packagePath + ".model");
-        String unitUpCamelTableName = paramsInfo.getString("unitUpCamelTableName");
-        defaultJo.put("unitUpCamelTableName", unitUpCamelTableName == null ? " " : unitUpCamelTableName);
-        String appConstant = paramsInfo.getString("appConstant");
-        defaultJo.put("appConstant", appConstant == null ? " " : appConstant);
+        defaultJo.putAll(paramsInfo);
         defaultJo.put("tableInfos", tableInfos);
 
         JSONObject result = new JSONObject();

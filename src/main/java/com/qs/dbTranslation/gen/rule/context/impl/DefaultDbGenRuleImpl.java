@@ -1,14 +1,12 @@
 package com.qs.dbTranslation.gen.rule.context.impl;
 
 import com.alibaba.fastjson.JSONObject;
-import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import com.qs.dbTranslation.gen.rule.context.AbstractDbGenRuleImpl;
 import org.beetl.core.GroupTemplate;
 
 import java.io.File;
 import java.util.Collection;
-import java.util.Set;
 
 /**
  * 默认生成规则实现
@@ -16,8 +14,7 @@ import java.util.Set;
 public class DefaultDbGenRuleImpl extends AbstractDbGenRuleImpl {
 
     @Override
-    public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
-        Set<String> dbTypes = DbTrContext.getDbTypes();
+    public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> dbTypes, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
         String fileName = templateFile.getName();
         String path = templateFile.getPath().replace("src/main/resources/", "");
         Boolean tableFlag = tableFlag();

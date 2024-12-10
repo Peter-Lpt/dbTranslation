@@ -2,7 +2,6 @@ package com.qs.dbTranslation.gen.rule.context;
 
 import cn.hutool.core.io.FileUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
@@ -11,7 +10,6 @@ import java.io.File;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -34,8 +32,7 @@ public abstract class AbstractDbGenRuleImpl implements DbGenRuleApi {
     }
 
     @Override
-    public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
-        Set<String> dbTypes = DbTrContext.getDbTypes();
+    public void genCode(GroupTemplate gt, String outputPath, String rootPath, File templateFile, Collection<String> dbTypes, Collection<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
         String fileName = templateFile.getName();
         String path = templateFile.getPath().replace("src/main/resources/", "");
         Boolean tableFlag = tableFlag();

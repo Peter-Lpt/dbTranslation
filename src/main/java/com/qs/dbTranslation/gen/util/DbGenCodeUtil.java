@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,12 +31,13 @@ public class DbGenCodeUtil {
      * @param outputPath   输出路径
      * @param parentPath   模板文件父路径
      * @param fileList     文件列表
+     * @param dbTypes      数据库类型集合
      * @param tableList    表名集合
      * @param confModel    配置信息
      * @param removeSuffix 表名后缀
      * @param templateInfo 模板数据  [自定义实现]
      */
-    public static void genCodeIntoFile(GroupTemplate gt, String outputPath, String parentPath, List<File> fileList, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
+    public static void genCodeIntoFile(GroupTemplate gt, String outputPath, String parentPath, List<File> fileList, Collection<String> dbTypes, List<String> tableList, DbGenConfModel confModel, String removeSuffix, JSONObject templateInfo) {
         File outputFile = new File(outputPath);
         if (!outputFile.exists()) {
             boolean mkdirs = outputFile.mkdirs();
@@ -55,7 +57,7 @@ public class DbGenCodeUtil {
             } else {
                 genRuleApi = new DefaultDbGenRuleImpl();
             }
-            genRuleApi.genCode(gt, outputPath, rootPath, templateFile, tableList, confModel, removeSuffix, templateInfo);
+            genRuleApi.genCode(gt, outputPath, rootPath, templateFile, dbTypes, tableList, confModel, removeSuffix, templateInfo);
         }
     }
 
