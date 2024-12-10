@@ -8,6 +8,7 @@ import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.gen.context.DbGenCodeApi;
 import com.qs.dbTranslation.gen.context.DbGenCodeManager;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
+import com.qs.dbTranslation.gen.model.pojo.DbGenResponse;
 import com.qs.dbTranslation.gen.util.DbGenCodeUtil;
 import com.qs.dbTranslation.mapper.DbCommonMapper;
 import com.qs.dbTranslation.mapper.DbTrMapper;
@@ -49,19 +50,26 @@ public class DbGenServiceImpl implements DbGenService {
     private ConfigProperties properties;
 
     @Override
-    public void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) {
-        if (tableNames == null) {
-            throw new RuntimeException("表名称不能为空");
-        }
-        JSONObject paramsInfoJo = JSONObject.parseObject(paramsInfo);
-        if (paramsInfoJo == null) {
-            paramsInfoJo = new JSONObject();
+    public void generateCode(DbGenResponse dbGenResponse) {
+        String dbName = dbGenResponse.getDbName();
+        String filterFileNames = dbGenResponse.getFilterFileNames();
+        JSONObject paramsInfo = dbGenResponse.getParamsInfo();
+        Set<String> dbTypes = dbGenResponse.getDbTypes();
+        String packagePath = dbGenResponse.getPackagePath();
+        String removeSuffix = dbGenResponse.getRemoveSuffix();
+        String tableNames = dbGenResponse.getTableNames();
+        String templateKey = dbGenResponse.getTemplateKey();
+        if (paramsInfo == null) {
+            paramsInfo = new JSONObject();
         }
         List<String> tableList = DbUtil.getTableNameList(tableNames);
 
         removeSuffix = removeSuffix == null ? "" : removeSuffix;
 
         DbGenCodeApi genCodeApi = DbGenCodeManager.getInstance(templateKey);
+        if (genCodeApi == null) {
+            throw new RuntimeException("未找到对应实现，key：" + templateKey);
+        }
         DbGenConfModel confModel = genCodeApi.templateFileConfig();
         String templatePath = genCodeApi.templatePath();
         FileResourceLoader resourceLoader = new FileResourceLoader("src/main/resources");
@@ -89,11 +97,17 @@ public class DbGenServiceImpl implements DbGenService {
         // 获取db表信息
         Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
 
-        Set<String> dbTypes = DbTrContext.getDbTypes();
+        // 可以转换的数据库类型
+        Set<String> enableDbTypes = DbTrContext.getDbTypes();
+        if (dbTypes.isEmpty()) {
+            dbTypes = enableDbTypes;
+        } else {
+            dbTypes.removeIf(dbType -> !enableDbTypes.contains(dbType));
+        }
         // 删除前缀后的表名
-        JSONObject templateInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfoJo);
+        JSONObject templateInfo = genCodeApi.getTemplateInfoData(dbTypes, infoMap, removeSuffix, packagePath, paramsInfo);
         // 生成代码到文件中
-        DbGenCodeUtil.genCodeIntoFile(gt, properties.outputPath(), file.getParent(), fileList, tableList, confModel, removeSuffix, templateInfo);
+        DbGenCodeUtil.genCodeIntoFile(gt, properties.outputPath(), file.getParent(), fileList, dbTypes, tableList, confModel, removeSuffix, templateInfo);
     }
 
     @Override

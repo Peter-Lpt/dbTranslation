@@ -1,13 +1,16 @@
 package com.qs.dbTranslation.controller;
 
+import com.qs.dbTranslation.gen.model.pojo.DbGenResponse;
 import com.qs.dbTranslation.model.DataResponse;
 import com.qs.dbTranslation.model.SuccessResponse;
 import com.qs.dbTranslation.service.DbGenService;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
@@ -26,8 +29,8 @@ public class DbGenController {
     private DbGenService dbGenService;
 
     @PostMapping("/dbGen/generateCode")
-    public DataResponse generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo) throws Exception {
-        dbGenService.generateCode(dbName, tableNames, templateKey, removeSuffix, filterFileNames, packagePath, paramsInfo);
+    public DataResponse generateCode(@Validated @RequestBody DbGenResponse dbGenResponse) throws Exception {
+        dbGenService.generateCode(dbGenResponse);
         return new SuccessResponse();
     }
 

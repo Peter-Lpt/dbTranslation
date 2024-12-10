@@ -1,5 +1,6 @@
 package com.qs.dbTranslation.service;
 
+import com.qs.dbTranslation.gen.model.pojo.DbGenResponse;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.ResponseEntity;
 
@@ -13,7 +14,7 @@ public interface DbGenService {
     /**
      * 生成代码
      */
-    void generateCode(String dbName, String tableNames, String templateKey, String removeSuffix, String filterFileNames, String packagePath, String paramsInfo);
+    void generateCode(DbGenResponse dbGenResponse);
 
     /**
      * 生成代码 zip 下载
