@@ -3,6 +3,7 @@ package com.qs.dbTranslation.gen.rule.context;
 import cn.hutool.core.io.FileUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.qs.dbTranslation.gen.model.DbGenConfModel;
+import com.qs.dbTranslation.gen.util.DbGenCodeUtil;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
 
@@ -18,7 +19,7 @@ import java.util.stream.Collectors;
 public abstract class AbstractDbGenRuleImpl implements DbGenRuleApi {
     @Override
     public String getFileName(String dbType, String tableName, String fileName) {
-        return fileName;
+        return DbGenCodeUtil.getUpCamelTableName(tableName) + fileName;
     }
 
     @Override

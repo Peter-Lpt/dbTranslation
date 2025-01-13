@@ -45,8 +45,8 @@ public class DbTrController {
      * 生成sql 并将对应实现写入到指定目录
      */
     @GetMapping("/dbTr/generateWriteDirSql")
-    public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) throws Exception {
-        dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode);
+    public DataResponse generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode, String dbTypes) throws Exception {
+        dbTrService.generateWriteDirSql(dbName, tableNames, dirPath, writeMode, dbTypes);
         return new SuccessResponse();
     }
 

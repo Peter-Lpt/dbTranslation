@@ -37,8 +37,9 @@ public interface DbTrService {
      * @param tableNames 表名
      * @param dirPath    指定目录
      * @param writeMode  写入方式 cover 覆盖、add 追加、skip 跳过。 默认跳过
+     * @param dbTypes    数据库类型集合
      */
-    void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode);
+    void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode, String dbTypes);
 
     /**
      * 转化sql 并将对应实现写入到指定目录

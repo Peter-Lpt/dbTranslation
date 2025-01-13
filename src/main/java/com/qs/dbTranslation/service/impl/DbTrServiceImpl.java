@@ -2,6 +2,7 @@ package com.qs.dbTranslation.service.impl;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IORuntimeException;
+import cn.hutool.core.util.StrUtil;
 import com.qs.dbTranslation.db.constant.DbTrWriteModeEnum;
 import com.qs.dbTranslation.db.context.DbTrContext;
 import com.qs.dbTranslation.db.context.DbTrStrategyApi;
@@ -78,8 +79,12 @@ public class DbTrServiceImpl implements DbTrService {
     }
 
     @Override
-    public void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode) {
+    public void generateWriteDirSql(String dbName, String tableNames, String dirPath, String writeMode, String dbTypes) {
         List<String> tableList = new ArrayList<>(Arrays.asList(tableNames.split(",")));
+        List<String> dbTypeList = new ArrayList<>();
+        if (StrUtil.isNotEmpty(dbTypes)) {
+            dbTypeList = new ArrayList<>(Arrays.asList(dbTypes.split(",")));
+        }
         tableList.removeIf(String::isEmpty);
         // 获取db表信息
         Map<String, DbTableInfo> infoMap = DbUtil.wrapperDbTableInfo(dbTrMapper, dbCommonMapper, dbName, tableList);
@@ -92,6 +97,10 @@ public class DbTrServiceImpl implements DbTrService {
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
         for (Map.Entry<String, DbTrStrategyApi> entry : map.entrySet()) {
             String key = entry.getKey();
+            // 若不为空 则限制处理的类型
+            if (!dbTypeList.isEmpty() && !dbTypeList.contains(key)) {
+                continue;
+            }
             DbTrStrategyApi value = entry.getValue();
             if (value == null) {
                 continue;
