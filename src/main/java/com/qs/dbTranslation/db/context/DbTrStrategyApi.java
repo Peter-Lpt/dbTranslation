@@ -2,6 +2,8 @@ package com.qs.dbTranslation.db.context;
 
 import com.qs.dbTranslation.db.model.DbTableInfo;
 
+import java.util.Map;
+
 /**
  * 数据转换api类
  *
@@ -33,4 +35,11 @@ public interface DbTrStrategyApi {
      * @return 处理后字段长度 默认不变
      */
     Long getFieldLength(Long fieldLength);
+
+    /**
+     * 配置属性
+     *
+     * @param properties 数据长度
+     */
+    TrAbstractApi configProperties(Map<String, Object> properties);
 }

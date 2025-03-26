@@ -32,6 +32,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
      */
     private final Map<String, IFiledConfigModel> typeConfigMap = new HashMap<>();
 
+    private Map<String, Object> properties = new HashMap<>();
+
     public void setTypeConfigMap(Map<String, IFiledConfigModel> typeConfigMap) {
         for (Map.Entry<String, IFiledConfigModel> entry : typeConfigMap.entrySet()) {
             if (entry.getValue() != null) {
@@ -58,6 +60,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
      * @return 类型映射map
      */
     public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
+
+    @Override
+    public TrAbstractApi configProperties(Map<String, Object> properties) {
+        this.properties = properties;
+        return this;
+    }
 
     @Override
     public String invertSql(String sql) {
