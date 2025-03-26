@@ -40,4 +40,12 @@ public class TrDmImpl extends TrAbstractApi {
         map.put("timestamp", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         return map;
     }
+
+    @Override
+    public Long getFieldLength(Long fieldLength) {
+        if (fieldLength == null) {
+            return null;
+        }
+        return (int)(fieldLength * 3) + 64L;
+    }
 }

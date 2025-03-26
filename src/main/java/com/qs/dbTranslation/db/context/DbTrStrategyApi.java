@@ -26,4 +26,11 @@ public interface DbTrStrategyApi {
      */
     String invertSql(String sql);
 
+    /**
+     * 字段长度变动
+     *
+     * @param fieldLength 字段长度
+     * @return 处理后字段长度 默认不变
+     */
+    Long getFieldLength(Long fieldLength);
 }

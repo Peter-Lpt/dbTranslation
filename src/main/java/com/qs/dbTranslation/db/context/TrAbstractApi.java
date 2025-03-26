@@ -86,6 +86,11 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         return sql.toString();
     }
 
+    @Override
+    public Long getFieldLength(Long fieldLength) {
+        return fieldLength;
+    }
+
     /**
      * 组装字段sql
      */
@@ -122,6 +127,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
             Boolean defaultValue = model.getDefaultValue();
             String isNullable = model.getIsNullable();
             String columnType = model.getColumnType();
+
+            dataLength = getFieldLength(dataLength);
 
             // 大写 dataType
             dataType = dataType.toUpperCase();
@@ -223,7 +230,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         if (typeConfigMap.containsKey(dataType)) {
             IFiledConfigModel configModel = typeConfigMap.get(dataType);
             String type = configModel.getType();
-            if (type == null || "".equals(type)) {
+            if (type == null || type.isEmpty()) {
                 return dataType;
             }
             return type.toUpperCase();
