@@ -46,6 +46,12 @@ public class TrDmImpl extends TrAbstractApi {
         if (fieldLength == null) {
             return null;
         }
-        return (int)(fieldLength * 3) + 64L;
+        long length = fieldLength * 3;
+        if (length > 1024 && length < 2000) {
+            return 2000L;
+        } else if (length > 2000) {
+            return -1L;
+        }
+        return length;
     }
 }
