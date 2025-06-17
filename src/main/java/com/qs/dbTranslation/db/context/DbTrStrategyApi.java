@@ -2,6 +2,7 @@ package com.qs.dbTranslation.db.context;
 
 import com.qs.dbTranslation.db.model.DbTableInfo;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -19,6 +20,17 @@ public interface DbTrStrategyApi {
      * @return 需要输出的字符串
      */
     String getCreateSql(String tableName, DbTableInfo dbTableInfo);
+
+    /**
+     * 生成创建sql
+     *
+     * @param tableName   表名称
+     * @param fieldList   字段列表
+     * @param dbTableInfo 表数据
+     * @param optType     操作类型 add,modify
+     * @return 需要输出的字符串
+     */
+    String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType);
 
     /**
      * sql 转换

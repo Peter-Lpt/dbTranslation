@@ -41,4 +41,14 @@ public interface DbTrTypeConstant {
      */
     Integer COLUMN_VAL_NO_HAVE = 1;
 
+    /**
+     * 操作 修改
+     */
+    String OPT_MODIFY = "MODIFY";
+
+    /**
+     * 操作 添加
+     */
+    String OPT_ADD = "ADD";
+
 }

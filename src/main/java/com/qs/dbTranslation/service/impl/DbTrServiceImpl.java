@@ -53,6 +53,17 @@ public class DbTrServiceImpl implements DbTrService {
     }
 
     @Override
+    public String queryAlterSql(String dbName, String tableName, String fields, String dbType, String optType) {
+        // 获取db表信息
+        DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
+
+        List<String> fieldList = new ArrayList<>(Arrays.asList(fields.split(",")));
+        // 获取对应实现类
+        DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
+        return dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
+    }
+
+    @Override
     public List<DbTrSqlResponse> queryAllCreateSql(String dbName, String tableNames) {
         List<String> tableList = DbUtil.getTableNameList(tableNames);
 
@@ -206,7 +217,6 @@ public class DbTrServiceImpl implements DbTrService {
     /**
      * 获取表信息
      */
-    @Deprecated
     private DbTableInfo getDbTableInfo(String dbName, String tableName) {
         // 获取列表信息
         List<DbColumnInfoModel> columnInfo = dbTrMapper.getColumnInfo(dbName, tableName);

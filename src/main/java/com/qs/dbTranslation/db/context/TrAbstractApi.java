@@ -8,6 +8,7 @@ import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.db.model.IFiledConfigModel;
 import com.qs.dbTranslation.db.model.config.DbConfigModel;
+import com.qs.dbTranslation.exception.DtException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -91,6 +92,29 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         sql.append(columnSql);
 
         sql.append(")");
+        return sql.toString();
+    }
+
+    @Override
+    public String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
+        StringBuilder sql = new StringBuilder();
+        for (String field : fieldList) {
+            sql.append("ALTER TABLE ").append(tableName);
+            // MODIFY 或者 ADD
+            if ("edit".equalsIgnoreCase(optType)) {
+                sql.append(" ").append(DbTrTypeConstant.OPT_MODIFY).append(" ");
+            } else {
+                sql.append(" ").append(DbTrTypeConstant.OPT_ADD).append(" COLUMN ");
+            }
+            List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
+            DbColumnInfoModel columnInfoModel = columnInfo.stream().filter(item -> item.getColumnName().equalsIgnoreCase(field)).findFirst().orElse(null);
+            if (columnInfoModel == null) {
+                throw new DtException("字段未找到");
+            }
+            String columnSql = wrapperAlterSql(columnInfoModel);
+            sql.append(columnSql);
+            sql.append(";\n");
+        }
         return sql.toString();
     }
 
@@ -276,6 +300,50 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
             }
             return String.join("_", resultList);
         }
+    }
+
+    /**
+     * 组装 修改sql
+     */
+    private String wrapperAlterSql(DbColumnInfoModel model) {
+        // 获取基础配置
+        DbConfigModel dbConfigModel = dbConfig();
+        boolean showNull = dbConfigModel.isShowNull();
+
+        // sql
+        StringBuilder columnSql = new StringBuilder();
+        String columnName = model.getColumnName();
+        String dataType = model.getDataType();
+        Long dataLength = model.getDataLength();
+        Boolean defaultValue = model.getDefaultValue();
+        String isNullable = model.getIsNullable();
+        String columnType = model.getColumnType();
+
+        dataLength = getFieldLength(dataLength);
+
+        // 大写 dataType
+        dataType = dataType.toUpperCase();
+
+        // 数据类型处理
+        String iDataType = this.handleDataType(dataType);
+        // 数据长度映射处理
+        String dataLengthStr = this.handleDataLength(dataType, dataLength, columnType);
+
+        // 组装sql
+        columnSql.append(columnName).append(" ").append(iDataType);
+        if (dataLengthStr != null && !dataLengthStr.isEmpty()) {
+            columnSql.append("(").append(dataLengthStr).append(")");
+        }
+        if (DbTrIsEnum.trFlag(isNullable)) {
+            columnSql.append(" NOT NULL");
+        } else if (showNull) {
+            columnSql.append(" NULL");
+        }
+        if (defaultValue != null) {
+            columnSql.append(" DEFAULT \"").append(defaultValue).append("\"");
+        }
+
+        return columnSql.toString();
     }
 
 }

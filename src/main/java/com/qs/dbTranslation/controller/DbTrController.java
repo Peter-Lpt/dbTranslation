@@ -33,6 +33,15 @@ public class DbTrController {
     }
 
     /**
+     * 单个表 生成alter sql
+     */
+    @GetMapping("/dbTr/queryAlterSql")
+    public DataResponse queryCreateSql(String dbName, String tableName, String fields, String dbType, String optType) throws Exception {
+        String generateSql = dbTrService.queryAlterSql(dbName, tableName, fields, dbType, optType);
+        return new SuccessResponse(generateSql);
+    }
+
+    /**
      * 生成sql 全部
      */
     @GetMapping("/dbTr/queryAllCreateSql")

@@ -22,6 +22,18 @@ public interface DbTrService {
     String queryCreateSql(String dbName, String tableName, String dbType);
 
     /**
+     * 生成创建sql
+     *
+     * @param dbName    数据库名
+     * @param tableName 表名
+     * @param fields    字段str
+     * @param dbType    数据库类型
+     * @param optType   操作类型 add,modify
+     * @return sql 字符串
+     */
+    String queryAlterSql(String dbName, String tableName, String fields, String dbType, String optType);
+
+    /**
      * 生成sql 全部
      *
      * @param dbName     数据库名
