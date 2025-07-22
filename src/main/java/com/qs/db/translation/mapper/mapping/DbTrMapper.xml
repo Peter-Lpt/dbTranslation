@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qs.db.translation.mapper.DbTrMapper">
+
+    <!-- 获取列表信息 -->
+    <select id="getColumnInfo" resultType="com.qs.db.translation.db.model.DbColumnInfoModel">
+        SELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH as dataLength, COLUMN_COMMENT,
+        ORDINAL_POSITION, COLUMN_TYPE
+        FROM information_schema.columns
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND TABLE_SCHEMA = #{dbName}
+        </if>
+        <if test="tableName != null and tableName != '' ">
+            AND TABLE_NAME = #{tableName}
+        </if>
+        ORDER BY ORDINAL_POSITION
+    </select>
+    <select id="getColumnInfoByTableList" resultType="com.qs.db.translation.db.model.DbColumnInfoModel">
+        SELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH as dataLength, COLUMN_COMMENT,
+        ORDINAL_POSITION, COLUMN_TYPE
+        FROM information_schema.columns
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND TABLE_SCHEMA = #{dbName}
+        </if>
+        <if test="tableList != null and tableList.size > 0">
+            AND TABLE_NAME IN
+            <foreach item="tableName" index="index" collection="tableList" open="(" separator="," close=")">
+                #{tableName}
+            </foreach>
+        </if>
+        ORDER BY ORDINAL_POSITION
+    </select>
+
+    <!-- 获取外键信息 -->
+    <select id="getForeignerInfo" resultType="com.qs.db.translation.db.model.DbForeignKeyModel">
+        SELECT TABLE_NAME, COLUMN_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+        FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND CONSTRAINT_SCHEMA = #{dbName}
+        </if>
+        <if test="tableName != null and tableName != '' ">
+            AND TABLE_NAME = #{tableName}
+        </if>
+    </select>
+
+    <!-- 获取索引信息 -->
+    <select id="getIndexInfo" resultType="com.qs.db.translation.db.model.DbIndexModel">
+        SELECT TABLE_NAME,INDEX_SCHEMA,INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX,NULLABLE
+        FROM information_schema.statistics
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND TABLE_SCHEMA = #{dbName}
+        </if>
+        <if test="tableName != null and tableName != '' ">
+            AND TABLE_NAME = #{tableName}
+        </if>
+    </select>
+
+    <!-- 获取索引信息 -->
+    <select id="getIndexInfoByTableList" resultType="com.qs.db.translation.db.model.DbIndexModel">
+        SELECT TABLE_NAME,INDEX_SCHEMA,INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX,NULLABLE
+        FROM information_schema.statistics
+        WHERE 1 = 1
+        <if test="dbName != null and dbName != '' ">
+            AND TABLE_SCHEMA = #{dbName}
+        </if>
+        <if test="tableList != null and tableList.size > 0">
+            AND TABLE_NAME IN
+            <foreach item="tableName" index="index" collection="tableList" open="(" separator="," close=")">
+                #{tableName}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

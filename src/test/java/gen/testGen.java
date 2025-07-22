@@ -12,6 +12,12 @@ import org.junit.Test;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 
+/**
+ * <pre>
+ *  post 请求测试json
+ * 	{"dbName":"","tableNames":"APP_ACT_COE_PAL_SHAPE_LINK","templateKey":"tmp","removeSuffix":"APP_ACT_COE_","filterFileNames":"params.txt","paramsInfo":{"appConstant":"PALConstant","unitUpCamelTableName":"PalShapeLink"},"packagePath":"com.actionsoft.apps.coe.pal.pal.shape.link","dbTypes":["db2","dm","mysql","sqlserver","postgresql"]}
+ * </pre>
+ **/
 public class testGen {
 
 	@Test
