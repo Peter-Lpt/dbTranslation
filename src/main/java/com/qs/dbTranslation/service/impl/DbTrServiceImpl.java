@@ -10,6 +10,7 @@ import com.qs.dbTranslation.db.model.DbColumnInfoModel;
 import com.qs.dbTranslation.db.model.DbIndexModel;
 import com.qs.dbTranslation.db.model.DbTableInfo;
 import com.qs.dbTranslation.db.model.DbTrSqlResponse;
+import com.qs.dbTranslation.exception.DtException;
 import com.qs.dbTranslation.mapper.DbCommonMapper;
 import com.qs.dbTranslation.mapper.DbTrMapper;
 import com.qs.dbTranslation.service.DbTrService;
@@ -102,7 +103,7 @@ public class DbTrServiceImpl implements DbTrService {
 
         File file = FileUtil.mkdir(dirPath);
         if (file == null) {
-            throw new RuntimeException("输入的文件夹创建失败");
+            throw new DtException("输入的文件夹创建失败");
         }
         DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
@@ -138,7 +139,7 @@ public class DbTrServiceImpl implements DbTrService {
                 }
             } catch (IORuntimeException e) {
                 LOGGER.error("[DB-TR]文件处理[失败]，key：{}", key, e);
-                throw new RuntimeException("文件处理[失败]");
+                throw new DtException("文件处理[失败]");
             }
             LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
         }
@@ -148,7 +149,7 @@ public class DbTrServiceImpl implements DbTrService {
     public void invertSqlWriteDir(String sql, String dirPath, String writeMode) {
         File file = FileUtil.mkdir(dirPath);
         if (file == null) {
-            throw new RuntimeException("输入的文件夹创建失败");
+            throw new DtException("输入的文件夹创建失败");
         }
         DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
         Map<String, DbTrStrategyApi> map = DbTrContext.getMap();
@@ -177,7 +178,7 @@ public class DbTrServiceImpl implements DbTrService {
                 }
             } catch (IORuntimeException e) {
                 LOGGER.error("[DB-TR]文件处理[失败]，key：{}", key, e);
-                throw new RuntimeException("文件处理[失败]");
+                throw new DtException("文件处理[失败]");
             }
             LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
         }
@@ -188,7 +189,7 @@ public class DbTrServiceImpl implements DbTrService {
     public void invertSqlWriteDirByDbType(String sql, String dirPath, String writeMode, String dbType) {
         File file = FileUtil.mkdir(dirPath);
         if (file == null) {
-            throw new RuntimeException("输入的文件夹创建失败");
+            throw new DtException("输入的文件夹创建失败");
         }
         DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
         DbTrStrategyApi api = DbTrContext.getStrategyApi(dbType);
@@ -210,7 +211,7 @@ public class DbTrServiceImpl implements DbTrService {
             }
         } catch (IORuntimeException e) {
             LOGGER.error("[DB-TR]文件处理[失败]，dbType：{}", dbType, e);
-            throw new RuntimeException("文件处理[失败]");
+            throw new DtException("文件处理[失败]");
         }
     }
 
