@@ -7,6 +7,7 @@ import com.actionsoft.exception.AWSDataAccessException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.*;
+import com.actionsoft.apps.coe.pal.util.*;
 
 import ${modelPath}.${upCamelTableName}Model;
 
@@ -75,5 +76,46 @@ public class ${upCamelTableName}Dao extends DaoObject<${upCamelTableName}Model> 
 	public List<${upCamelTableName}Model> queryList() {
 		String sql = "SELECT " + DB_ALL_PARAMS + " FROM " + entityName();
 		return DBSql.query(sql, rowMapper());
+	}
+
+	/**
+	 * 批量插入
+	 */
+	public void batchInsert(List<${upCamelTableName}Model> list) {
+		if (list == null || list.isEmpty()) {
+			return;
+		}
+		Connection conn = DBSql.open();
+		try {
+			conn.setAutoCommit(false);
+			<%
+				var inStr = '';
+				for(var i = 0; i < fieldInfos.~size - 1; i++) {
+					inStr += '?,';
+				}
+				inStr += '?';
+			%>
+
+			// 数据写入
+			String insertSql = "INSERT INTO " + entityName() + "(" + DB_ALL_PARAMS + ")" + " VALUES (${inStr})";
+			CoeDbUtil.processBatch(conn, insertSql, list, (ps, model) -> {
+				if (UtilString.isEmpty(model.getId())) {
+					model.setId(UUIDGener.getUUID());
+				}
+			<%for(field in fieldInfos){%>
+				ps.set${field.upCamelField}(${fieldLP.index}, model.get${field.upCamelField});
+			<%}%>
+			});
+			conn.commit();
+		} catch (SQLException e) {
+			try {
+				conn.rollback();
+			} catch (SQLException e1) {
+				LOGGER.error(e1.getMessage(), e1);
+			}
+			LOGGER.error(e.getMessage(), e);
+		} finally {
+			DBSql.close(conn);
+		}
 	}
 }
