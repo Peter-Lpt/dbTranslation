@@ -34,9 +34,10 @@ public class TrDmImpl extends TrAbstractApi {
         map.put("mediumtext", clob);
         map.put("longtext", clob);
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
+        map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
         map.put("date", new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE));
         map.put("time", new IFiledConfigModel("time", COLUMN_VAL_NO_HAVE));
-        map.put("datetime", new IFiledConfigModel("datetime", COLUMN_VAL_NO_HAVE));
+        map.put("datetime", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         map.put("timestamp", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         return map;
     }
