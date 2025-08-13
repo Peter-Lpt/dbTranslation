@@ -30,7 +30,7 @@ public interface DbTrStrategyApi {
      * @param optType     操作类型 add,modify
      * @return 需要输出的字符串
      */
-    String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType);
+    List<String> getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType);
 
     /**
      * sql 转换

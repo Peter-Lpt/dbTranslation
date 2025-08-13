@@ -96,15 +96,16 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
     }
 
     @Override
-    public String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
-        StringBuilder sql = new StringBuilder();
+    public List<String> getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
+        List<String> list = new ArrayList<>();
         for (String field : fieldList) {
+            StringBuilder sql = new StringBuilder();
             sql.append("ALTER TABLE ").append(tableName);
             // MODIFY 或者 ADD
-            if ("edit".equalsIgnoreCase(optType)) {
-                sql.append(" ").append(DbTrTypeConstant.OPT_MODIFY).append(" ");
-            } else {
+            if (DbTrTypeConstant.OPT_ADD.equalsIgnoreCase(optType)) {
                 sql.append(" ").append(DbTrTypeConstant.OPT_ADD).append(" COLUMN ");
+            } else {
+                sql.append(" ").append(DbTrTypeConstant.OPT_MODIFY).append(" ");
             }
             List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
             DbColumnInfoModel columnInfoModel = columnInfo.stream().filter(item -> item.getColumnName().equalsIgnoreCase(field)).findFirst().orElse(null);
@@ -113,9 +114,10 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
             }
             String columnSql = wrapperAlterSql(columnInfoModel);
             sql.append(columnSql);
-            sql.append(";\n");
+            sql.append(";");
+            list.add(sql.toString());
         }
-        return sql.toString();
+        return list;
     }
 
     @Override

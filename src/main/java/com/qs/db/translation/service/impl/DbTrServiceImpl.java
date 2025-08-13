@@ -13,6 +13,8 @@ import com.qs.db.translation.db.model.DbTrSqlResponse;
 import com.qs.db.translation.exception.DtException;
 import com.qs.db.translation.mapper.DbCommonMapper;
 import com.qs.db.translation.mapper.DbTrMapper;
+import com.qs.db.translation.model.DataResponse;
+import com.qs.db.translation.model.SuccessResponse;
 import com.qs.db.translation.service.DbTrService;
 import com.qs.db.translation.util.DbUtil;
 import org.slf4j.Logger;
@@ -21,10 +23,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * DB 服务实现类
@@ -54,14 +53,20 @@ public class DbTrServiceImpl implements DbTrService {
     }
 
     @Override
-    public String queryAlterSql(String dbName, String tableName, String fields, String dbType, String optType) {
+    public DataResponse queryAlterSql(String dbName, String tableName, String fields, String dbTypes, String optType) {
         // 获取db表信息
         DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
 
         List<String> fieldList = new ArrayList<>(Arrays.asList(fields.split(",")));
-        // 获取对应实现类
-        DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
-        return dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
+
+        Map<String, List<String>> map = new HashMap<>();
+        for (String dbType : dbTypes.split(",")) {
+            // 获取对应实现类
+            DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
+            List<String> list = dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
+            map.put(dbType, list);
+        }
+        return new SuccessResponse(map);
     }
 
     @Override
@@ -193,6 +198,9 @@ public class DbTrServiceImpl implements DbTrService {
         }
         DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
         DbTrStrategyApi api = DbTrContext.getStrategyApi(dbType);
+        if (api == null) {
+            throw new DtException("未找到对应实现，key：" + dbType);
+        }
         String outSql = api.invertSql(sql);
         try {
             // 输出文件
