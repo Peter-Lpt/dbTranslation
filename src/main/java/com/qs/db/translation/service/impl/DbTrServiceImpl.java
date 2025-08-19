@@ -59,12 +59,12 @@ public class DbTrServiceImpl implements DbTrService {
 
         List<String> fieldList = new ArrayList<>(Arrays.asList(fields.split(",")));
 
-        Map<String, List<String>> map = new HashMap<>();
+        Map<String, String> map = new HashMap<>();
         for (String dbType : dbTypes.split(",")) {
             // 获取对应实现类
             DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
-            List<String> list = dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
-            map.put(dbType, list);
+            String sql = dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
+            map.put(dbType, sql);
         }
         return new SuccessResponse(map);
     }

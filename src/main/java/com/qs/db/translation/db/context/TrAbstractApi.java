@@ -96,11 +96,10 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
     }
 
     @Override
-    public List<String> getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
-        List<String> list = new ArrayList<>();
+    public String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("ALTER TABLE ").append(tableName);
         for (String field : fieldList) {
-            StringBuilder sql = new StringBuilder();
-            sql.append("ALTER TABLE ").append(tableName);
             // MODIFY 或者 ADD
             if (DbTrTypeConstant.OPT_ADD.equalsIgnoreCase(optType)) {
                 sql.append(" ").append(DbTrTypeConstant.OPT_ADD).append(" COLUMN ");
@@ -113,11 +112,11 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
                 throw new DtException("字段未找到");
             }
             String columnSql = wrapperAlterSql(columnInfoModel);
-            sql.append(columnSql);
-            sql.append(";");
-            list.add(sql.toString());
+            sql.append(columnSql).append(",");
         }
-        return list;
+        sql.deleteCharAt(sql.length() - 1);
+        sql.append(";");
+        return sql.toString();
     }
 
     @Override
