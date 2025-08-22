@@ -3,6 +3,8 @@ package com.qs.db.translation.service.impl;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IORuntimeException;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.qs.db.translation.db.constant.DbTrWriteModeEnum;
 import com.qs.db.translation.db.context.DbTrContext;
 import com.qs.db.translation.db.context.DbTrStrategyApi;
@@ -70,6 +72,34 @@ public class DbTrServiceImpl implements DbTrService {
     }
 
     @Override
+    public DataResponse generateAlterWriteDirSql(String dbName, String tableFields, String dbTypes, String dirPath, String writeMode, String optType) {
+        File file = FileUtil.mkdir(dirPath);
+        if (file == null) {
+            throw new DtException("输入的文件夹创建失败");
+        }
+        DbTrWriteModeEnum writeModeEnum = DbTrWriteModeEnum.getInstants(writeMode);
+
+        JSONObject tableFieldsObj = JSONObject.parseObject(tableFields);
+        for (String dbType : dbTypes.split(",")) {
+            // 获取对应实现类
+            DbTrStrategyApi dbTrStrategyApi = DbTrContext.dbTrStrategy(dbType);
+
+            StringBuilder alterSql = new StringBuilder();
+            for (Map.Entry<String, Object> entry : tableFieldsObj.entrySet()) {
+                String tableName = entry.getKey();
+                List<String> fieldList = JSONArray.parseArray(tableFieldsObj.getString(tableName), String.class);
+                // 获取db表信息
+                DbTableInfo dbTableInfo = getDbTableInfo(dbName, tableName);
+
+                String sql = dbTrStrategyApi.getAlterSql(tableName, fieldList, dbTableInfo, optType);
+                alterSql.append(sql).append("\n");
+            }
+            writeSqlIntoDir(dbType, alterSql.toString(), dirPath, writeModeEnum);
+        }
+        return new SuccessResponse();
+    }
+
+    @Override
     public List<DbTrSqlResponse> queryAllCreateSql(String dbName, String tableNames) {
         List<String> tableList = DbUtil.getTableNameList(tableNames);
 
@@ -126,27 +156,7 @@ public class DbTrServiceImpl implements DbTrService {
             for (String table : tableList) {
                 createSql.append(value.getCreateSql(table, infoMap.get(table))).append(";\n");
             }
-            try {
-                // 输出文件
-                File outFile = new File(dirPath, key + ".sql");
-                if (outFile.exists()) {
-                    if (DbTrWriteModeEnum.COVER == writeModeEnum) {
-                        FileUtil.writeUtf8String(createSql.toString(), outFile);
-                    } else if (DbTrWriteModeEnum.ADD == writeModeEnum) {
-                        String oldContent = FileUtil.readUtf8String(outFile);
-                        FileUtil.writeUtf8String(oldContent + "\n" + createSql.toString(), outFile);
-                    } else {
-                        LOGGER.warn("[DB-TR]sql转换，key：{}，处理模式：{}，文件路径：{}，请检查路径下文件是否存在。转换[跳过]", key, writeModeEnum.getName(), outFile.getPath());
-                        continue;
-                    }
-                } else {
-                    FileUtil.writeUtf8String(createSql.toString(), outFile);
-                }
-            } catch (IORuntimeException e) {
-                LOGGER.error("[DB-TR]文件处理[失败]，key：{}", key, e);
-                throw new DtException("文件处理[失败]");
-            }
-            LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
+            writeSqlIntoDir(key, createSql.toString(), dirPath, writeModeEnum);
         }
     }
 
@@ -165,27 +175,7 @@ public class DbTrServiceImpl implements DbTrService {
                 continue;
             }
             String outSql = value.invertSql(sql);
-            try {
-                // 输出文件
-                File outFile = new File(dirPath, key + ".sql");
-                if (outFile.exists()) {
-                    if (DbTrWriteModeEnum.COVER == writeModeEnum) {
-                        FileUtil.writeUtf8String(outSql, outFile);
-                    } else if (DbTrWriteModeEnum.ADD == writeModeEnum) {
-                        String oldContent = FileUtil.readUtf8String(outFile);
-                        FileUtil.writeUtf8String(oldContent + "\n" + outSql, outFile);
-                    } else {
-                        LOGGER.warn("[DB-TR]sql转换，key：{}，处理模式：{}，文件路径：{}，请检查路径下文件是否存在。转换[跳过]", key, writeModeEnum.getName(), outFile.getPath());
-                        continue;
-                    }
-                } else {
-                    FileUtil.writeUtf8String(outSql, outFile);
-                }
-            } catch (IORuntimeException e) {
-                LOGGER.error("[DB-TR]文件处理[失败]，key：{}", key, e);
-                throw new DtException("文件处理[失败]");
-            }
-            LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", key, writeModeEnum.getName());
+            writeSqlIntoDir(key, outSql, dirPath, writeModeEnum);
         }
 
     }
@@ -236,6 +226,37 @@ public class DbTrServiceImpl implements DbTrService {
         dbTableInfo.setColumnInfo(columnInfo);
         dbTableInfo.setIndexModels(indexModels);
         return dbTableInfo;
+    }
+
+    /**
+     * 输出sql到文件
+     *
+     * @param dbType        数据库类型
+     * @param sql           sql数据
+     * @param dirPath       文件路径
+     * @param writeModeEnum 文件写入处理模式
+     */
+    private void writeSqlIntoDir(String dbType, String sql, String dirPath, DbTrWriteModeEnum writeModeEnum) {
+        try {
+            // 输出文件
+            File outFile = new File(dirPath, dbType + ".sql");
+            if (outFile.exists()) {
+                if (DbTrWriteModeEnum.COVER == writeModeEnum) {
+                    FileUtil.writeUtf8String(sql, outFile);
+                } else if (DbTrWriteModeEnum.ADD == writeModeEnum) {
+                    String oldContent = FileUtil.readUtf8String(outFile);
+                    FileUtil.writeUtf8String(oldContent + "\n" + sql, outFile);
+                } else {
+                    LOGGER.warn("[DB-TR]处理模式异常，key：{}，处理模式：{}", dbType, writeModeEnum.getName());
+                }
+            } else {
+                FileUtil.writeUtf8String(sql, outFile);
+            }
+        } catch (IORuntimeException e) {
+            LOGGER.error("[DB-TR]文件处理[失败]，key：{}", dbType, e);
+            throw new DtException("文件处理[失败]");
+        }
+        LOGGER.info("[DB-TR]sql转换，key：{}，写入模式：{}。文件处理[成功]", dbType, writeModeEnum.getName());
     }
 
 }

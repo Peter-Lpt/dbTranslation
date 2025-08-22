@@ -41,6 +41,14 @@ public class DbTrController {
     }
 
     /**
+     * 多个表 生成alter sql
+     */
+    @GetMapping("/dbTr/generateAlterWriteDirSql")
+    public DataResponse generateAlterWriteDirSql(String dbName, String tableFields, String dbTypes, String dirPath, String writeMode, String optType) throws Exception {
+        return dbTrService.generateAlterWriteDirSql(dbName, tableFields, dbTypes, dirPath, writeMode, optType);
+    }
+
+    /**
      * 生成sql 全部
      */
     @GetMapping("/dbTr/queryAllCreateSql")

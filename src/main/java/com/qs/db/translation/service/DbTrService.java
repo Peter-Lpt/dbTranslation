@@ -29,10 +29,22 @@ public interface DbTrService {
      * @param dbName    数据库名
      * @param tableName 表名
      * @param fields    字段str
-     * @param dbTypes    数据库类型
+     * @param dbTypes   数据库类型
      * @param optType   操作类型 add,modify
      */
     DataResponse queryAlterSql(String dbName, String tableName, String fields, String dbTypes, String optType);
+
+    /**
+     * 多个表 生成alter sql
+     *
+     * @param dbName      数据库名
+     * @param tableFields 表字段映射
+     * @param dbTypes     数据库类型
+     * @param dirPath     指定目录
+     * @param writeMode   写入方式 cover 覆盖、add 追加、skip 跳过。 默认跳过
+     * @param optType     操作类型 add,modify
+     */
+    DataResponse generateAlterWriteDirSql(String dbName, String tableFields, String dbTypes, String dirPath, String writeMode, String optType);
 
     /**
      * 生成sql 全部
