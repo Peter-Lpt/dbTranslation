@@ -44,9 +44,10 @@ public interface DbTrStrategyApi {
      * 字段长度变动
      *
      * @param fieldLength 字段长度
+     * @param fieldType   字段类型
      * @return 处理后字段长度 默认不变
      */
-    Long getFieldLength(Long fieldLength);
+    Long getFieldLength(Long fieldLength, String fieldType);
 
     /**
      * 配置属性

@@ -120,7 +120,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
     }
 
     @Override
-    public Long getFieldLength(Long fieldLength) {
+    public Long getFieldLength(Long fieldLength, String dataType) {
         return fieldLength;
     }
 
@@ -161,7 +161,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
             String isNullable = model.getIsNullable();
             String columnType = model.getColumnType();
 
-            dataLength = getFieldLength(dataLength);
+            dataLength = getFieldLength(dataLength, dataType);
 
             // 大写 dataType
             dataType = dataType.toUpperCase();
@@ -320,7 +320,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         String isNullable = model.getIsNullable();
         String columnType = model.getColumnType();
 
-        dataLength = getFieldLength(dataLength);
+        dataLength = getFieldLength(dataLength, dataType);
 
         // 大写 dataType
         dataType = dataType.toUpperCase();

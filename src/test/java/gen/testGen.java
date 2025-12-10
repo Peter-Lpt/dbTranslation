@@ -1,6 +1,9 @@
 package gen;
 
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.Arrays;
 
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
@@ -59,5 +62,14 @@ public class testGen {
 		// 渲染结果
 		String str = t.render();
 		System.out.println(str);
+	}
+
+	@Test
+	public void testAlterGen() throws UnsupportedEncodingException {
+		JSONObject jsonObject = new JSONObject()
+				.fluentPut("", Arrays.asList(""))
+				.fluentPut("", Arrays.asList(""));
+		String encode = URLEncoder.encode(jsonObject.toJSONString(), "utf-8");
+		System.out.println(encode);
 	}
 }

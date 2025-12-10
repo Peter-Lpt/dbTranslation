@@ -43,8 +43,8 @@ public class TrDmImpl extends TrAbstractApi {
     }
 
     @Override
-    public Long getFieldLength(Long fieldLength) {
-        if (fieldLength == null) {
+    public Long getFieldLength(Long fieldLength, String fieldType) {
+        if (fieldLength == null || "char".equals(fieldType)) {
             return null;
         }
         long length = fieldLength * 3;
