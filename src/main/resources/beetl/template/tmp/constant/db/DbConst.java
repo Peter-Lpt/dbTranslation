@@ -1,3 +1,5 @@
+package ${packagePath}.db;
+
 /**
  * ${tableComment} db常量
  */

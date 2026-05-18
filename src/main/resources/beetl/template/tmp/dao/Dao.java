@@ -1,3 +1,5 @@
+package ${packagePath}.dao;
+
 import com.actionsoft.bpms.commons.database.RowMapper;
 import com.actionsoft.bpms.commons.mvc.dao.DaoObject;
 import com.actionsoft.bpms.util.DBSql;
@@ -103,7 +105,7 @@ public class ${upCamelTableName}Dao extends DaoObject<${upCamelTableName}Model> 
 					model.setId(UUIDGener.getUUID());
 				}
 			<%for(field in fieldInfos){%>
-				ps.set${field.upCamelField}(${fieldLP.index}, model.get${field.upCamelField});
+				ps.set${field.fieldType}(${fieldLP.index}, model.get${field.upCamelField}());
 			<%}%>
 			});
 			conn.commit();
