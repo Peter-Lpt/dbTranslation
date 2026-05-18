@@ -30,11 +30,16 @@ public class TrDb2Impl extends TrAbstractApi {
         IFiledConfigModel smallint = new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel blob = new IFiledConfigModel("blob", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
+        map.put("int", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("tinyint", smallint);
-        map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
+        map.put("smallint", smallint);
         map.put("mediumint", smallint);
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
-        map.put("varchar", new IFiledConfigModel("nvarchar"));
+        map.put("float", new IFiledConfigModel("real"));
+        map.put("double", new IFiledConfigModel("double"));
+        map.put("decimal", new IFiledConfigModel("decimal"));
+        map.put("char", new IFiledConfigModel("char"));
+        map.put("varchar", new IFiledConfigModel("varchar"));
         map.put("text", clob);
         map.put("mediumtext", clob);
         map.put("longtext", clob);
@@ -43,6 +48,7 @@ public class TrDb2Impl extends TrAbstractApi {
         map.put("datetime", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         map.put("timestamp", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         map.put("boolean", smallint);
+        map.put("blob", blob);
         map.put("tinyblob", blob);
         map.put("mediumblob", blob);
         map.put("longblob", blob);

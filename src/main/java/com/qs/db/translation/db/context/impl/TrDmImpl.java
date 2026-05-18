@@ -28,17 +28,30 @@ public class TrDmImpl extends TrAbstractApi {
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
         IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
-        map.put("smallint", new IFiledConfigModel("number"));
+        IFiledConfigModel number = new IFiledConfigModel("number");
+        IFiledConfigModel blob = new IFiledConfigModel("blob");
+        map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
+        map.put("tinyint", number);
+        map.put("smallint", number);
+        map.put("mediumint", number);
+        map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
+        map.put("float", number);
+        map.put("double", number);
+        map.put("decimal", number);
+        map.put("char", new IFiledConfigModel("char"));
         map.put("varchar", new IFiledConfigModel("varchar2"));
         map.put("text", clob);
         map.put("mediumtext", clob);
         map.put("longtext", clob);
-        map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
-        map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
         map.put("date", new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE));
         map.put("time", new IFiledConfigModel("time", COLUMN_VAL_NO_HAVE));
         map.put("datetime", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
         map.put("timestamp", new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE));
+        map.put("boolean", number);
+        map.put("blob", blob);
+        map.put("tinyblob", blob);
+        map.put("mediumblob", blob);
+        map.put("longblob", blob);
         return map;
     }
 
@@ -51,7 +64,8 @@ public class TrDmImpl extends TrAbstractApi {
         if (length > 1024 && length < 2000) {
             return 2000L;
         } else if (length > 2000) {
-            return -1L;
+            // DM VARCHAR2 max is 2000, exceeding should use CLOB
+            return null;
         }
         return length;
     }

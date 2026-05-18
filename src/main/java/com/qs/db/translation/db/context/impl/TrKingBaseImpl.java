@@ -27,12 +27,30 @@ public class TrKingBaseImpl extends TrAbstractApi {
     @Override
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
-        map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
-        map.put("smallint", new IFiledConfigModel("decimal"));
+        IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
+        IFiledConfigModel bytea = new IFiledConfigModel("bytea", COLUMN_VAL_NO_HAVE);
+        map.put("int", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("tinyint", new IFiledConfigModel("smallint"));
-        map.put("mediumint", new IFiledConfigModel("int"));
+        map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
+        map.put("mediumint", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
+        map.put("float", new IFiledConfigModel("real"));
+        map.put("double", new IFiledConfigModel("double precision"));
+        map.put("decimal", new IFiledConfigModel("decimal"));
+        map.put("char", new IFiledConfigModel("char"));
+        map.put("varchar", new IFiledConfigModel("varchar"));
+        map.put("text", text);
+        map.put("mediumtext", text);
+        map.put("longtext", text);
+        map.put("date", new IFiledConfigModel("date"));
+        map.put("time", new IFiledConfigModel("time"));
         map.put("datetime", new IFiledConfigModel("timestamp"));
+        map.put("timestamp", new IFiledConfigModel("timestamp"));
+        map.put("boolean", new IFiledConfigModel("boolean"));
+        map.put("blob", bytea);
+        map.put("tinyblob", bytea);
+        map.put("mediumblob", bytea);
+        map.put("longblob", bytea);
         return map;
     }
 }

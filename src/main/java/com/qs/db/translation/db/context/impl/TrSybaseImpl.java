@@ -17,6 +17,11 @@ import static com.qs.db.translation.db.constant.DbTrTypeConstant.COLUMN_VAL_NO_H
 public class TrSybaseImpl extends TrAbstractApi {
 
     @Override
+    public boolean isAddWithColumn() {
+        return false;
+    }
+
+    @Override
     public DbConfigModel dbConfig() {
         DbConfigModel configModel = new DbConfigModel();
         configModel.setPrimaryIndexFront(false);
@@ -28,28 +33,29 @@ public class TrSybaseImpl extends TrAbstractApi {
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
         IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
-        map.put("int", null);
-        map.put("tinyint", null);
+        IFiledConfigModel image = new IFiledConfigModel("image", COLUMN_VAL_NO_HAVE);
+        map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
+        map.put("tinyint", new IFiledConfigModel("tinyint"));
         map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
-        map.put("mediumint", new IFiledConfigModel("int"));
+        map.put("mediumint", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
-        map.put("float", null);
-        map.put("double", null);
+        map.put("float", new IFiledConfigModel("float"));
+        map.put("double", new IFiledConfigModel("float"));
         map.put("decimal", new IFiledConfigModel("numeric"));
-        map.put("char", null);
+        map.put("char", new IFiledConfigModel("char"));
         map.put("varchar", new IFiledConfigModel("nvarchar"));
         map.put("text", text);
         map.put("mediumtext", text);
         map.put("longtext", text);
-        map.put("date", null);
-        map.put("time", null);
-        map.put("datetime", null);
+        map.put("date", new IFiledConfigModel("date"));
+        map.put("time", new IFiledConfigModel("time"));
+        map.put("datetime", new IFiledConfigModel("datetime"));
         map.put("timestamp", new IFiledConfigModel("datetime"));
-        map.put("boolean", new IFiledConfigModel("tinyint"));
-        map.put("blob", new IFiledConfigModel("image"));
-        map.put("tinyblob", new IFiledConfigModel("image"));
-        map.put("mediumblob", new IFiledConfigModel("image"));
-        map.put("longblob", new IFiledConfigModel("image"));
+        map.put("boolean", new IFiledConfigModel("bit"));
+        map.put("blob", image);
+        map.put("tinyblob", image);
+        map.put("mediumblob", image);
+        map.put("longblob", image);
         return map;
     }
 }

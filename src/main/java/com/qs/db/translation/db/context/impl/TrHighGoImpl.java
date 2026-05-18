@@ -27,28 +27,30 @@ public class TrHighGoImpl extends TrAbstractApi {
     @Override
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
-        map.put("int", null);
+        IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
+        IFiledConfigModel bytea = new IFiledConfigModel("bytea", COLUMN_VAL_NO_HAVE);
+        map.put("int", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("tinyint", new IFiledConfigModel("smallint"));
-        map.put("smallint", new IFiledConfigModel("number", COLUMN_VAL_NO_HAVE));
-        map.put("mediumint", new IFiledConfigModel("int"));
+        map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
+        map.put("mediumint", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
-        map.put("float", new IFiledConfigModel("float4"));
-        map.put("double", new IFiledConfigModel("float8"));
-        map.put("decimal", null);
-        map.put("char", null);
-        map.put("varchar", null);
-        map.put("text", new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE));
-        map.put("mediumtext", new IFiledConfigModel("text"));
-        map.put("longtext", new IFiledConfigModel("text"));
-        map.put("date", null);
-        map.put("time", null);
+        map.put("float", new IFiledConfigModel("real"));
+        map.put("double", new IFiledConfigModel("double precision"));
+        map.put("decimal", new IFiledConfigModel("decimal"));
+        map.put("char", new IFiledConfigModel("char"));
+        map.put("varchar", new IFiledConfigModel("varchar"));
+        map.put("text", text);
+        map.put("mediumtext", text);
+        map.put("longtext", text);
+        map.put("date", new IFiledConfigModel("date"));
+        map.put("time", new IFiledConfigModel("time"));
         map.put("datetime", new IFiledConfigModel("timestamp"));
-        map.put("timestamp", null);
-        map.put("boolean", null);
-        map.put("blob", new IFiledConfigModel("bytea"));
-        map.put("tinyblob", new IFiledConfigModel("bytea"));
-        map.put("mediumblob", new IFiledConfigModel("bytea"));
-        map.put("longblob", new IFiledConfigModel("bytea"));
+        map.put("timestamp", new IFiledConfigModel("timestamp"));
+        map.put("boolean", new IFiledConfigModel("boolean"));
+        map.put("blob", bytea);
+        map.put("tinyblob", bytea);
+        map.put("mediumblob", bytea);
+        map.put("longblob", bytea);
         return map;
     }
 }

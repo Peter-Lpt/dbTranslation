@@ -28,6 +28,8 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
     public static final Logger LOGGER = LoggerFactory.getLogger(TrAbstractApi.class);
 
+    private static final Pattern COLUMN_TYPE_PATTERN = Pattern.compile("\\((.*?)\\)");
+
     /**
      * 类型配置映射map
      */
@@ -61,6 +63,13 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
      * @return 类型映射map
      */
     public abstract Map<String, IFiledConfigModel> getTypeConfigMap();
+
+    /**
+     * 是否支持 alter 在一行中 多个处理
+     */
+    public boolean isSupportAlterInLine() {
+        return true;
+    }
 
     @Override
     public TrAbstractApi configProperties(Map<String, Object> properties) {
@@ -102,7 +111,12 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         for (String field : fieldList) {
             // MODIFY 或者 ADD
             if (DbTrTypeConstant.OPT_ADD.equalsIgnoreCase(optType)) {
-                sql.append(" ").append(DbTrTypeConstant.OPT_ADD).append(" COLUMN ");
+                sql.append(" ").append(DbTrTypeConstant.OPT_ADD);
+                if (isAddWithColumn()) {
+                    sql.append(" COLUMN ");
+                } else {
+                    sql.append(" ");
+                }
             } else {
                 sql.append(" ").append(DbTrTypeConstant.OPT_MODIFY).append(" ");
             }
@@ -189,7 +203,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
                     columnSql.append(" NULL");
                 }
                 if (defaultValue != null) {
-                    columnSql.append(" DEFAULT \"").append(defaultValue).append("\"");
+                    columnSql.append(" DEFAULT '").append(defaultValue).append("'");
                 }
             }
             columnSql.append(",");
@@ -225,21 +239,14 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         if (typeConfigMap.containsKey(dataType)) {
             IFiledConfigModel configModel = typeConfigMap.get(dataType);
             if (configModel.getTypeVal() != null) {
-                if (configModel.getTypeVal().equals(DbTrTypeConstant.COLUMN_VAL_NO_HAVE)) {
-                    return null;
-                }
+                // COLUMN_VAL_NO_HAVE: no length suffix needed
                 return null;
             }
             ignorePrecis = configModel.isIgnorePrecis();
         }
         if (dataLength == null) {
-            // 获取columnType括号中的数据。
-            String regex = "\\((.*?)\\)";
-            // 编译正则表达式
-            Pattern pattern = Pattern.compile(regex);
-            // 创建匹配器
-            Matcher matcher = pattern.matcher(upperCaseColumnType);
-            // 使用非贪婪匹配
+            // 获取columnType括号中的数据
+            Matcher matcher = COLUMN_TYPE_PATTERN.matcher(upperCaseColumnType);
             if (matcher.find()) {
                 String val = matcher.group(1);
                 // 若需要精度，则直接返回，不需要精度且包含 ， 则只返回第一个数
@@ -248,9 +255,6 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
                 }
                 return val;
             }
-        }
-        // 需要处理
-        if (dataLength == null) {
             return null;
         }
         return dataLength + "";
@@ -304,6 +308,13 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
     }
 
     /**
+     * ADD 时是否使用 COLUMN 关键字（Oracle、SQL Server 不使用）
+     */
+    public boolean isAddWithColumn() {
+        return true;
+    }
+
+    /**
      * 组装 修改sql
      */
     private String wrapperAlterSql(DbColumnInfoModel model) {
@@ -341,7 +352,7 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
             columnSql.append(" NULL");
         }
         if (defaultValue != null) {
-            columnSql.append(" DEFAULT \"").append(defaultValue).append("\"");
+            columnSql.append(" DEFAULT '").append(defaultValue).append("'");
         }
 
         return columnSql.toString();

@@ -18,6 +18,11 @@ import static com.qs.db.translation.db.constant.DbTrTypeConstant.COLUMN_VAL_NO_H
 public class TrOracleImpl extends TrAbstractApi {
 
     @Override
+    public boolean isAddWithColumn() {
+        return false;
+    }
+
+    @Override
     public DbConfigModel dbConfig() {
         DbConfigModel configModel = new DbConfigModel();
         configModel.setPrimaryIndexFront(false);
