@@ -28,7 +28,7 @@ public class TrInformixImpl extends TrAbstractApi {
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
         map.put("int", new IFiledConfigModel("integer"));
-        map.put("tinyint", new IFiledConfigModel("smallint"));
+        map.put("tinyint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
         map.put("smallint", new IFiledConfigModel("decimal"));
         map.put("mediumint", new IFiledConfigModel("integer"));
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));

@@ -29,9 +29,10 @@ public class TrDmImpl extends TrAbstractApi {
         Map<String, IFiledConfigModel> map = new HashMap<>();
         IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel number = new IFiledConfigModel("number");
+        IFiledConfigModel numberNoPrecis = new IFiledConfigModel("number", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel blob = new IFiledConfigModel("blob");
         map.put("int", new IFiledConfigModel("int", COLUMN_VAL_NO_HAVE));
-        map.put("tinyint", number);
+        map.put("tinyint", numberNoPrecis);
         map.put("smallint", number);
         map.put("mediumint", number);
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));

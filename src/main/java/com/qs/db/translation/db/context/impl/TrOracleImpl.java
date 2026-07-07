@@ -35,13 +35,14 @@ public class TrOracleImpl extends TrAbstractApi {
     public Map<String, IFiledConfigModel> getTypeConfigMap() {
         Map<String, IFiledConfigModel> map = new HashMap<>();
         IFiledConfigModel number = new IFiledConfigModel("number");
+        IFiledConfigModel numberNoPrecis = new IFiledConfigModel("number", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel date = new IFiledConfigModel("date", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel timestamp = new IFiledConfigModel("timestamp", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel nvarchar2 = new IFiledConfigModel("nvarchar2", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel clob = new IFiledConfigModel("clob", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel blob = new IFiledConfigModel("blob");
         map.put("int", number);
-        map.put("tinyint", number);
+        map.put("tinyint", numberNoPrecis);
         map.put("smallint", number);
         map.put("mediumint", number);
         map.put("bigint", number);

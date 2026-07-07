@@ -30,7 +30,7 @@ public class TrOscarImpl extends TrAbstractApi {
         IFiledConfigModel text = new IFiledConfigModel("text", COLUMN_VAL_NO_HAVE);
         IFiledConfigModel blob = new IFiledConfigModel("blob", COLUMN_VAL_NO_HAVE);
         map.put("int", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
-        map.put("tinyint", new IFiledConfigModel("smallint"));
+        map.put("tinyint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
         map.put("smallint", new IFiledConfigModel("smallint", COLUMN_VAL_NO_HAVE));
         map.put("mediumint", new IFiledConfigModel("integer", COLUMN_VAL_NO_HAVE));
         map.put("bigint", new IFiledConfigModel("bigint", COLUMN_VAL_NO_HAVE));
