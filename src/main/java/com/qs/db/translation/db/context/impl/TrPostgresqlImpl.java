@@ -17,6 +17,21 @@ import static com.qs.db.translation.db.constant.DbTrTypeConstant.COLUMN_VAL_NO_H
 public class TrPostgresqlImpl extends TrAbstractApi {
 
     @Override
+    public boolean isSupportAlterInLine() {
+        return false;
+    }
+
+    @Override
+    protected String getModifyKeyword() {
+        return "ALTER COLUMN";
+    }
+
+    @Override
+    protected String getAlterTypeKeyword() {
+        return "TYPE ";
+    }
+
+    @Override
     public DbConfigModel dbConfig() {
         DbConfigModel configModel = new DbConfigModel();
         configModel.setPrimaryIndexFront(false);

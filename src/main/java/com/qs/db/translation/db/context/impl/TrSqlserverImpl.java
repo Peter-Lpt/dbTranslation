@@ -17,6 +17,16 @@ import static com.qs.db.translation.db.constant.DbTrTypeConstant.COLUMN_VAL_NO_H
 public class TrSqlserverImpl extends TrAbstractApi {
 
     @Override
+    public boolean isSupportAlterInLine() {
+        return false;
+    }
+
+    @Override
+    protected String getModifyKeyword() {
+        return "ALTER COLUMN";
+    }
+
+    @Override
     public boolean isAddWithColumn() {
         return false;
     }

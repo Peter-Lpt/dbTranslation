@@ -71,6 +71,20 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         return true;
     }
 
+    /**
+     * 获取修改字段的关键字
+     */
+    protected String getModifyKeyword() {
+        return DbTrTypeConstant.OPT_MODIFY;
+    }
+
+    /**
+     * 获取修改字段时 列名与类型之间的关键字（如 PostgreSQL 的 TYPE，DB2 的 SET DATA TYPE）
+     */
+    protected String getAlterTypeKeyword() {
+        return "";
+    }
+
     @Override
     public TrAbstractApi configProperties(Map<String, Object> properties) {
         this.properties = properties;
@@ -106,11 +120,26 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
     @Override
     public String getAlterSql(String tableName, List<String> fieldList, DbTableInfo dbTableInfo, String optType) {
+        boolean isAdd = DbTrTypeConstant.OPT_ADD.equalsIgnoreCase(optType);
+
+        // 不支持单行多列修改时，每个字段生成独立的 ALTER TABLE 语句
+        if (!isSupportAlterInLine() && !isAdd) {
+            StringBuilder sql = new StringBuilder();
+            for (String field : fieldList) {
+                sql.append("ALTER TABLE ").append(tableName);
+                sql.append(" ").append(getModifyKeyword()).append(" ");
+                DbColumnInfoModel columnInfoModel = findColumnModel(dbTableInfo, field);
+                String columnSql = wrapperAlterSql(columnInfoModel, false);
+                sql.append(columnSql).append(";\n");
+            }
+            return sql.toString().trim();
+        }
+
         StringBuilder sql = new StringBuilder();
         sql.append("ALTER TABLE ").append(tableName);
         for (String field : fieldList) {
             // MODIFY 或者 ADD
-            if (DbTrTypeConstant.OPT_ADD.equalsIgnoreCase(optType)) {
+            if (isAdd) {
                 sql.append(" ").append(DbTrTypeConstant.OPT_ADD);
                 if (isAddWithColumn()) {
                     sql.append(" COLUMN ");
@@ -118,19 +147,24 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
                     sql.append(" ");
                 }
             } else {
-                sql.append(" ").append(DbTrTypeConstant.OPT_MODIFY).append(" ");
+                sql.append(" ").append(getModifyKeyword()).append(" ");
             }
-            List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
-            DbColumnInfoModel columnInfoModel = columnInfo.stream().filter(item -> item.getColumnName().equalsIgnoreCase(field)).findFirst().orElse(null);
-            if (columnInfoModel == null) {
-                throw new DtException("字段未找到");
-            }
-            String columnSql = wrapperAlterSql(columnInfoModel);
+            DbColumnInfoModel columnInfoModel = findColumnModel(dbTableInfo, field);
+            String columnSql = wrapperAlterSql(columnInfoModel, isAdd);
             sql.append(columnSql).append(",");
         }
         sql.deleteCharAt(sql.length() - 1);
         sql.append(";");
         return sql.toString();
+    }
+
+    private DbColumnInfoModel findColumnModel(DbTableInfo dbTableInfo, String field) {
+        List<DbColumnInfoModel> columnInfo = dbTableInfo.getColumnInfo();
+        DbColumnInfoModel columnInfoModel = columnInfo.stream().filter(item -> item.getColumnName().equalsIgnoreCase(field)).findFirst().orElse(null);
+        if (columnInfoModel == null) {
+            throw new DtException("字段未找到");
+        }
+        return columnInfoModel;
     }
 
     @Override
@@ -316,8 +350,11 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
 
     /**
      * 组装 修改sql
+     *
+     * @param model 字段信息
+     * @param isAdd 是否为ADD操作（ADD时不追加类型关键字）
      */
-    private String wrapperAlterSql(DbColumnInfoModel model) {
+    private String wrapperAlterSql(DbColumnInfoModel model, boolean isAdd) {
         // 获取基础配置
         DbConfigModel dbConfigModel = dbConfig();
         boolean showNull = dbConfigModel.isShowNull();
@@ -342,7 +379,15 @@ public abstract class TrAbstractApi implements DbTrStrategyApi {
         String dataLengthStr = this.handleDataLength(dataType, dataLength, columnType);
 
         // 组装sql
-        columnSql.append(columnName).append(" ").append(iDataType);
+        columnSql.append(columnName).append(" ");
+        // MODIFY时追加类型关键字（如 TYPE、SET DATA TYPE），ADD时不需要
+        if (!isAdd) {
+            String alterTypeKeyword = getAlterTypeKeyword();
+            if (alterTypeKeyword != null && !alterTypeKeyword.isEmpty()) {
+                columnSql.append(alterTypeKeyword);
+            }
+        }
+        columnSql.append(iDataType);
         if (dataLengthStr != null && !dataLengthStr.isEmpty()) {
             columnSql.append("(").append(dataLengthStr).append(")");
         }
