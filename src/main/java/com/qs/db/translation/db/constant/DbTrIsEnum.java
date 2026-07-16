@@ -9,7 +9,7 @@ public enum DbTrIsEnum {
     /**
      * 是
      */
-    YSE("YSE", "是"),
+    YES("YES", "是"),
 
     /**
      * 否
@@ -21,10 +21,10 @@ public enum DbTrIsEnum {
         this.msg = msg;
     }
 
-    private String code;
-    private String msg;
+    private final String code;
+    private final String msg;
 
     public static Boolean trFlag(String flag) {
-        return YSE.code.equals(flag);
+        return NO.code.equals(flag);
     }
 }

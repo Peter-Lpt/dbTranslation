@@ -66,13 +66,9 @@ public enum DbTrTypeEnum {
     SYBASE("sybase"),
     ;
 
-    private String type;
+    private final String type;
 
     public String getType() {
         return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 }

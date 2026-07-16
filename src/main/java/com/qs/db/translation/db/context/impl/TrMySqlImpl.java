@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * oracle 实现
+ * mysql 实现
  *
  * @author qs
  */

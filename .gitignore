@@ -29,7 +29,7 @@ log/
 # Mac
 .DS_Store
 
-# others
+# Package files
 *.jar
 *.war
 *.zip
@@ -37,4 +37,24 @@ log/
 *.tar.gz
 *.pid
 *.orig
+
+# Temp
 temp/
+tmp/
+
+# OS
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Output directory
+output/
+
+# Reasonix
+.reasonix/
